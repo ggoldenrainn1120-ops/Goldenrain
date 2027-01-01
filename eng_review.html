@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Unit 3 - Review 2 英文期末複習小天地</title>
+  <style>
+    :root {
+      --bg: #FFFBEB;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --primary: #F97316;
+      --primary-dark: #EA580C;
+      --secondary: #0EA5E9;
+      --secondary-dark: #0284C7;
+      --accent: #10B981;
+      --danger: #EF4444;
+      --text: #334155;
+      --text-strong: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --font: "Nunito", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 56px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: none;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #FDE68A;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary-dark);
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+      transition: background-color 0.15s;
+    }
+
+    .ctrl-btn:active {
+      background: #F1F5F9;
+    }
+
+    .ctrl-btn.rate {
+      background: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    .ctrl-btn.test {
+      background: #E0F2FE;
+      border-color: #7DD3FC;
+      color: #0369A1;
+    }
+
+    .ctrl-btn.stop {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      background: #F1F5F9;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.28);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Exam Notice Card */
+    .notice-card {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 100%);
+      border: 2px solid #FDBA74;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #9A3412;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7C2D12;
+    }
+
+    .notice-item {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Pill Rows */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-row.nowrap {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    .pill-row.cat-row {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 4px;
+    }
+
+    .pill-row.cat-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .pill-row.cat-row {
+        justify-content: center;
+      }
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.mode-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .vmode-btn {
+      flex: 1 1 0;
+      padding: 7px 6px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Lesson / Story Cards */
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-header {
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+      border-bottom: 1.5px solid #BAE6FD;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-card.u3 .lesson-header {
+      background: linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 100%);
+      border-bottom-color: #FED7AA;
+    }
+
+    .lesson-card.rv .lesson-header {
+      background: linear-gradient(135deg, #D1FAE5 0%, #ECFDF5 100%);
+      border-bottom-color: #A7F3D0;
+    }
+
+    .lesson-title-group h3 {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--text-strong);
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .play-all-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25);
+      white-space: nowrap;
+    }
+
+    .play-all-btn:active {
+      background: var(--primary-dark);
+    }
+
+    .dialogue-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .speak-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .speak-line:hover {
+      background: #F1F5F9;
+    }
+
+    .speak-line.reading-active {
+      background: #FEF08A !important;
+      border-color: #F97316 !important;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+    }
+
+    .line-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--secondary-dark);
+      background: #E0F2FE;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+    }
+
+    .line-en {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      word-break: break-word;
+    }
+
+    .line-zh {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .line-audio-icon {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .speak-line.reading-active .line-audio-icon {
+      background: #F97316;
+      border-color: #EA580C;
+      color: #FFFFFF;
+      animation: bounceSpeaker 0.55s infinite alternate;
+    }
+
+    @keyframes bounceSpeaker {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    /* Compact 3D Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .flashcard-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .fc-wrap {
+      perspective: 900px;
+      height: 136px;
+    }
+
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .fc-wrap.flipped .fc-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--border);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      border-color: #BAE6FD;
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+      border-color: #FCD34D;
+      transform: rotateY(180deg);
+    }
+
+    .fc-cat {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      margin-bottom: 5px;
+    }
+
+    .fc-word {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-strong);
+      margin-bottom: 7px;
+      line-height: 1.2;
+    }
+
+    .fc-sound-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--secondary-dark);
+      border: 1px solid #CBD5E1;
+    }
+
+    .fc-emoji {
+      font-size: 1.7rem;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .fc-zh {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 2px;
+    }
+
+    .fc-ex {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #78350F;
+      line-height: 1.2;
+    }
+
+    /* Quiz Box */
+    .quiz-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid #BAE6FD;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #10B981);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-strong);
+      margin: 6px 0;
+      line-height: 1.3;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .opt-btn {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      text-align: center;
+      line-height: 1.25;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+    }
+
+    .opt-btn.correct {
+      background: #DCFCE7 !important;
+      border-color: #22C55E !important;
+      color: #166534 !important;
+    }
+
+    .opt-btn.wrong {
+      background: #FEE2E2 !important;
+      border-color: #EF4444 !important;
+      color: #991B1B !important;
+    }
+
+    .quiz-feedback {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-height: 24px;
+      margin: 6px 0;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
+    }
+
+    .action-btn.secondary {
+      background: var(--secondary);
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.25);
+    }
+
+    /* Songs Grid */
+    .song-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .song-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Phonics Cards */
+    .phonics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .phonics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .phonics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .phonics-card {
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .phonics-letter {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .phonics-words {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pw-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Grammar Classroom */
+    .grammar-box {
+      background: #FFFFFF;
+      border: 2px solid #DDD6FE;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .grammar-box h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #5B21B6;
+      margin-bottom: 8px;
+    }
+
+    .grammar-rule {
+      background: #F5F3FF;
+      border-left: 4px solid #8B5CF6;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4C1D95;
+      margin-bottom: 12px;
+    }
+
+    .aan-word {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-strong);
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .punct-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .punct-item {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .punct-q {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-strong);
+    }
+
+    .punct-choices {
+      display: flex;
+      gap: 6px;
+    }
+
+    .punct-btn {
+      width: 40px;
+      height: 38px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-strong);
+    }
+
+    .punct-btn.correct {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+
+    .punct-btn.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+
+    .wrong-review {
+      text-align: left;
+      margin-top: 14px;
+      padding: 12px;
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: var(--radius-sm);
+    }
+
+    .wrong-review h4 {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #991B1B;
+      margin-bottom: 8px;
+    }
+
+    .wrong-item {
+      font-size: 0.84rem;
+      color: #7F1D1D;
+      padding: 6px 0;
+      border-bottom: 1px dashed #FCA5A5;
+    }
+
+    .wrong-item:last-child {
+      border-bottom: none;
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .score-badge {
+      font-size: 3rem;
+      margin-bottom: 6px;
+    }
+
+    .score-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🎒</div>
+          <div>
+            <h1>Unit 3 - Review 2 英文期末複習小天地</h1>
+            <p>國小三年級英語・10歲生動美式發音</p>
+          </div>
+        </div>
+        <div class="voice-controls">
+          <button id="rateBtn" class="ctrl-btn rate" onclick="toggleRate()">🐇 正常 1.0x</button>
+          <button class="ctrl-btn test" onclick="speakText('Hello! Ready to practice English? Awesome!')">🔊 試聽發音</button>
+          <button class="ctrl-btn stop" onclick="stopAllSpeech()">⏹️ 停止朗讀</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="主導覽列">
+        <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">🏠 主頁課文</button>
+        <button class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">📇 閃卡與測驗</button>
+        <button class="nav-tab" data-tab="songs" onclick="switchTab('songs')">🎵 歌謠朗讀</button>
+        <button class="nav-tab" data-tab="phonics" onclick="switchTab('phonics')">🔤 ABC 發音</button>
+        <button class="nav-tab" data-tab="grammar" onclick="switchTab('grammar')">🥋 Kung Fu Abu</button>
+        <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">📝 隨堂測驗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 主頁課文 -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="notice-card">
+        <div class="notice-title">📣 期末評量重要提醒</div>
+        <div class="notice-grid">
+          <div class="notice-item">✏️ <strong>1/5（二）筆試</strong>：範圍 Unit 3 - Review 2（請攜帶色鉛筆）</div>
+          <div class="notice-item">🎤 <strong>1/5 起口試</strong>：朗讀文章一分鐘，多點「整段連續朗讀」跟著念！</div>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <button class="pill-btn active" data-unit="all" onclick="filterLessons('all')">全部</button>
+        <button class="pill-btn" data-unit="u3" onclick="filterLessons('u3')">Unit 3</button>
+        <button class="pill-btn" data-unit="u4" onclick="filterLessons('u4')">Unit 4</button>
+        <button class="pill-btn" data-unit="rv" onclick="filterLessons('rv')">Review 2</button>
+      </div>
+
+      <div id="lessonContainer" class="lesson-list"></div>
+    </section>
+
+    <!-- TAB 2: 閃卡與測驗 -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="section-head">
+        <h2>📇 閃卡與測驗</h2>
+        <p>閃卡正面只顯示英文不放圖案，點擊翻面看中文！也可以切換英翻中、中翻英測驗。</p>
+      </div>
+
+      <div class="pill-row nowrap">
+        <button class="pill-btn vmode-btn mode-active" data-vmode="cards" onclick="setVocabMode('cards')">📇 精巧閃卡</button>
+        <button class="pill-btn vmode-btn" data-vmode="en2zh" onclick="setVocabMode('en2zh')">🇬🇧 英翻中測驗</button>
+        <button class="pill-btn vmode-btn" data-vmode="zh2en" onclick="setVocabMode('zh2en')">🇹🇼 中翻英測驗</button>
+      </div>
+
+      <div class="pill-row cat-row">
+        <button class="pill-btn cat-btn active" data-vcat="all" onclick="filterVocabCat('all')">全部</button>
+        <button class="pill-btn cat-btn" data-vcat="文具" onclick="filterVocabCat('文具')">文具</button>
+        <button class="pill-btn cat-btn" data-vcat="顏色" onclick="filterVocabCat('顏色')">顏色</button>
+        <button class="pill-btn cat-btn" data-vcat="書籍與標誌" onclick="filterVocabCat('書籍與標誌')">書籍與標誌</button>
+        <button class="pill-btn cat-btn" data-vcat="圖書館與日常" onclick="filterVocabCat('圖書館與日常')">圖書館與日常</button>
+      </div>
+
+      <div id="vocabCardsView">
+        <div id="flashcardGrid" class="flashcard-grid"></div>
+      </div>
+
+      <div id="vocabQuizView" class="hidden">
+        <div class="quiz-box" id="vocabQuizBox"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 歌謠朗讀 -->
+    <section id="tab-songs" class="tab-panel">
+      <div class="section-head">
+        <h2>🎵 歌謠朗讀</h2>
+        <p>點擊「朗讀整首」會自動平滑捲動並高亮每一句歌詞，跟著節奏一起念！</p>
+      </div>
+      <div id="songsContainer" class="song-grid"></div>
+    </section>
+
+    <!-- TAB 4: ABC 發音 -->
+    <section id="tab-phonics" class="tab-panel">
+      <div class="section-head">
+        <h2>🔤 ABC 發音（ABC Rocks）</h2>
+        <p>點擊字母或單字聽生動發音，再挑戰下方的 Phonics Land 聽音選字母遊戲！</p>
+      </div>
+      <div id="phonicsGrid" class="phonics-grid"></div>
+
+      <div class="quiz-box">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h2 style="font-size:1.15rem;">🎧 Phonics Land 聽音選字母</h2>
+          <p id="phonicsGameStatus">聽聽看這個單字的字首或字尾字母是什麼？</p>
+        </div>
+        <div class="text-center" style="margin-bottom:10px;">
+          <button class="action-btn secondary" onclick="playPhonicsPrompt()">🔊 播放單字發音</button>
+        </div>
+        <div id="phonicsOptions" class="options-grid"></div>
+        <div id="phonicsFeedback" class="quiz-feedback"></div>
+        <div class="text-center">
+          <button class="action-btn" onclick="nextPhonicsQuestion()">下一題 ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Kung Fu Abu 文法教室 -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="section-head">
+        <h2>🥋 Kung Fu Abu 文法小教室</h2>
+        <p>掌握「a 還是 an？」與「有頭有尾標點符號」，寫句子不扣分！</p>
+      </div>
+
+      <div class="grammar-box">
+        <h3>1️⃣ 是 a 還是 an？</h3>
+        <div class="grammar-rule">
+          母音開頭（<strong>a, e, i, o, u</strong>）用 <strong>an</strong>，其餘子音開頭都用 <strong>a</strong>！
+        </div>
+        <div class="quiz-box" style="border-color:#DDD6FE;">
+          <div class="progress-meta">
+            <span id="aanProgress">第 1 / 12 題</span>
+            <span id="aanScore">答對：0 題</span>
+          </div>
+          <div id="aanWord" class="aan-word">___ book</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="answerAAn('a')">a</button>
+            <button class="opt-btn" onclick="answerAAn('an')">an</button>
+          </div>
+          <div id="aanFeedback" class="quiz-feedback"></div>
+          <div class="text-center">
+            <button class="action-btn secondary" onclick="resetAAnGame()">🔄 重新挑戰</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grammar-box">
+        <h3>2️⃣ 有頭有尾（標點符號）Read and Choose</h3>
+        <div class="grammar-rule">
+          一般句子結尾用句號（<strong>.</strong>），問句用問號（<strong>?</strong>），驚嘆或讚美用驚嘆號（<strong>!</strong>）。
+        </div>
+        <div id="punctList" class="punct-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 隨堂測驗 Quiz -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-head">
+        <h2>📝 Review 2 綜合隨堂測驗</h2>
+        <p>題庫共 45 題，每次隨機抽出 15 題（自動避開上一回合題目）並打亂選項！</p>
+      </div>
+      <div id="generalQuizBox" class="quiz-box"></div>
+    </section>
+  </main>
+
+  <script>
+    // ==============================
+    // Utilities & Audio Beeps
+    // ==============================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function playBeep(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = isCorrect ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(isCorrect ? 523.25 : 220, ctx.currentTime);
+        if (isCorrect) {
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+        } else {
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+        }
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch (e) {
+        // Ignore audio errors on restricted browsers
+      }
+    }
+
+    // ==============================
+    // Web Speech API (10-year-old lively en-US voice)
+    // ==============================
+    let speechRate = 1.0;
+    let queueToken = 0;
+    let selectedVoice = null;
+
+    function pickBestVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const usVoices = voices.filter(v => (v.lang || '').toLowerCase().includes('en-us'));
+      const pool = usVoices.length ? usVoices : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['natural', 'enhanced', 'premium', 'samantha', 'ava', 'allison', 'aria', 'jenny', 'siri', 'google us english'];
+      for (const name of preferred) {
+        const found = pool.find(v => (v.name || '').toLowerCase().includes(name));
+        if (found) return found;
+      }
+      return pool[0] || voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+      selectedVoice = pickBestVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        selectedVoice = pickBestVoice();
+      };
+    }
+
+    function getLivelyPitch(text) {
+      const t = (text || '').trim();
+      if (t.endsWith('!')) return 1.25;
+      if (t.endsWith('?')) return 1.22;
+      if (!t.includes(' ') || t.split(/\s+/).length <= 2) return 1.15;
+      return 1.18;
+    }
+
+    function clearReadingHighlights() {
+      document.querySelectorAll('.speak-line.reading-active').forEach(el => {
+        el.classList.remove('reading-active');
+      });
+    }
+
+    function stopAllSpeech() {
+      queueToken++;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearReadingHighlights();
+    }
+
+    function toggleRate() {
+      speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+      const btn = document.getElementById('rateBtn');
+      btn.textContent = speechRate === 1.0 ? '🐇 正常 1.0x' : '🐢 慢速 0.75x';
+    }
+
+    function speakText(text, onEnd) {
+      if (!('speechSynthesis' in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      if (!selectedVoice) selectedVoice = pickBestVoice();
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = speechRate;
+      utter.pitch = getLivelyPitch(text);
+      utter.onend = () => { if (onEnd) onEnd(); };
+      utter.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakLineEl(el, text) {
+      stopAllSpeech();
+      el.classList.add('reading-active');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      speakText(text, () => {
+        el.classList.remove('reading-active');
+      });
+    }
+
+    function playSequence(containerId) {
+      stopAllSpeech();
+      const token = queueToken;
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const lines = Array.from(container.querySelectorAll('.speak-line'));
+      let idx = 0;
+
+      function next() {
+        if (token !== queueToken) return;
+        clearReadingHighlights();
+        if (idx >= lines.length) return;
+        const el = lines[idx];
+        const text = el.getAttribute('data-say') || '';
+        el.classList.add('reading-active');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        idx++;
+        speakText(text, () => {
+          if (token !== queueToken) return;
+          setTimeout(next, 220);
+        });
+      }
+      next();
+    }
+
+    // ==============================
+    // Navigation Tabs
+    // ==============================
+    function switchTab(tabId) {
+      stopAllSpeech();
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==============================
+    // Data: TAB 1 Lessons
+    // ==============================
+    const lessonsData = [
+      {
+        id: 'u3-story',
+        unit: 'u3',
+        badge: 'Unit 3・Story Time',
+        title: "Dino Mall / At Edison's Home",
+        lines: [
+          { who: 'Amber', en: 'Hello, Mia! How are you?', zh: '哈囉，Mia！你好嗎？' },
+          { who: 'Mia', en: "Hi, Amber! I'm fine.", zh: '嗨，Amber！我很好。' },
+          { who: 'Mimi', en: 'Wow! Cool!', zh: '哇！好酷！' },
+          { who: 'Staff', en: 'Hey! Stop! How old are you?', zh: '嘿！停下！你幾歲？' },
+          { who: 'Abu', en: "I'm ... um ...", zh: '我⋯⋯嗯⋯⋯' },
+          { who: 'People', en: 'Thank you.', zh: '謝謝你。' },
+          { who: 'Abu', en: "You're welcome.", zh: '不客氣。' },
+          { who: 'Mimi', en: "What's this?", zh: '這是什麼？' },
+          { who: 'Edison', en: "It's a marker.", zh: '它是一支白板筆。' },
+          { who: 'Mimi', en: "What's that?", zh: '那是什麼？' },
+          { who: 'Edison', en: "It's an eraser.", zh: '它是一個橡皮擦。' },
+          { who: 'Amber', en: "What's this?", zh: '這是什麼？' },
+          { who: 'Mimi', en: "It's a marker!", zh: '它是一支白板筆！' },
+          { who: 'Girl', en: 'Good job!', zh: '做得好！' },
+          { who: 'Abu', en: 'Thanks!', zh: '謝謝！' }
+        ]
+      },
+      {
+        id: 'u3-daily',
+        unit: 'u3',
+        badge: 'Unit 3・Daily Talk',
+        title: '日常對話練習',
+        lines: [
+          { who: '1', en: 'Good job! Thanks!', zh: '做得好！／謝謝！' },
+          { who: '2', en: "What's this? Oh, no!", zh: '這是什麼？／喔，不！' },
+          { who: '3', en: 'Cool!', zh: '好酷！' },
+          { who: '4', en: 'Thank you.', zh: '謝謝你。' }
+        ]
+      },
+      {
+        id: 'u3-discover',
+        unit: 'u3',
+        badge: 'Unit 3・Discover',
+        title: 'Parts of a Book 書籍資訊與標誌',
+        lines: [
+          { who: 'Q&A', en: "What's that? It's a pencil.", zh: '那是什麼？它是一支鉛筆。' },
+          { who: 'Book', en: 'title', zh: '書名' },
+          { who: 'Book', en: 'author', zh: '作者' },
+          { who: 'Book', en: 'illustrator', zh: '繪者' },
+          { who: 'Book', en: 'ISBN', zh: '國際標準書碼' },
+          { who: 'Sign', en: 'No Eating or Drinking', zh: '禁止飲食' },
+          { who: 'Sign', en: 'No Smoking', zh: '禁止吸菸' },
+          { who: 'Sign', en: 'No Pets', zh: '禁止寵物' }
+        ]
+      },
+      {
+        id: 'u4-story',
+        unit: 'u4',
+        badge: 'Unit 4・Story Time',
+        title: 'Lost and Found 失物招領處',
+        lines: [
+          { who: 'Teddy', en: 'Oh, no! My bag!', zh: '喔，不！我的包包！' },
+          { who: 'Woman', en: 'Thank you.', zh: '謝謝你。' },
+          { who: 'Staff', en: "You're welcome.", zh: '不客氣。' },
+          { who: 'Staff', en: 'Good morning, Teddy.', zh: '早安，Teddy。' },
+          { who: 'Teddy', en: 'Good morning. I lost my bag.', zh: '早安。我的包包不見了。' },
+          { who: 'Staff', en: 'What color is it?', zh: '它是什麼顏色？' },
+          { who: 'Teddy', en: "It's black.", zh: '它是黑色的。' },
+          { who: 'Girl', en: "No, that's red.", zh: '不，那是紅色的。' },
+          { who: 'Teddy', en: "No, that's yellow.", zh: '不，那是黃色的。' },
+          { who: 'Abu', en: 'What color is it?', zh: '它是什麼顏色？' },
+          { who: 'Teddy', en: "It's BLACK.", zh: '它是黑色的。' },
+          { who: 'Teddy', en: "That's my bag! Thanks!", zh: '那是我的包包！謝謝！' },
+          { who: 'Girl', en: 'Cool! I see a rainbow!', zh: '好酷！我看到彩虹了！' }
+        ]
+      },
+      {
+        id: 'u4-daily',
+        unit: 'u4',
+        badge: 'Unit 4・Daily Talk',
+        title: '早安、午安與促銷標語',
+        lines: [
+          { who: '7:00 / 7:30 AM', en: 'Good morning.', zh: '早安。' },
+          { who: '4:00 / 4:30 PM', en: 'Good afternoon.', zh: '午安。' },
+          { who: 'Shop', en: 'Buy 1 get 1 free!', zh: '買一送一！' }
+        ]
+      },
+      {
+        id: 'u4-discover',
+        unit: 'u4',
+        badge: 'Unit 4・Discover',
+        title: 'I Spy Colors 顏色小偵探',
+        lines: [
+          { who: 'Q', en: 'What color is it?', zh: '它是什麼顏色？' },
+          { who: '1', en: "It's yellow.", zh: '它是黃色的。' },
+          { who: '2', en: "It's white.", zh: '它是白色的。' },
+          { who: '3', en: "It's red.", zh: '它是紅色的。' },
+          { who: '4', en: "It's brown.", zh: '它是咖啡色的。' },
+          { who: '5', en: "It's green.", zh: '它是綠色的。' }
+        ]
+      },
+      {
+        id: 'rv-bag',
+        unit: 'rv',
+        badge: 'Review 2',
+        title: 'My School Bag 我的書包',
+        lines: [
+          { who: '1', en: "This is my school bag. It's blue.", zh: '這是我的書包。它是藍色的。' },
+          { who: '2', en: "This is a pencil. It's red.", zh: '這是一支鉛筆。它是紅色的。' },
+          { who: '3', en: "That is an eraser. It's black. It's cool!", zh: '那是一個橡皮擦。它是黑色的。好酷！' }
+        ]
+      }
+    ];
+
+    let currentLessonFilter = 'all';
+
+    function filterLessons(unit) {
+      currentLessonFilter = unit;
+      document.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-unit') === unit);
+      });
+      renderLessons();
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderLessons() {
+      const container = document.getElementById('lessonContainer');
+      const list = currentLessonFilter === 'all'
+        ? lessonsData
+        : lessonsData.filter(l => l.unit === currentLessonFilter);
+
+      container.innerHTML = list.map(lesson => `
+        <article class="lesson-card ${lesson.unit}">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-badge">${lesson.badge}</span>
+              <h3>${lesson.title}</h3>
+            </div>
+            <button class="play-all-btn" onclick="playSequence('dlg-${lesson.id}')">▶️ 整段連續朗讀</button>
+          </div>
+          <div class="dialogue-list" id="dlg-${lesson.id}">
+            ${lesson.lines.map(line => `
+              <div class="speak-line" data-say="${escapeAttr(line.en)}" onclick="speakLineEl(this, this.getAttribute('data-say'))">
+                <div class="line-content">
+                  <span class="speaker-tag">${line.who}</span>
+                  <div class="line-en">${line.en}</div>
+                  <div class="line-zh">${line.zh}</div>
+                </div>
+                <div class="line-audio-icon">🔊</div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==============================
+    // Data: TAB 2 Vocab Flashcards & Quiz
+    // ==============================
+    const vocabData = [
+      { en: 'a book', zh: '一本書', cat: '文具', emoji: '📘', ex: "It's a book." },
+      { en: 'a pen', zh: '一支原子筆', cat: '文具', emoji: '🖊️', ex: "It's a pen." },
+      { en: 'a pencil', zh: '一支鉛筆', cat: '文具', emoji: '✏️', ex: "It's a pencil." },
+      { en: 'an eraser', zh: '一個橡皮擦', cat: '文具', emoji: '🧽', ex: "It's an eraser." },
+      { en: 'a ruler', zh: '一把尺', cat: '文具', emoji: '📏', ex: "It's a ruler." },
+      { en: 'a marker', zh: '一支白板筆', cat: '文具', emoji: '🖍️', ex: "It's a marker." },
+      { en: 'blue', zh: '藍色', cat: '顏色', emoji: '🔵', ex: "It's blue." },
+      { en: 'green', zh: '綠色', cat: '顏色', emoji: '🟢', ex: "It's green." },
+      { en: 'red', zh: '紅色', cat: '顏色', emoji: '🔴', ex: "It's red." },
+      { en: 'yellow', zh: '黃色', cat: '顏色', emoji: '🟡', ex: "It's yellow." },
+      { en: 'black', zh: '黑色', cat: '顏色', emoji: '⚫', ex: "It's black." },
+      { en: 'white', zh: '白色', cat: '顏色', emoji: '⚪', ex: "It's white." },
+      { en: 'brown', zh: '咖啡色', cat: '顏色', emoji: '🟤', ex: "It's brown." },
+      { en: 'title', zh: '書名', cat: '書籍與標誌', emoji: '🏷️', ex: 'Find the title.' },
+      { en: 'author', zh: '作者', cat: '書籍與標誌', emoji: '✍️', ex: 'Who is the author?' },
+      { en: 'illustrator', zh: '繪者', cat: '書籍與標誌', emoji: '🎨', ex: 'Nice illustrator!' },
+      { en: 'ISBN', zh: '國際標準書碼', cat: '書籍與標誌', emoji: '🔢', ex: 'Check the ISBN.' },
+      { en: 'library', zh: '圖書館', cat: '圖書館與日常', emoji: '📚', ex: 'Go to the library.' },
+      { en: 'mall', zh: '大賣場', cat: '圖書館與日常', emoji: '🏬', ex: 'Dino Mall!' },
+      { en: 'rainbow', zh: '彩虹', cat: '圖書館與日常', emoji: '🌈', ex: 'I see a rainbow!' },
+      { en: 'school bag', zh: '書包', cat: '圖書館與日常', emoji: '🎒', ex: 'This is my school bag.' },
+      { en: 'Good morning.', zh: '早安。', cat: '圖書館與日常', emoji: '🌅', ex: 'Good morning, Teddy.' },
+      { en: 'Good afternoon.', zh: '午安。', cat: '圖書館與日常', emoji: '☀️', ex: 'Good afternoon!' },
+      { en: 'Thank you.', zh: '謝謝你。', cat: '圖書館與日常', emoji: '🙏', ex: 'Thank you very much.' },
+      { en: "You're welcome.", zh: '不客氣。', cat: '圖書館與日常', emoji: '😊', ex: "You're welcome." },
+      { en: 'Good job!', zh: '做得好！', cat: '圖書館與日常', emoji: '👍', ex: 'Good job! Thanks!' }
+    ];
+
+    let vocabMode = 'cards';
+    let vocabCat = 'all';
+    let vQuizList = [];
+    let vQuizIdx = 0;
+    let vQuizScore = 0;
+    let vQuizAnswered = false;
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      document.querySelectorAll('.vmode-btn').forEach(btn => {
+        btn.classList.toggle('mode-active', btn.getAttribute('data-vmode') === mode);
+      });
+      document.getElementById('vocabCardsView').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('vocabQuizView').classList.toggle('hidden', mode === 'cards');
+      if (mode === 'cards') {
+        renderFlashcards();
+      } else {
+        startVocabQuiz();
+      }
+    }
+
+    function filterVocabCat(cat) {
+      vocabCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-vcat') === cat);
+      });
+      if (vocabMode === 'cards') {
+        renderFlashcards();
+      } else {
+        startVocabQuiz();
+      }
+    }
+
+    function getFilteredVocab() {
+      return vocabCat === 'all' ? vocabData : vocabData.filter(v => v.cat === vocabCat);
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcardGrid');
+      const items = getFilteredVocab();
+      grid.innerHTML = items.map(v => `
+        <div class="fc-wrap" onclick="this.classList.toggle('flipped')">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <span class="fc-cat">${v.cat}</span>
+              <div class="fc-word">${v.en}</div>
+              <button class="fc-sound-btn" onclick="event.stopPropagation(); speakText('${v.en.replace(/'/g, "\\'")}')">🔊 發音</button>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-emoji">${v.emoji}</div>
+              <div class="fc-zh">${v.zh}</div>
+              <div class="fc-ex">${v.ex}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startVocabQuiz() {
+      const pool = getFilteredVocab();
+      vQuizList = shuffle(pool).slice(0, Math.min(10, pool.length));
+      vQuizIdx = 0;
+      vQuizScore = 0;
+      renderVocabQuiz();
+    }
+
+    function renderVocabQuiz() {
+      const box = document.getElementById('vocabQuizBox');
+      if (vQuizIdx >= vQuizList.length) {
+        const badge = vQuizScore === vQuizList.length ? '🏆' : vQuizScore >= Math.ceil(vQuizList.length * 0.7) ? '🌟' : '💪';
+        box.innerHTML = `
+          <div class="score-card">
+            <div class="score-badge">${badge}</div>
+            <div class="score-num">${vQuizScore} / ${vQuizList.length}</div>
+            <p style="font-weight:700; color:#475569; margin-bottom:14px;">太棒了！繼續加油複習單字喔！</p>
+            <button class="action-btn" onclick="startVocabQuiz()">🔄 再測一次</button>
+          </div>
+        `;
+        return;
+      }
+
+      vQuizAnswered = false;
+      const item = vQuizList[vQuizIdx];
+      const isEn2Zh = vocabMode === 'en2zh';
+      const promptText = isEn2Zh ? item.en : item.zh;
+      const correctAns = isEn2Zh ? item.zh : item.en;
+
+      const distractors = shuffle(vocabData.filter(v => v.en !== item.en))
+        .slice(0, 3)
+        .map(v => (isEn2Zh ? v.zh : v.en));
+      const options = shuffle([correctAns, ...distractors]);
+      const pct = Math.round(((vQuizIdx + 1) / vQuizList.length) * 100);
+
+      box.innerHTML = `
+        <div class="progress-meta">
+          <span>${isEn2Zh ? '英翻中測驗' : '中翻英測驗'} ｜ 第 ${vQuizIdx + 1} / ${vQuizList.length} 題</span>
+          <span style="color:#059669;">答對：${vQuizScore} 題</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-prompt">
+          <span class="fc-cat">${item.cat}</span>
+          <div class="quiz-q-text">${promptText}</div>
+          ${isEn2Zh ? `<button class="fc-sound-btn" onclick="speakText('${item.en.replace(/'/g, "\\'")}')">🔊 聽發音</button>` : ''}
+        </div>
+        <div class="options-grid" id="vqOpts">
+          ${options.map(opt => `
+            <button class="opt-btn" onclick="checkVocabQuiz(this, '${opt.replace(/'/g, "\\'")}', '${correctAns.replace(/'/g, "\\'")}', '${item.en.replace(/'/g, "\\'")}')">${opt}</button>
+          `).join('')}
+        </div>
+        <div id="vqFeedback" class="quiz-feedback"></div>
+        <div class="text-center">
+          <button id="vqNextBtn" class="action-btn hidden" onclick="vQuizIdx++; renderVocabQuiz();">下一題 ➡️</button>
+        </div>
+      `;
+    }
+
+    function checkVocabQuiz(btn, chosen, ans, enWord) {
+      if (vQuizAnswered) return;
+      vQuizAnswered = true;
+      const ok = chosen === ans;
+      playBeep(ok);
+      document.querySelectorAll('#vqOpts .opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === ans) b.classList.add('correct');
+      });
+      const fb = document.getElementById('vqFeedback');
+      if (ok) {
+        vQuizScore++;
+        fb.style.color = '#16A34A';
+        fb.textContent = '🎉 答對了！Good job!';
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#DC2626';
+        fb.textContent = `再試試看！正確答案：${ans}`;
+      }
+      speakText(enWord);
+      document.getElementById('vqNextBtn').classList.remove('hidden');
+    }
+
+    // ==============================
+    // Data: TAB 3 Songs
+    // ==============================
+    const songsData = [
+      {
+        id: 'song-u3',
+        cls: 'u3',
+        badge: "Unit 3・Tune: Ten Little Indians",
+        title: "What's This?",
+        lines: [
+          { en: "What's this? What's this?", zh: '這是什麼？這是什麼？' },
+          { en: "It's a pencil!", zh: '它是一支鉛筆！' },
+          { en: 'Pencil, pencil. This is a pencil.', zh: '鉛筆，鉛筆。這是一支鉛筆。' },
+          { en: "What's that? What's that?", zh: '那是什麼？那是什麼？' },
+          { en: "It's a marker.", zh: '它是一支白板筆。' },
+          { en: 'La, la, la, la, la.', zh: '啦，啦，啦，啦，啦。' }
+        ]
+      },
+      {
+        id: 'song-u4',
+        cls: '',
+        badge: 'Unit 4・Tune: Mr. Golden Sun',
+        title: 'Colors',
+        lines: [
+          { en: 'Oh, I see colors.', zh: '喔，我看到顏色。' },
+          { en: 'What color is it?', zh: '它是什麼顏色？' },
+          { en: "It's red. It is red.", zh: '它是紅色的。它是紅色的。' },
+          { en: 'Oh, I see colors.', zh: '喔，我看到顏色。' },
+          { en: 'What color is it?', zh: '它是什麼顏色？' },
+          { en: "It's red. It is red.", zh: '它是紅色的。它是紅色的。' },
+          { en: 'Blue, green, red, yellow, black and white.', zh: '藍、綠、紅、黃、黑和白。' },
+          { en: 'Blue, green, red, yellow, black and white.', zh: '藍、綠、紅、黃、黑和白。' },
+          { en: 'Oh, I see colors. Colors!', zh: '喔，我看到顏色。顏色！' },
+          { en: 'I love colors, yeah!', zh: '我喜歡顏色，耶！' }
+        ]
+      }
+    ];
+
+    function renderSongs() {
+      const container = document.getElementById('songsContainer');
+      container.innerHTML = songsData.map(song => `
+        <article class="lesson-card ${song.cls}">
+          <div class="lesson-header">
+            <div class="lesson-title-group">
+              <span class="lesson-badge">${song.badge}</span>
+              <h3>${song.title}</h3>
+            </div>
+            <button class="play-all-btn" onclick="playSequence('${song.id}')">🔊 朗讀整首</button>
+          </div>
+          <div class="dialogue-list" id="${song.id}">
+            ${song.lines.map(l => `
+              <div class="speak-line" data-say="${escapeAttr(l.en)}" onclick="speakLineEl(this, this.getAttribute('data-say'))">
+                <div class="line-content">
+                  <div class="line-en">${l.en}</div>
+                  <div class="line-zh">${l.zh}</div>
+                </div>
+                <div class="line-audio-icon">🔊</div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==============================
+    // Data: TAB 4 Phonics (ABC Rocks + Game)
+    // ==============================
+    const phonicsData = [
+      { letter: 'Pp', words: ['pig', 'pink'] },
+      { letter: 'Qq', words: ['queen', 'quiz'] },
+      { letter: 'Rr', words: ['red', 'rabbit'] },
+      { letter: 'Ss', words: ['snake', 'sun'] },
+      { letter: 'Tt', words: ['turtle', 'tiger'] },
+      { letter: 'Uu', words: ['up', 'umbrella'] },
+      { letter: 'Vv', words: ['van', 'vest'] },
+      { letter: 'Ww', words: ['watch', 'window'] },
+      { letter: 'Xx', words: ['fox', 'box'], ending: true },
+      { letter: 'Yy', words: ['yo-yo', 'yogurt'] },
+      { letter: 'Zz', words: ['zoo', 'zebra'] }
+    ];
+
+    let curPhonicsQ = null;
+    let phonicsAnswered = false;
+
+    function renderPhonics() {
+      const grid = document.getElementById('phonicsGrid');
+      grid.innerHTML = phonicsData.map(p => `
+        <div class="phonics-card">
+          <div class="phonics-letter" onclick="speakText('${p.letter[0]}')">${p.letter}</div>
+          <div class="phonics-words">
+            ${p.words.map(w => `
+              <button class="pw-btn" onclick="speakText('${w}')">
+                <span>${w}</span><span>🔊</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      nextPhonicsQuestion();
+    }
+
+    function nextPhonicsQuestion() {
+      phonicsAnswered = false;
+      const pick = phonicsData[Math.floor(Math.random() * phonicsData.length)];
+      const word = pick.words[Math.floor(Math.random() * pick.words.length)];
+      curPhonicsQ = { letter: pick.letter, word, ending: !!pick.ending };
+      document.getElementById('phonicsGameStatus').textContent = pick.ending
+        ? '聽聽看，這個單字的「字尾」字母是什麼？'
+        : '聽聽看，這個單字的「字首」字母是什麼？';
+      const distractors = shuffle(phonicsData.filter(p => p.letter !== pick.letter)).slice(0, 3).map(p => p.letter);
+      const opts = shuffle([pick.letter, ...distractors]);
+      document.getElementById('phonicsOptions').innerHTML = opts.map(o => `
+        <button class="opt-btn" onclick="checkPhonicsAns(this, '${o}')">${o}</button>
+      `).join('');
+      document.getElementById('phonicsFeedback').textContent = '';
+    }
+
+    function playPhonicsPrompt() {
+      if (curPhonicsQ) speakText(curPhonicsQ.word);
+    }
+
+    function checkPhonicsAns(btn, chosen) {
+      if (phonicsAnswered || !curPhonicsQ) return;
+      phonicsAnswered = true;
+      const ok = chosen === curPhonicsQ.letter;
+      playBeep(ok);
+      document.querySelectorAll('#phonicsOptions .opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === curPhonicsQ.letter) b.classList.add('correct');
+      });
+      const fb = document.getElementById('phonicsFeedback');
+      if (ok) {
+        fb.style.color = '#16A34A';
+        fb.textContent = `🎉 答對了！是 ${curPhonicsQ.letter} (${curPhonicsQ.word})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#DC2626';
+        fb.textContent = `答案是 ${curPhonicsQ.letter} (${curPhonicsQ.word})`;
+      }
+      speakText(curPhonicsQ.word);
+    }
+
+    // ==============================
+    // Data: TAB 5 Grammar (Kung Fu Abu)
+    // ==============================
+    const aanPool = [
+      { word: 'book', ans: 'a' },
+      { word: 'cat', ans: 'a' },
+      { word: 'duck', ans: 'a' },
+      { word: 'pencil', ans: 'a' },
+      { word: 'ruler', ans: 'a' },
+      { word: 'apple', ans: 'an' },
+      { word: 'insect', ans: 'an' },
+      { word: 'ox', ans: 'an' },
+      { word: 'eraser', ans: 'an' },
+      { word: 'umbrella', ans: 'an' },
+      { word: 'igloo', ans: 'an' },
+      { word: 'ant', ans: 'an' },
+      { word: 'tiger', ans: 'a' },
+      { word: 'otter', ans: 'an' },
+      { word: 'boy', ans: 'a' }
+    ];
+
+    let aanList = [];
+    let aanIdx = 0;
+    let aanScore = 0;
+
+    function resetAAnGame() {
+      aanList = shuffle(aanPool).slice(0, 12);
+      aanIdx = 0;
+      aanScore = 0;
+      renderAAn();
+    }
+
+    function renderAAn() {
+      if (aanIdx >= aanList.length) {
+        document.getElementById('aanProgress').textContent = '完成！';
+        document.getElementById('aanScore').textContent = `總分：${aanScore} / ${aanList.length}`;
+        document.getElementById('aanWord').textContent = '🎉 挑戰成功！';
+        document.getElementById('aanFeedback').style.color = '#16A34A';
+        document.getElementById('aanFeedback').textContent = '你已經學會 a / an 的用法囉！';
+        return;
+      }
+      const item = aanList[aanIdx];
+      document.getElementById('aanProgress').textContent = `第 ${aanIdx + 1} / ${aanList.length} 題`;
+      document.getElementById('aanScore').textContent = `答對：${aanScore} 題`;
+      document.getElementById('aanWord').textContent = `___ ${item.word}`;
+      document.getElementById('aanFeedback').textContent = '';
+    }
+
+    function answerAAn(choice) {
+      if (aanIdx >= aanList.length) return;
+      const item = aanList[aanIdx];
+      const ok = choice === item.ans;
+      playBeep(ok);
+      const fb = document.getElementById('aanFeedback');
+      if (ok) {
+        aanScore++;
+        fb.style.color = '#16A34A';
+        fb.textContent = `✅ 正確！${item.ans} ${item.word}`;
+      } else {
+        fb.style.color = '#DC2626';
+        fb.textContent = `❌ 正確是 ${item.ans} ${item.word}`;
+      }
+      speakText(`${item.ans} ${item.word}`);
+      aanIdx++;
+      setTimeout(renderAAn, 900);
+    }
+
+    const punctData = [
+      { q: 'How are you___', ans: '?', say: 'How are you?' },
+      { q: "What's that___", ans: '?', say: "What's that?" },
+      { q: 'Good job___', ans: '!', say: 'Good job!' },
+      { q: "It's blue___", ans: '.', say: "It's blue." },
+      { q: 'What color is it___', ans: '?', say: 'What color is it?' },
+      { q: 'Cool___', ans: '!', say: 'Cool!' }
+    ];
+
+    function renderPunctuation() {
+      const list = document.getElementById('punctList');
+      list.innerHTML = punctData.map((p, i) => `
+        <div class="punct-item" id="punct-${i}">
+          <span class="punct-q">${i + 1}. ${p.q}</span>
+          <div class="punct-choices">
+            ${['.', '?', '!'].map(sym => `
+              <button class="punct-btn" onclick="checkPunct(${i}, '${sym}', this)">${sym}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkPunct(idx, sym, btn) {
+      const item = punctData[idx];
+      const ok = sym === item.ans;
+      playBeep(ok);
+      const row = document.getElementById('punct-' + idx);
+      row.querySelectorAll('.punct-btn').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+        if (b.textContent === item.ans) b.classList.add('correct');
+      });
+      if (!ok) btn.classList.add('wrong');
+      speakText(item.say);
+    }
+
+    // ==============================
+    // Data: TAB 6 General Quiz (45-Question Bank)
+    // ==============================
+    const generalQuizBank = [
+      { cat: '單字辨識', q: '「一本書」的英文是？', opts: ['a book', 'a pen', 'a ruler', 'a marker'], ans: 'a book', say: 'a book' },
+      { cat: '單字辨識', q: '「一支原子筆」的英文是？', opts: ['a pencil', 'a pen', 'an eraser', 'a book'], ans: 'a pen', say: 'a pen' },
+      { cat: '單字辨識', q: '「一支鉛筆」的英文是？', opts: ['a marker', 'a ruler', 'a pencil', 'a pen'], ans: 'a pencil', say: 'a pencil' },
+      { cat: '單字辨識', q: '「一個橡皮擦」的英文是？', opts: ['an eraser', 'a ruler', 'a book', 'a bag'], ans: 'an eraser', say: 'an eraser' },
+      { cat: '單字辨識', q: '「一把尺」的英文是？', opts: ['a pen', 'a marker', 'a ruler', 'a pencil'], ans: 'a ruler', say: 'a ruler' },
+      { cat: '單字辨識', q: '「一支白板筆」的英文是？', opts: ['a marker', 'a book', 'an eraser', 'a ruler'], ans: 'a marker', say: 'a marker' },
+      { cat: '單字辨識', q: '「藍色」的英文是？', opts: ['green', 'blue', 'red', 'black'], ans: 'blue', say: 'blue' },
+      { cat: '單字辨識', q: '「綠色」的英文是？', opts: ['yellow', 'white', 'green', 'blue'], ans: 'green', say: 'green' },
+      { cat: '單字辨識', q: '「紅色」的英文是？', opts: ['red', 'brown', 'black', 'yellow'], ans: 'red', say: 'red' },
+      { cat: '單字辨識', q: '「黃色」的英文是？', opts: ['white', 'yellow', 'green', 'red'], ans: 'yellow', say: 'yellow' },
+      { cat: '單字辨識', q: '「黑色」的英文是？', opts: ['white', 'blue', 'black', 'brown'], ans: 'black', say: 'black' },
+      { cat: '單字辨識', q: '「白色」的英文是？', opts: ['black', 'yellow', 'red', 'white'], ans: 'white', say: 'white' },
+      { cat: '單字辨識', q: '「咖啡色」的英文是？', opts: ['brown', 'black', 'blue', 'green'], ans: 'brown', say: 'brown' },
+      { cat: '單字辨識', q: '「國際標準書碼」的英文是？', opts: ['title', 'author', 'ISBN', 'illustrator'], ans: 'ISBN', say: 'ISBN' },
+      { cat: '單字辨識', q: '「書名」的英文是？', opts: ['title', 'author', 'ISBN', 'library'], ans: 'title', say: 'title' },
+      { cat: '單字辨識', q: '「書的作者」的英文是？', opts: ['illustrator', 'author', 'title', 'mall'], ans: 'author', say: 'author' },
+      { cat: '單字辨識', q: '「書的繪者」的英文是？', opts: ['author', 'title', 'illustrator', 'rainbow'], ans: 'illustrator', say: 'illustrator' },
+      { cat: '單字辨識', q: '「圖書館」的英文是？', opts: ['mall', 'library', 'rainbow', 'school bag'], ans: 'library', say: 'library' },
+      { cat: '單字辨識', q: '「大賣場」的英文是？', opts: ['library', 'school bag', 'mall', 'title'], ans: 'mall', say: 'mall' },
+      { cat: '單字辨識', q: '「彩虹」的英文是？', opts: ['rainbow', 'color', 'umbrella', 'zebra'], ans: 'rainbow', say: 'rainbow' },
+      { cat: '單字辨識', q: '「書包」的英文是？', opts: ['pencil case', 'school bag', 'mall', 'author'], ans: 'school bag', say: 'school bag' },
+      { cat: '單字辨識', q: '「禁止飲食」的英文標誌是？', opts: ['No Pets', 'No Smoking', 'No Eating or Drinking', 'Stop'], ans: 'No Eating or Drinking', say: 'No Eating or Drinking' },
+      { cat: '句型問答', q: "What's this?（這是一支白板筆）", opts: ["It's a marker.", "It's a ruler.", "It's blue.", 'Good job!'], ans: "It's a marker.", say: "What's this? It's a marker." },
+      { cat: '句型問答', q: "What's that?（那是一個橡皮擦）", opts: ["It's a eraser.", "It's an eraser.", "It's a book.", 'No Pets'], ans: "It's an eraser.", say: "What's that? It's an eraser." },
+      { cat: '句型問答', q: 'What color is it?（它是黑色的）', opts: ["It's white.", "It's red.", "It's black.", "It's green."], ans: "It's black.", say: "What color is it? It's black." },
+      { cat: '句型問答', q: '下午 4:30 見面要說什麼？', opts: ['Good morning.', 'Good afternoon.', 'How old are you?', 'No Pets'], ans: 'Good afternoon.', say: 'Good afternoon.' },
+      { cat: '句型問答', q: '早上 7:00 上學見面要說什麼？', opts: ['Good afternoon.', 'Good morning.', 'Oh, no!', 'Thank you.'], ans: 'Good morning.', say: 'Good morning.' },
+      { cat: '句型問答', q: '別人問你「How are you?」可以回答？', opts: ["I'm fine.", "It's a pen.", "It's yellow.", 'Good job!'], ans: "I'm fine.", say: "I'm fine." },
+      { cat: '句型問答', q: '別人說「Thank you.」你可以回答？', opts: ["You're welcome.", "I'm fine.", 'Oh, no!', 'I lost my bag.'], ans: "You're welcome.", say: "You're welcome." },
+      { cat: '句型問答', q: '別人誇獎你「Good job!」你可以回答？', opts: ['Thanks!', 'No Pets', 'What color is it?', 'Good morning.'], ans: 'Thanks!', say: 'Thanks!' },
+      { cat: '文法觀念', q: '選出正確冠詞：___ umbrella', opts: ['a', 'an', 'the', 'is'], ans: 'an', say: 'an umbrella' },
+      { cat: '文法觀念', q: '選出正確冠詞：___ pencil', opts: ['a', 'an', 'am', 'are'], ans: 'a', say: 'a pencil' },
+      { cat: '文法觀念', q: '選出正確冠詞：___ apple', opts: ['a', 'an', 'it', 'is'], ans: 'an', say: 'an apple' },
+      { cat: '文法觀念', q: '選出正確冠詞：___ igloo', opts: ['a', 'an', 'no', 'on'], ans: 'an', say: 'an igloo' },
+      { cat: '文法觀念', q: '選出正確冠詞：___ tiger', opts: ['a', 'an', 'is', 'my'], ans: 'a', say: 'a tiger' },
+      { cat: '文法觀念', q: '「What color is it___」結尾應填入？', opts: ['.', '?', '!', ','], ans: '?', say: 'What color is it?' },
+      { cat: '文法觀念', q: '「Good job___」結尾最適合填入？', opts: ['.', '?', '!', ','], ans: '!', say: 'Good job!' },
+      { cat: '文法觀念', q: "「It's blue___」結尾應填入？", opts: ['.', '?', '!', ','], ans: '.', say: "It's blue." },
+      { cat: '聽音辨字', q: '聽音辨字：選出你聽到的顏色', opts: ['yellow', 'green', 'blue', 'brown'], ans: 'yellow', say: 'yellow' },
+      { cat: '聽音辨字', q: '聽音辨字：選出你聽到的文具', opts: ['a ruler', 'a pen', 'a book', 'a marker'], ans: 'a ruler', say: 'a ruler' },
+      { cat: '自然發音', q: '聽音選字母：這個單字的字首字母是？', opts: ['Pp', 'Qq', 'Rr', 'Ss'], ans: 'Qq', say: 'queen' },
+      { cat: '自然發音', q: '聽音選字母：這個單字的字首字母是？', opts: ['Tt', 'Uu', 'Vv', 'Ww'], ans: 'Vv', say: 'van' },
+      { cat: '自然發音', q: '聽音選字母：這個單字的字尾字母是？', opts: ['Ww', 'Xx', 'Yy', 'Zz'], ans: 'Xx', say: 'fox' },
+      { cat: '閱讀理解', q: 'Story Time：Teddy 不見的包包是什麼顏色？', opts: ['red', 'yellow', 'black', 'blue'], ans: 'black', say: "I lost my bag. It's black." },
+      { cat: '閱讀理解', q: "Review 2：My school bag is ___（藍色）.", opts: ['red', 'blue', 'white', 'black'], ans: 'blue', say: "This is my school bag. It's blue." }
+    ];
+
+    const LAST_QUIZ_KEY = 'u3_rv2_last_quiz_ids';
+    let lastQuizIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(LAST_QUIZ_KEY) || '[]');
+      if (Array.isArray(saved)) lastQuizIds = new Set(saved);
+    } catch (e) {}
+
+    let currentQuizSet = [];
+    let wrongList = [];
+    let gqIdx = 0;
+    let gqScore = 0;
+    let gqAnswered = false;
+
+    function startGeneralQuiz() {
+      const indexed = generalQuizBank.map((item, idx) => ({ ...item, id: idx }));
+      const freshPool = shuffle(indexed.filter(item => !lastQuizIds.has(item.id)));
+      const oldPool = shuffle(indexed.filter(item => lastQuizIds.has(item.id)));
+      currentQuizSet = [...freshPool, ...oldPool].slice(0, 15).map(item => ({
+        ...item,
+        shuffledOpts: shuffle(item.opts)
+      }));
+      const newIds = currentQuizSet.map(item => item.id);
+      lastQuizIds = new Set(newIds);
+      try {
+        localStorage.setItem(LAST_QUIZ_KEY, JSON.stringify(newIds));
+      } catch (e) {}
+      wrongList = [];
+      gqIdx = 0;
+      gqScore = 0;
+      renderGeneralQuiz();
+    }
+
+    function renderGeneralQuiz() {
+      const box = document.getElementById('generalQuizBox');
+      if (gqIdx >= currentQuizSet.length) {
+        const badge = gqScore >= 13 ? '🏆' : gqScore >= 9 ? '🌟' : '💪';
+        const wrongHtml = wrongList.length
+          ? `<div class="wrong-review">
+               <h4>📌 錯題檢視（共 ${wrongList.length} 題）</h4>
+               ${wrongList.map(w => `
+                 <div class="wrong-item">
+                   <strong>${w.q}</strong><br />
+                   你的答案：${w.chosen} ｜ <span style="color:#166534;">正確答案：${w.ans}</span>
+                 </div>
+               `).join('')}
+             </div>`
+          : `<p style="color:#16A34A; font-weight:800; margin-bottom:12px;">全部答對！太厲害了！</p>`;
+        box.innerHTML = `
+          <div class="score-card">
+            <div class="score-badge">${badge}</div>
+            <div class="score-num">${gqScore} / ${currentQuizSet.length}</div>
+            ${wrongHtml}
+            <button class="action-btn" style="margin-top:12px;" onclick="startGeneralQuiz()">🔄 再測一次（換一批題目）</button>
+          </div>
+        `;
+        return;
+      }
+
+      gqAnswered = false;
+      const item = currentQuizSet[gqIdx];
+      const pct = Math.round(((gqIdx + 1) / currentQuizSet.length) * 100);
+      box.innerHTML = `
+        <div class="progress-meta">
+          <span>第 ${gqIdx + 1} / ${currentQuizSet.length} 題（題庫共 ${generalQuizBank.length} 題）</span>
+          <span style="color:#059669;">答對：${gqScore} 題</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-prompt">
+          <span class="fc-cat">${item.cat}</span>
+          <div class="quiz-q-text" style="font-size:1.12rem;">${item.q}</div>
+          <button class="fc-sound-btn" onclick="speakText('${item.say.replace(/'/g, "\\'")}')">🔊 聽提示發音</button>
+        </div>
+        <div class="options-grid" id="gqOpts">
+          ${item.shuffledOpts.map(opt => `
+            <button class="opt-btn" onclick="checkGeneralQuiz(this, '${opt.replace(/'/g, "\\'")}', '${item.ans.replace(/'/g, "\\'")}')">${opt}</button>
+          `).join('')}
+        </div>
+        <div id="gqFeedback" class="quiz-feedback"></div>
+        <div class="text-center">
+          <button id="gqNextBtn" class="action-btn hidden" onclick="gqIdx++; renderGeneralQuiz();">下一題 ➡️</button>
+        </div>
+      `;
+    }
+
+    function checkGeneralQuiz(btn, chosen, ans) {
+      if (gqAnswered) return;
+      gqAnswered = true;
+      const item = currentQuizSet[gqIdx];
+      const ok = chosen === ans;
+      playBeep(ok);
+      document.querySelectorAll('#gqOpts .opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === ans) b.classList.add('correct');
+      });
+      const fb = document.getElementById('gqFeedback');
+      if (ok) {
+        gqScore++;
+        fb.style.color = '#16A34A';
+        fb.textContent = '🎉 答對了！Awesome!';
+      } else {
+        btn.classList.add('wrong');
+        wrongList.push({ q: item.q, chosen, ans });
+        fb.style.color = '#DC2626';
+        fb.textContent = `正確答案是：${ans}`;
+      }
+      document.getElementById('gqNextBtn').classList.remove('hidden');
+    }
+
+    // ==============================
+    // Init All Sections
+    // ==============================
+    renderLessons();
+    renderFlashcards();
+    renderSongs();
+    renderPhonics();
+    resetAAnGame();
+    renderPunctuation();
+    startGeneralQuiz();
+  </script>
+</body>
+</html>
