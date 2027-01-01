@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翰林三上自然｜互動複習網</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 50%, #fefce8 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .cute-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border: 3px solid #e2e8f0;
+            box-shadow: 0 6px 0 rgba(148, 163, 184, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .big-btn {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .big-btn:active {
+            transform: translateY(2px);
+        }
+        .nav-tab.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0369a1;
+            box-shadow: 0 3px 0 #075985;
+        }
+        /* 鯉魚旗飄動動畫 */
+        @keyframes flagFlutter {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.92); }
+        }
+        .flag-flutter-weak {
+            animation: flagFlutter 1.2s ease-in-out infinite;
+            transform-origin: 0px 0px;
+        }
+        .flag-flutter-strong {
+            animation: flagFlutter 0.35s ease-in-out infinite;
+            transform-origin: 0px 0px;
+        }
+        /* 玻棒攪拌動畫 */
+        @keyframes stirAnim {
+            0% { transform: translateX(0px) rotate(0deg); }
+            25% { transform: translateX(18px) rotate(6deg); }
+            50% { transform: translateX(0px) rotate(0deg); }
+            75% { transform: translateX(-18px) rotate(-6deg); }
+            100% { transform: translateX(0px) rotate(0deg); }
+        }
+        .stirring {
+            animation: stirAnim 0.55s ease-in-out 2;
+            transform-origin: 100px 25px;
+        }
+        /* 翻牌卡片 */
+        .flip-blank {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 5.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.75rem;
+            border: 2px dashed #38bdf8;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 900;
+            transition: all 0.2s ease;
+        }
+        .flip-blank.revealed {
+            border-style: solid;
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #065f46;
+        }
+        /* 是非題按鈕：隱藏原生 radio 圓點，改用清楚的底色切換 */
+        .tf-btn input[type="radio"] {
+            display: none;
+        }
+        .tf-btn {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 3rem;
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            border-width: 2px;
+            background: #ffffff;
+            font-size: 1rem;
+            font-weight: 900;
+            transition: all 0.15s ease;
+        }
+        .tf-btn-o {
+            border-color: #7dd3fc;
+            color: #0369a1;
+        }
+        .tf-btn-o:has(input:checked) {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+            box-shadow: 0 2px 0 #075985;
+        }
+        .tf-btn-x {
+            border-color: #fda4af;
+            color: #be123c;
+        }
+        .tf-btn-x:has(input:checked) {
+            background: #e11d48;
+            border-color: #be123c;
+            color: #ffffff;
+            box-shadow: 0 2px 0 #9f1239;
+        }
+    </style>
+</head>
+<body class="pb-12">
+
+    <!-- ==================== 頂部固定導覽列 ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center shadow shrink-0 border-2 border-white">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-xl font-black text-slate-800 leading-tight">翰林三上自然｜互動複習網</h1>
+                        <p class="text-xs font-bold text-emerald-700">第3單元：風與空氣 &amp; 第4單元：奇妙的溶解</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 6 個頂部分頁：手機可橫向滑動不擠壓 -->
+            <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="主導覽">
+                <button type="button" data-page="home" class="nav-tab active whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-700">🏠 首頁</button>
+                <button type="button" data-page="u3" class="nav-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-700">🌬️ 風與空氣</button>
+                <button type="button" data-page="u4" class="nav-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-700">🧪 奇妙溶解</button>
+                <button type="button" data-page="lab" class="nav-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-700">🔬 互動實驗</button>
+                <button type="button" data-page="quiz" class="nav-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-slate-200 bg-white text-slate-700">🏆 隨堂測驗</button>
+                <button type="button" data-page="mock" class="nav-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-sm font-black border-2 border-rose-300 bg-rose-50 text-rose-700">📝 模擬期末考</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-5 sm:pt-7 space-y-6">
+
+        <!-- ==================== 1. 【首頁】 ==================== -->
+        <section id="page-home" class="page-section space-y-6">
+            <!-- 歡迎橫幅與進度儀表板 -->
+            <div class="cute-card p-5 sm:p-7 bg-gradient-to-br from-sky-50 via-white to-emerald-50 border-sky-300 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-300 text-amber-950 text-xs font-black mb-2">108 課綱新版｜國小三年級上學期</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">歡迎來到自然科學小樂園！</h2>
+                        <p class="text-sm sm:text-base font-medium text-slate-600 mt-1">邊玩互動實驗邊複習重點，期末考一定可以拿高分喔！</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div id="dash-percent" class="text-sm font-black text-sky-700 mb-1">總完成度 0%</div>
+                        <div class="w-40 sm:w-48 h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                            <div id="dash-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 項學習進度卡片 -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-black text-sky-700">單元閱讀進度</div>
+                        <div id="dash-units" class="text-xl sm:text-2xl font-black text-sky-900 mt-1">0 / 2 單元</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-black text-emerald-700">已完成互動實驗</div>
+                        <div id="dash-labs" class="text-xl sm:text-2xl font-black text-emerald-900 mt-1">0 / 4 實驗</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-black text-amber-700">隨堂測驗最高分</div>
+                        <div id="dash-score" class="text-xl sm:text-2xl font-black text-amber-900 mt-1">尚未挑戰</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-black text-rose-700">模擬期末考成績</div>
+                        <div id="dash-mock-score" class="text-xl sm:text-2xl font-black text-rose-900 mt-1">尚未作答</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 個模組快速入口卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <button type="button" data-goto="u3" class="big-btn cute-card p-5 text-left hover:bg-sky-50 border-sky-200 flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-3xl flex items-center justify-center shrink-0 border-2 border-sky-200">🌬️</div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-sky-500 text-white">單元 3</span>
+                        <h3 class="text-lg font-black text-sky-900">風與空氣</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium">風力風向、蒲福風級滑桿、上風處、空氣性質與學習快易通。</p>
+                    </div>
+                </button>
+
+                <button type="button" data-goto="u4" class="big-btn cute-card p-5 text-left hover:bg-emerald-50 border-emerald-200 flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-3xl flex items-center justify-center shrink-0 border-2 border-emerald-200">🧪</div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-500 text-white">單元 4</span>
+                        <h3 class="text-lg font-black text-emerald-900">奇妙的溶解</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium">物質特徵、器材配對、洗衣膠囊、溶解 vs 融化大區分！</p>
+                    </div>
+                </button>
+
+                <button type="button" data-goto="lab" class="big-btn cute-card p-5 text-left hover:bg-purple-50 border-purple-200 flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-3xl flex items-center justify-center shrink-0 border-2 border-purple-200">🔬</div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-500 text-white">4 大實驗</span>
+                        <h3 class="text-lg font-black text-purple-900">互動實驗室</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium">風向觀測台、壓縮注射筒、可加水溶解燒杯、量筒讀數遊戲。</p>
+                    </div>
+                </button>
+
+                <button type="button" data-goto="quiz" class="big-btn cute-card p-5 text-left hover:bg-amber-50 border-amber-200 flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-3xl flex items-center justify-center shrink-0 border-2 border-amber-200">🏆</div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-500 text-white">36 題精選題庫</span>
+                        <h3 class="text-lg font-black text-amber-900">隨堂測驗</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium">分單元或綜合挑戰，每次隨機抽 10 題，附白話解析與錯題回顧。</p>
+                    </div>
+                </button>
+
+                <button type="button" data-goto="mock" class="big-btn cute-card p-5 text-left hover:bg-rose-50 border-rose-300 flex items-start gap-4 sm:col-span-2 lg:col-span-2">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-3xl flex items-center justify-center shrink-0 border-2 border-rose-200">📝</div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-500 text-white">滿分 100 分・仿莒光國小期中考題型</span>
+                        <h3 class="text-lg font-black text-rose-900">模擬期末考（完整試卷）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium">包含壹、是非題（40分）、貳、選擇題（40分）、參、配合題（15分）、肆、科學閱讀題（5分），支援交卷自動計分與解析！</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 【風與空氣（單元 3）】 ==================== -->
+        <section id="page-u3" class="page-section hidden space-y-6">
+            <div class="cute-card p-5 sm:p-6 bg-sky-50 border-sky-300 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-black text-sky-900">🌬️ 單元 3：風與空氣</h2>
+                    <p class="text-sm font-bold text-sky-700">認識風力、風向、指北針與奇妙的空氣特性</p>
+                </div>
+                <button type="button" id="btn-mark-u3" class="big-btn px-5 py-2.5 rounded-full bg-sky-600 text-white font-black text-sm shadow">✓ 標記本單元已讀完</button>
+            </div>
+
+            <!-- 3-1 重點 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-sky-200">
+                <h3 class="text-xl font-black text-sky-900 border-b-2 border-sky-100 pb-2">3-1 風力與風向</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+                    <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-100 space-y-1.5">
+                        <h4 class="font-black text-sky-900">🚩 判斷風的存在與強弱（風力）</h4>
+                        <p>我們可以從<strong>樹葉飄動、風車轉動、風鈴響、頭髮飛起</strong>知道風的存在。</p>
+                        <p>旗子飄得愈高、風車轉得愈快，代表<strong>風力愈強</strong>。</p>
+                    </div>
+                    <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-100 space-y-1.5">
+                        <h4 class="font-black text-sky-900">🧭 風向與指北針</h4>
+                        <p><strong>風向是「風吹來的方向」</strong>，與旗子飄動方向<strong>相反</strong>（例：旗子往東飄，代表是<strong>西風</strong>）。</p>
+                        <p>使用指北針步驟：①平放等靜止 → ②轉盤面讓指針指北端對準「北」 → ③讀出正確方位。<strong>不可靠近電器、鐵製品與磁鐵</strong>！</p>
+                    </div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 text-sm sm:text-base">
+                    <h4 class="font-black text-amber-900 mb-1">🛠️ 自製風力風向計小撇步</h4>
+                    <p>紙條要選<strong>較輕、較軟</strong>的材質（如衛生紙條），且<strong>不能卡住竹筷</strong>才能隨風轉動；觀測時要選擇四周沒有建築物擋住的<strong>空曠處</strong>。</p>
+                </div>
+            </div>
+
+            <!-- 蒲福風級互動滑桿 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-teal-300 bg-gradient-to-br from-teal-50 to-white">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-black text-teal-900">📊 蒲福風級互動對照表（0～12 級）</h3>
+                    <span id="beaufort-badge" class="px-4 py-1 rounded-full bg-teal-600 text-white font-black text-sm">0 級：無風</span>
+                </div>
+                <input type="range" id="beaufort-slider" min="0" max="12" value="0" class="w-full accent-teal-600 cursor-pointer h-3">
+                <div class="flex justify-between text-xs font-black text-teal-700 px-1">
+                    <span>0級</span><span>3級</span><span>6級</span><span>9級</span><span>12級</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border-2 border-teal-200 flex items-center gap-4">
+                    <div id="beaufort-emoji" class="text-4xl sm:text-5xl shrink-0">🕯️</div>
+                    <div>
+                        <div id="beaufort-title" class="text-lg font-black text-teal-900">0 級｜無風</div>
+                        <p id="beaufort-desc" class="text-sm sm:text-base font-medium text-slate-700 mt-0.5">煙直直往上升，沒有飄動，感覺不到風。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-2 奇妙的空氣 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-emerald-200">
+                <h3 class="text-xl font-black text-emerald-900 border-b-2 border-emerald-100 pb-2">3-2 奇妙的空氣</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <div class="text-2xl mb-1">🫧</div>
+                        <h4 class="font-black text-emerald-900">到處都有空氣</h4>
+                        <p class="text-slate-700 mt-1">透明無色，存在我們四周，海綿的空隙裡也有空氣。</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <div class="text-2xl mb-1">💨</div>
+                        <h4 class="font-black text-emerald-900">流動產生風</h4>
+                        <p class="text-slate-700 mt-1">空氣流動就會形成風；扇子搧越快、風扇轉越快，風力越強。</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <div class="text-2xl mb-1">🎈</div>
+                        <h4 class="font-black text-emerald-900">無固定形狀、占空間</h4>
+                        <p class="text-slate-700 mt-1">能填入各種形狀（氣球、加油棒）；倒壓杯子入水，紙團不會溼。</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <div class="text-2xl mb-1">💉</div>
+                        <h4 class="font-black text-emerald-900">可以被壓縮</h4>
+                        <p class="text-slate-700 mt-1">空氣擠壓後空間變小，放開會彈回；<strong>水無法被壓縮</strong>。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-3 生活與科學閱讀 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-amber-200">
+                <h3 class="text-xl font-black text-amber-900 border-b-2 border-amber-100 pb-2">3-3 空氣、風與生活（必考生活素養）</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 space-y-1">
+                        <h4 class="font-black text-amber-900">🤧 上風處 vs 下風處</h4>
+                        <p>靠近風吹來處是<strong>上風處</strong>，風吹去處是<strong>下風處</strong>。打噴嚏位於上風處病菌易隨風吹往下風處；<strong>烤肉要站上風處</strong>才不會被煙燻到（例：吹南風就站南方）。</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 space-y-1">
+                        <h4 class="font-black text-amber-900">🎏 風向袋的秘密</h4>
+                        <p>機場跑道旁常裝設<strong>紅白相間</strong>的風向袋，裝在高處空曠處避免干擾。能從遠處判斷風力與風向（朝南飄代表吹<strong>北風</strong>），幫助機師注意側風安全起降。</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 space-y-1">
+                        <h4 class="font-black text-amber-900">🐓 歷史上的風向雞</h4>
+                        <p>兩千多年前中國使用羽毛製的「<strong>俔</strong>」，後來改良成「<strong>候風銅鳥</strong>」，西洋則常見屋頂上的公雞造型「<strong>風向雞</strong>」，都能隨風轉動判斷風向。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 單元 3 學習快易通（8 格互動填空） -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-indigo-300 bg-indigo-50/50">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-black text-indigo-900">✨ 學習快易通｜點藍框翻開答案（8 格）</h3>
+                    <button type="button" class="btn-reveal-all big-btn px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-black" data-group="u3">全部顯示答案</button>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-indigo-200 space-y-3 text-sm sm:text-base font-bold leading-loose">
+                    <p>1. 風力可以從紙條飄動的高低來判斷風的 <span class="flip-blank" data-group="u3" data-ans="強弱">點我看答案</span> 。</p>
+                    <p>2. 紙條不飄動代表 <span class="flip-blank" data-group="u3" data-ans="無風">點我看答案</span> ；飄動低於記號代表 <span class="flip-blank" data-group="u3" data-ans="弱風">點我看答案</span> ；高於記號代表 <span class="flip-blank" data-group="u3" data-ans="強風">點我看答案</span> 。</p>
+                    <p>3. 風向是風「吹來」的方向，與物體飄動的方向會 <span class="flip-blank" data-group="u3" data-ans="相反">點我看答案</span> 。</p>
+                    <p>4. 空氣流動時會產生 <span class="flip-blank" data-group="u3" data-ans="風">點我看答案</span> 。</p>
+                    <p>5. 空氣沒有固定的 <span class="flip-blank" data-group="u3" data-ans="形狀">點我看答案</span> ，但空氣占有 <span class="flip-blank" data-group="u3" data-ans="空間">點我看答案</span> 。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 【奇妙溶解（單元 4）】 ==================== -->
+        <section id="page-u4" class="page-section hidden space-y-6">
+            <div class="cute-card p-5 sm:p-6 bg-emerald-50 border-emerald-300 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-black text-emerald-900">🧪 單元 4：奇妙的溶解</h2>
+                    <p class="text-sm font-bold text-emerald-700">分辨物質、器材使用、溶解限量與「溶解 vs 融化」大區分</p>
+                </div>
+                <button type="button" id="btn-mark-u4" class="big-btn px-5 py-2.5 rounded-full bg-emerald-600 text-white font-black text-sm shadow">✓ 標記本單元已讀完</button>
+            </div>
+
+            <!-- 4-1 物質特徵比較表 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-emerald-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-100 pb-2">
+                    <h3 class="text-xl font-black text-emerald-900">4-1 分辨物質的方法</h3>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-black">⚠️ 絕對不可以用嘴嘗！</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm sm:text-base text-left border-collapse rounded-2xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-emerald-100 text-emerald-950 font-black">
+                                <th class="p-3 border border-emerald-200">物質名稱</th>
+                                <th class="p-3 border border-emerald-200">顏色（眼看）</th>
+                                <th class="p-3 border border-emerald-200">氣味（鼻聞）</th>
+                                <th class="p-3 border border-emerald-200">溶解情形</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-bold text-slate-700">
+                            <tr class="bg-white">
+                                <td class="p-3 border border-emerald-100">食鹽</td>
+                                <td class="p-3 border border-emerald-100">白色</td>
+                                <td class="p-3 border border-emerald-100">沒有氣味</td>
+                                <td class="p-3 border border-emerald-100 text-emerald-700">完全溶解</td>
+                            </tr>
+                            <tr class="bg-emerald-50/40">
+                                <td class="p-3 border border-emerald-100">特砂（白砂糖）</td>
+                                <td class="p-3 border border-emerald-100">白色</td>
+                                <td class="p-3 border border-emerald-100">甜甜的</td>
+                                <td class="p-3 border border-emerald-100 text-emerald-700">完全溶解</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-3 border border-emerald-100">二砂（黃砂糖）</td>
+                                <td class="p-3 border border-emerald-100">黃褐色</td>
+                                <td class="p-3 border border-emerald-100">甜甜的</td>
+                                <td class="p-3 border border-emerald-100 text-emerald-700">完全溶解</td>
+                            </tr>
+                            <tr class="bg-emerald-50/40">
+                                <td class="p-3 border border-emerald-100">細沙</td>
+                                <td class="p-3 border border-emerald-100">黑色 / 灰色</td>
+                                <td class="p-3 border border-emerald-100">沒有氣味（粗粗的）</td>
+                                <td class="p-3 border border-emerald-100 text-rose-600">不能完全溶解</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-600">💡 觀察重點：<strong>食鹽和特砂</strong>顏色相似，但<strong>氣味</strong>不同；<strong>二砂和特砂</strong>都是糖，但<strong>顏色</strong>明顯不同。</p>
+            </div>
+
+            <!-- 實驗器材配對卡 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-sky-200">
+                <h3 class="text-xl font-black text-sky-900 border-b-2 border-sky-100 pb-2">🧰 實驗器材 A～D 配對重點</h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-black">A 量匙</span>
+                        <p class="font-bold text-slate-700 mt-2">量取物質，每次要刮成「<strong>一平匙</strong>」，控制加入量相同。</p>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-black">B 量筒</span>
+                        <p class="font-bold text-slate-700 mt-2">精準量取水量，眼睛要「<strong>平視水面最低處</strong>」讀刻度。</p>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-black">C 燒杯</span>
+                        <p class="font-bold text-slate-700 mt-2">盛裝實驗物質，材質透明方便觀察溶解現象。</p>
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-black">D 玻棒</span>
+                        <p class="font-bold text-slate-700 mt-2">用來攪拌加快溶解速度（但<strong>不能增加溶解總量</strong>）。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-2 & 4-3 科學閱讀 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-purple-200">
+                <h3 class="text-xl font-black text-purple-900 border-b-2 border-purple-100 pb-2">4-2 &amp; 4-3 溶解限量與科學閱讀</h3>
+                <div class="bg-purple-50 rounded-2xl p-4 border-2 border-purple-200 text-sm sm:text-base font-bold text-purple-950">
+                    📌 <strong>固定水量中，物質溶解的量是有限的！</strong>想讓沉澱繼續溶解，必須<strong>增加水量</strong>或<strong>提高水溫</strong>。
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 space-y-1">
+                        <h4 class="font-black text-purple-900">💊 神奇又便利的洗衣膠囊</h4>
+                        <p class="text-slate-700">外膜可<strong>溶解於水</strong>釋出成分。藥物膠囊隔離苦味；洗衣膠囊定量省事，可同時清潔、柔軟與芳香除臭。</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 space-y-1">
+                        <h4 class="font-black text-purple-900">🖊️ 水性筆 vs 油性筆</h4>
+                        <p class="text-slate-700"><strong>水性筆</strong>（鋼筆、白板筆）可溶於水易暈開；<strong>油性筆</strong>（麥克筆、油漆筆）不溶於水，需用<strong>酒精、甘油或去光水</strong>清除。</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 space-y-1">
+                        <h4 class="font-black text-purple-900">🍋 沖泡檸檬紅茶</h4>
+                        <p class="text-slate-700">杯底沉澱原因：沒充分攪拌、開水不夠、太早加冰塊（水溫低）。覺得太甜可以<strong>再加一些開水</strong>稀釋。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 必考觀念大區分：溶解 vs 融化 -->
+            <div class="cute-card p-5 sm:p-6 space-y-5 border-rose-300 bg-gradient-to-br from-rose-50/70 via-white to-amber-50/70">
+                <h3 class="text-xl sm:text-2xl font-black text-rose-900">🔍 必考觀念大區分：溶解 vs 融化</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm sm:text-base text-left border-collapse rounded-2xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-rose-100 text-rose-950 font-black">
+                                <th class="p-3 border border-rose-200">比較項目</th>
+                                <th class="p-3 border border-rose-200 text-sky-900">💧 溶解（氵）</th>
+                                <th class="p-3 border border-rose-200 text-orange-900">🔥 融化</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-bold text-slate-700">
+                            <tr class="bg-white">
+                                <td class="p-3 border border-rose-100">需要條件</td>
+                                <td class="p-3 border border-rose-100">需要<strong>液體</strong>（水、酒精）</td>
+                                <td class="p-3 border border-rose-100">需要<strong>溫度升高</strong>（受熱）</td>
+                            </tr>
+                            <tr class="bg-rose-50/30">
+                                <td class="p-3 border border-rose-100">發生變化</td>
+                                <td class="p-3 border border-rose-100">顆粒變小看不見，與液體均勻混合</td>
+                                <td class="p-3 border border-rose-100">固體受熱變成液體</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-3 border border-rose-100">記憶口訣</td>
+                                <td class="p-3 border border-rose-100 text-sky-700">有三點水（氵），要靠水！</td>
+                                <td class="p-3 border border-rose-100 text-orange-700">受熱變軟變液體，不需水！</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-1">
+                        <h4 class="font-black text-sky-900">💧 屬於「溶解」的實例</h4>
+                        <ul class="list-disc pl-5 font-bold text-slate-700 space-y-1">
+                            <li>綠豆湯加砂糖變甜</li>
+                            <li>湯裡加食鹽調味</li>
+                            <li>維他命 C 發泡錠泡開水</li>
+                            <li>洗衣膠囊外膜遇水散開</li>
+                            <li>酒精擦掉油性麥克筆跡</li>
+                        </ul>
+                    </div>
+                    <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 space-y-1">
+                        <h4 class="font-black text-orange-900">🔥 屬於「融化」的實例</h4>
+                        <ul class="list-disc pl-5 font-bold text-slate-700 space-y-1">
+                            <li>夏天冰塊變成一灘水</li>
+                            <li>冰淇淋沒趕快吃滴下來</li>
+                            <li>點燃蠟燭流下蠟油</li>
+                            <li>固體奶油放熱鍋變液體油</li>
+                            <li>巧克力曬太陽變軟變稀</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-sm font-bold text-amber-950">
+                    ⚠️ <strong>容易踩雷小陷阱：</strong>「冰塊放進水裡變不見」是<strong>融化</strong>（受熱變水）；「砂糖放進熱水裡變不見」是<strong>溶解</strong>（熱水只是加速與增加溶解量）。
+                </div>
+
+                <!-- 溶解 vs 融化 快問快答 -->
+                <div class="bg-white border-2 border-rose-200 rounded-2xl p-4 sm:p-5 space-y-3 text-center">
+                    <div class="text-xs font-black text-rose-600">🎮 快問快答小遊戲</div>
+                    <div id="dm-progress" class="text-xs font-bold text-slate-500">第 1 題 / 共 6 題</div>
+                    <div id="dm-question" class="text-lg sm:text-xl font-black text-slate-800 py-2">載入中...</div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" id="btn-dm-dissolve" class="big-btn px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-black shadow">💧 這是溶解</button>
+                        <button type="button" id="btn-dm-melt" class="big-btn px-6 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-black shadow">🔥 這是融化</button>
+                    </div>
+                    <div id="dm-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+                    <button type="button" id="btn-dm-next" class="hidden big-btn px-5 py-2 rounded-full bg-slate-800 text-white text-sm font-black">下一題 →</button>
+                </div>
+            </div>
+
+            <!-- 單元 4 學習快易通（6 格互動填空） -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-indigo-300 bg-indigo-50/50">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-black text-indigo-900">✨ 學習快易通｜點藍框翻開答案（6 格）</h3>
+                    <button type="button" class="btn-reveal-all big-btn px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-black" data-group="u4">全部顯示答案</button>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-indigo-200 space-y-3 text-sm sm:text-base font-bold leading-loose">
+                    <p>1. 用鼻子聞可以觀察物質的 <span class="flip-blank" data-group="u4" data-ans="氣味">點我看答案</span> 。</p>
+                    <p>2. 可以完全溶解在水中的物質，例如： <span class="flip-blank" data-group="u4" data-ans="食鹽">點我看答案</span> （或砂糖）。</p>
+                    <p>3. 用量匙量取物質時，要刮成 <span class="flip-blank" data-group="u4" data-ans="平匙">點我看答案</span> ，量才會一樣多。</p>
+                    <p>4. 可以利用 <span class="flip-blank" data-group="u4" data-ans="量筒">點我看答案</span> 量取精準的水量，眼睛要 <span class="flip-blank" data-group="u4" data-ans="平視">點我看答案</span> 水面最低處。</p>
+                    <p>5. 提高 <span class="flip-blank" data-group="u4" data-ans="水溫">點我看答案</span> 或增加水量，可以讓物質溶解的量變多。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 【互動實驗室】 ==================== -->
+        <section id="page-lab" class="page-section hidden space-y-6">
+            <!-- 實驗一：風向與風力觀測台（CSS Grid 3x3 精準置中） -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-sky-300">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-black text-sky-900">實驗一：風向與風力觀測台</h2>
+                    <span id="badge-lab1" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black">尚未完成</span>
+                </div>
+
+                <!-- 3x3 Grid：北正上方水平置中、南正下方水平置中、西左、東右 -->
+                <div class="max-w-sm mx-auto bg-gradient-to-b from-sky-100 to-sky-50 border-4 border-sky-300 rounded-3xl p-4 relative">
+                    <div class="grid grid-cols-3 grid-rows-3 items-center justify-items-center aspect-square">
+                        <!-- 第 1 列 -->
+                        <div></div>
+                        <div class="text-lg font-black text-sky-900 self-start">北</div>
+                        <div class="self-start justify-self-end">
+                            <span id="wind-badge" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-black">西風</span>
+                        </div>
+                        <!-- 第 2 列 -->
+                        <div class="text-lg font-black text-sky-900 justify-self-start">西</div>
+                        <div class="w-full h-full flex items-center justify-center relative">
+                            <svg id="wind-svg" viewBox="0 0 220 220" class="w-full h-full overflow-visible">
+                                <!-- 地面綠盤 -->
+                                <ellipse cx="110" cy="182" rx="68" ry="18" fill="#86efac" stroke="#22c55e" stroke-width="2"></ellipse>
+                                <!-- 藍色風向箭頭（由風吹來方向指向中心） -->
+                                <g id="wind-arrow-group">
+                                    <line x1="22" y1="110" x2="78" y2="110" stroke="#0284c7" stroke-width="7" stroke-linecap="round"></line>
+                                    <polygon points="88,110 70,99 70,121" fill="#0284c7"></polygon>
+                                </g>
+                                <!-- 旗桿 -->
+                                <line x1="110" y1="54" x2="110" y2="180" stroke="#475569" stroke-width="8" stroke-linecap="round"></line>
+                                <!-- 鯉魚旗（原點 110,68，預設向右/東方飄揚） -->
+                                <g id="flag-group" transform="translate(110, 68)">
+                                    <g id="flag-flutter">
+                                        <!-- 魚身（魚頭在 0,0，魚尾向右/東延伸至 72） -->
+                                        <path d="M 4,-12 L 66,-18 L 52,0 L 66,18 L 4,12 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"></path>
+                                        <!-- 魚眼 -->
+                                        <circle cx="16" cy="-4" r="3.5" fill="#ffffff"></circle>
+                                        <circle cx="17" cy="-4" r="1.8" fill="#0f172a"></circle>
+                                        <!-- 魚鱗紋路 -->
+                                        <path d="M 32,-10 Q 38,0 32,10" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"></path>
+                                        <path d="M 44,-9 Q 49,0 44,9" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"></path>
+                                    </g>
+                                </g>
+                                <circle cx="110" cy="52" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="text-lg font-black text-sky-900 justify-self-end">東</div>
+                        <!-- 第 3 列 -->
+                        <div></div>
+                        <div class="text-lg font-black text-sky-900 self-end">南</div>
+                        <div></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 max-w-lg mx-auto">
+                    <div class="text-sm font-black text-slate-700">選擇風向（8 方位）：</div>
+                    <div class="grid grid-cols-4 gap-2" id="wind-dir-btns">
+                        <button type="button" data-dir="N" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">北風</button>
+                        <button type="button" data-dir="NE" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">東北風</button>
+                        <button type="button" data-dir="E" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">東風</button>
+                        <button type="button" data-dir="SE" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">東南風</button>
+                        <button type="button" data-dir="S" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">南風</button>
+                        <button type="button" data-dir="SW" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">西南風</button>
+                        <button type="button" data-dir="W" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-500 bg-sky-500 font-black text-sm text-white">西風</button>
+                        <button type="button" data-dir="NW" class="wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900">西北風</button>
+                    </div>
+                    <div class="text-sm font-black text-slate-700 pt-1">選擇風力：</div>
+                    <div class="flex flex-wrap gap-2" id="wind-pow-btns">
+                        <button type="button" data-pow="none" class="wind-pow-btn big-btn px-5 py-2 rounded-xl border-2 border-emerald-200 bg-white font-black text-sm text-emerald-900">無風</button>
+                        <button type="button" data-pow="weak" class="wind-pow-btn big-btn px-5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-500 font-black text-sm text-white">弱風</button>
+                        <button type="button" data-pow="strong" class="wind-pow-btn big-btn px-5 py-2 rounded-xl border-2 border-rose-200 bg-white font-black text-sm text-rose-700">強風</button>
+                    </div>
+                    <div id="wind-info" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 text-sm font-bold text-sky-950"></div>
+                </div>
+            </div>
+
+            <!-- 實驗二：空氣 vs 水壓縮注射筒 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-indigo-300">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-black text-indigo-900">實驗二：空氣 vs 水壓縮注射筒</h2>
+                    <span id="badge-lab2" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black">尚未完成</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" id="btn-syr-air" class="big-btn px-5 py-2 rounded-full border-2 border-indigo-500 bg-indigo-500 text-white font-black text-sm">🫧 裝入空氣</button>
+                    <button type="button" id="btn-syr-water" class="big-btn px-5 py-2 rounded-full border-2 border-sky-300 bg-white text-sky-800 font-black text-sm">💧 裝入水</button>
+                </div>
+                <div class="max-w-md mx-auto bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+                    <svg viewBox="0 0 340 120" class="w-full h-auto">
+                        <!-- 橡膠塞 -->
+                        <rect x="20" y="38" width="16" height="44" rx="4" fill="#334155"></rect>
+                        <!-- 針筒外殼 -->
+                        <rect x="36" y="30" width="220" height="60" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="4"></rect>
+                        <!-- 內容物區域 -->
+                        <rect id="syr-fill" x="38" y="32" width="180" height="56" fill="#e0e7ff"></rect>
+                        <!-- 空氣分子群組 -->
+                        <g id="syr-particles"></g>
+                        <!-- 活塞頭與推桿 -->
+                        <g id="syr-plunger">
+                            <rect x="218" y="32" width="16" height="56" rx="3" fill="#1e293b"></rect>
+                            <rect x="234" y="53" width="82" height="14" fill="#94a3b8"></rect>
+                            <rect x="316" y="34" width="12" height="52" rx="4" fill="#475569"></rect>
+                        </g>
+                    </svg>
+                </div>
+                <div class="max-w-md mx-auto space-y-2 text-center">
+                    <label class="text-sm font-black text-indigo-900">拖曳滑桿用力擠壓活塞（放開會彈回喔！）</label>
+                    <input type="range" id="syr-slider" min="0" max="100" value="0" class="w-full accent-indigo-600 cursor-pointer h-3">
+                    <div id="syr-msg" class="text-sm font-bold text-indigo-950 bg-indigo-50 border border-indigo-200 rounded-xl p-2.5">目前裝有「空氣」，試著往右推推看！</div>
+                </div>
+            </div>
+
+            <!-- 實驗三：溶解與飽和燒杯實驗（按鈕完全分開＋可加水） -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-emerald-300">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-black text-emerald-900">實驗三：溶解與飽和燒杯實驗</h2>
+                    <span id="badge-lab3" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black">尚未完成</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" data-sub="salt" class="sub-btn big-btn px-4 py-1.5 rounded-full border-2 border-emerald-500 bg-emerald-500 text-white font-black text-sm">🧂 食鹽</button>
+                    <button type="button" data-sub="sugar" class="sub-btn big-btn px-4 py-1.5 rounded-full border-2 border-amber-300 bg-white text-amber-900 font-black text-sm">🍬 砂糖</button>
+                    <button type="button" data-sub="sand" class="sub-btn big-btn px-4 py-1.5 rounded-full border-2 border-slate-300 bg-white text-slate-800 font-black text-sm">🪨 細沙</button>
+                    <span class="mx-1 text-slate-300">|</span>
+                    <button type="button" id="btn-temp-normal" class="big-btn px-4 py-1.5 rounded-full border-2 border-sky-500 bg-sky-500 text-white font-black text-sm">常溫水</button>
+                    <button type="button" id="btn-temp-warm" class="big-btn px-4 py-1.5 rounded-full border-2 border-rose-300 bg-white text-rose-700 font-black text-sm">溫熱水 (+2匙上限)</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center max-w-2xl mx-auto">
+                    <div class="bg-slate-50 border-2 border-emerald-200 rounded-3xl p-4 flex justify-center">
+                        <svg viewBox="0 0 200 220" class="w-48 h-auto overflow-visible">
+                            <!-- 水層（動態高度） -->
+                            <rect id="beaker-water" x="44" y="130" width="112" height="72" rx="4" fill="#bae6fd" opacity="0.85"></rect>
+                            <!-- 刻度線 -->
+                            <text x="164" y="200" font-size="10" font-weight="bold" fill="#64748b">50</text>
+                            <text x="164" y="168" font-size="10" font-weight="bold" fill="#64748b">100</text>
+                            <text x="164" y="136" font-size="10" font-weight="bold" fill="#64748b">150</text>
+                            <text x="164" y="104" font-size="10" font-weight="bold" fill="#64748b">200</text>
+                            <text x="164" y="72" font-size="10" font-weight="bold" fill="#64748b">250</text>
+                            <!-- 顆粒層 -->
+                            <g id="beaker-grains"></g>
+                            <!-- 玻璃棒 -->
+                            <line id="beaker-rod" x1="100" y1="22" x2="100" y2="192" stroke="#64748b" stroke-width="6" stroke-linecap="round" opacity="0.85"></line>
+                            <!-- 燒杯外框 -->
+                            <path d="M 38 45 L 42 198 Q 42 204 48 204 L 152 204 Q 158 204 158 198 L 162 45" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm font-black">
+                            <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-2">
+                                <div class="text-sky-700 text-xs">水量</div>
+                                <div id="stat-water" class="text-lg text-sky-900">100 mL</div>
+                            </div>
+                            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-2">
+                                <div class="text-emerald-700 text-xs">已溶解</div>
+                                <div id="stat-dissolved" class="text-lg text-emerald-900">0 匙</div>
+                            </div>
+                            <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-2">
+                                <div class="text-amber-700 text-xs">杯底沉澱</div>
+                                <div id="stat-sediment" class="text-lg text-amber-900">0 匙</div>
+                            </div>
+                        </div>
+                        <div id="beaker-msg" class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-sm font-bold text-emerald-950">目前水量 100 mL，最多可溶解 4 匙「食鹽」。請先按「加入一平匙」！</div>
+                        <!-- 完全分開獨立的四個按鈕 -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" id="btn-beaker-add" class="big-btn py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow">🥄 加入一平匙</button>
+                            <button type="button" id="btn-beaker-stir" class="big-btn py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow">🥢 攪拌</button>
+                            <button type="button" id="btn-beaker-water" class="big-btn py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm shadow">💧 加水 (+50mL)</button>
+                            <button type="button" id="btn-beaker-reset" class="big-btn py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm">🔄 重設燒杯</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 實驗四：量筒讀數小遊戲 -->
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-amber-300">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-black text-amber-900">實驗四：量筒讀數小遊戲</h2>
+                    <span id="badge-lab4" class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black">尚未完成</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center max-w-2xl mx-auto">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-4 flex justify-center">
+                        <svg viewBox="0 0 180 220" class="w-40 h-auto">
+                            <rect x="65" y="25" width="50" height="175" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="4"></rect>
+                            <rect x="45" y="196" width="90" height="12" rx="4" fill="#334155"></rect>
+                            <!-- 水面 -->
+                            <rect id="cyl-water" x="67" y="100" width="46" height="98" fill="#7dd3fc"></rect>
+                            <!-- 凹液面 -->
+                            <path id="cyl-meniscus" d="M 67 100 Q 90 106 113 100" fill="none" stroke="#0284c7" stroke-width="3"></path>
+                            <!-- 刻度 10~50 -->
+                            <g font-size="11" font-weight="bold" fill="#334155">
+                                <line x1="65" y1="168" x2="80" y2="168" stroke="#334155" stroke-width="2"></line><text x="122" y="172">10</text>
+                                <line x1="65" y1="138" x2="80" y2="138" stroke="#334155" stroke-width="2"></line><text x="122" y="142">20</text>
+                                <line x1="65" y1="108" x2="80" y2="108" stroke="#334155" stroke-width="2"></line><text x="122" y="112">30</text>
+                                <line x1="65" y1="78" x2="80" y2="78" stroke="#334155" stroke-width="2"></line><text x="122" y="82">40</text>
+                                <line x1="65" y1="48" x2="80" y2="48" stroke="#334155" stroke-width="2"></line><text x="122" y="52">50</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="text-sm font-black text-slate-700">1. 請選擇正確的觀察視角：</div>
+                        <div class="flex gap-2">
+                            <button type="button" data-eye="top" class="cyl-eye-btn big-btn flex-1 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm font-black">俯視</button>
+                            <button type="button" data-eye="level" class="cyl-eye-btn big-btn flex-1 py-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-white text-sm font-black">平視</button>
+                            <button type="button" data-eye="bottom" class="cyl-eye-btn big-btn flex-1 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm font-black">仰視</button>
+                        </div>
+                        <div class="text-sm font-black text-slate-700">2. 水量刻度是多少 mL？</div>
+                        <div class="flex flex-wrap gap-2" id="cyl-opts"></div>
+                        <div class="flex gap-2">
+                            <button type="button" id="btn-cyl-check" class="big-btn flex-1 py-2.5 rounded-xl bg-amber-500 text-white font-black text-sm shadow">✓ 確認答案</button>
+                            <button type="button" id="btn-cyl-new" class="big-btn px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-black text-sm">換一題</button>
+                        </div>
+                        <div id="cyl-msg" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 【隨堂測驗】 ==================== -->
+        <section id="page-quiz" class="page-section hidden space-y-6">
+            <div id="quiz-setup" class="cute-card p-6 sm:p-8 text-center space-y-5 border-amber-300 bg-gradient-to-br from-amber-50 to-white">
+                <div class="text-5xl">🏆</div>
+                <h2 class="text-2xl font-black text-amber-900">隨堂小測驗（36 題精選題庫）</h2>
+                <p class="text-sm sm:text-base font-bold text-slate-600">選擇挑戰範圍，每次隨機抽取 10 題作答，立即批改並顯示解析！</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" data-qmode="all" class="qmode-btn big-btn px-6 py-3 rounded-2xl border-2 border-amber-500 bg-amber-500 text-white font-black text-base shadow">🌟 綜合挑戰（3+4單元）</button>
+                    <button type="button" data-qmode="u3" class="qmode-btn big-btn px-6 py-3 rounded-2xl border-2 border-sky-300 bg-white text-sky-900 font-black text-base">🌬️ 只考風與空氣</button>
+                    <button type="button" data-qmode="u4" class="qmode-btn big-btn px-6 py-3 rounded-2xl border-2 border-emerald-300 bg-white text-emerald-900 font-black text-base">🧪 只考奇妙溶解</button>
+                </div>
+                <button type="button" id="btn-start-quiz" class="big-btn px-10 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-lg shadow-lg">🚀 開始 10 題挑戰！</button>
+            </div>
+
+            <div id="quiz-play" class="hidden cute-card p-5 sm:p-7 space-y-5 border-amber-300">
+                <div class="flex items-center justify-between text-sm font-black text-amber-800">
+                    <span id="quiz-progress">第 1 / 10 題</span>
+                    <span id="quiz-score-now">目前得分：0 分</span>
+                </div>
+                <div id="quiz-q-text" class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed"></div>
+                <div id="quiz-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="quiz-fb" class="hidden rounded-2xl p-4 text-sm sm:text-base font-bold"></div>
+                <div class="text-right">
+                    <button type="button" id="btn-quiz-next" class="hidden big-btn px-7 py-2.5 rounded-full bg-sky-600 text-white font-black shadow">下一題 →</button>
+                </div>
+            </div>
+
+            <div id="quiz-result" class="hidden cute-card p-6 sm:p-8 text-center space-y-5 border-emerald-300">
+                <div class="text-5xl">🎉</div>
+                <h3 class="text-2xl font-black text-emerald-900">挑戰完成！</h3>
+                <div id="quiz-final-score" class="text-5xl font-black text-rose-600">100 分</div>
+                <div id="quiz-wrong-list" class="text-left space-y-2 max-w-2xl mx-auto"></div>
+                <button type="button" id="btn-retry-quiz" class="big-btn px-8 py-3 rounded-full bg-amber-500 text-white font-black text-base shadow">再挑戰一次 🔄</button>
+            </div>
+        </section>
+
+        <!-- ==================== 6. 【模擬期末考（100分完整試卷）】 ==================== -->
+        <section id="page-mock" class="page-section hidden space-y-6">
+            <div class="cute-card p-5 sm:p-6 bg-gradient-to-br from-rose-50 via-white to-amber-50 border-rose-300 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-rose-900">📝 模擬期末考｜新北市板橋區 國小三年級自然科學（翰林版）</h2>
+                    <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-black">滿分 100 分</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-700">範圍：單元 3《風與空氣》、單元 4《奇妙的溶解》｜比照板橋區莒光國小 115 學年度第一次定期評量配分與題型</p>
+            </div>
+
+            <div id="mock-score-board" class="hidden cute-card p-5 sm:p-6 bg-gradient-to-r from-emerald-50 via-white to-sky-50 border-emerald-400 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-sm font-black text-emerald-800">🎉 模擬期末考批改完成！</div>
+                        <div id="mock-total-score" class="text-4xl font-black text-rose-600 mt-1">0 分</div>
+                    </div>
+                    <button type="button" id="btn-mock-reset-top" class="big-btn px-5 py-2.5 rounded-full bg-slate-800 text-white font-black text-sm shadow">🔄 重新作答</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm font-black">
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-2.5">
+                        <div class="text-xs text-slate-500">壹、是非題</div>
+                        <div id="mock-score-tf" class="text-lg text-sky-700">0 / 40</div>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-2.5">
+                        <div class="text-xs text-slate-500">貳、選擇題</div>
+                        <div id="mock-score-mc" class="text-lg text-purple-700">0 / 40</div>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-2.5">
+                        <div class="text-xs text-slate-500">參、配合題</div>
+                        <div id="mock-score-match" class="text-lg text-emerald-700">0 / 15</div>
+                    </div>
+                    <div class="bg-white border-2 border-slate-200 rounded-xl p-2.5">
+                        <div class="text-xs text-slate-500">肆、科學閱讀</div>
+                        <div id="mock-score-read" class="text-lg text-amber-700">0 / 5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-sky-300">
+                <h3 class="text-lg font-black text-sky-900 border-b-2 border-sky-200 pb-2">壹、是非題（對的選 ○，不對的選 ╳，每題 2 分，共 40 分）</h3>
+                <div id="mock-tf-container" class="space-y-3"></div>
+            </div>
+
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-purple-300">
+                <h3 class="text-lg font-black text-purple-900 border-b-2 border-purple-200 pb-2">貳、選擇題（每題 2 分，共 40 分）</h3>
+                <div id="mock-mc-container" class="space-y-4"></div>
+            </div>
+
+            <div class="cute-card p-5 sm:p-6 space-y-5 border-emerald-300">
+                <h3 class="text-lg font-black text-emerald-900 border-b-2 border-emerald-200 pb-2">參、配合題／看圖推理（每格 1 分，共 15 分）</h3>
+                <div id="mock-match-container" class="space-y-5"></div>
+            </div>
+
+            <div class="cute-card p-5 sm:p-6 space-y-4 border-amber-300">
+                <h3 class="text-lg font-black text-amber-900 border-b-2 border-amber-200 pb-2">肆、科學閱讀題（每題 1 分，共 5 分）</h3>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2 text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+                    <h4 class="text-base sm:text-lg font-black text-amber-950">【科普小知識】神奇又便利的「膠囊」</h4>
+                    <p>有些藥物會以「膠囊」的形式包裝，膠囊的外殼可以溶解於水，外殼溶解後便會釋出裡面包覆的成分。膠囊的作用之一，是可以隔離有苦味或難聞氣味的藥物，讓藥物比較容易吞服，順利發揮作用。</p>
+                    <p>除了藥物之外，市面上還有一種「洗衣膠囊」，也是利用可溶解於水的外膜包覆洗衣精，做成一顆一顆的膠囊狀。有些洗衣膠囊裡，不只裝有洗衣精，還會添加衣物柔軟精或芳香精等物質。使用時只要在洗衣機裡放一顆洗衣膠囊，就能同時達到清潔、柔軟或芳香除臭等效果，既省事又便利，也解決了一些人不知道應該放多少洗劑的問題。</p>
+                </div>
+                <div id="mock-read-container" class="space-y-4"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <button type="button" id="btn-mock-submit" class="big-btn px-10 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-lg shadow-lg">✅ 交卷批改（計算總分）</button>
+                <button type="button" id="btn-mock-reset" class="big-btn px-8 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base">🔄 清除重做</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        /* ==================== 學習進度狀態 ==================== */
+        const state = {
+            readU3: false,
+            readU4: false,
+            labs: { lab1: false, lab2: false, lab3: false, lab4: false },
+            bestScore: null,
+            mockBestScore: null
+        };
+
+        function updateDashboard() {
+            const unitsDone = (state.readU3 ? 1 : 0) + (state.readU4 ? 1 : 0);
+            const labsDone = Object.values(state.labs).filter(Boolean).length;
+            const totalItems = 2 + 4 + 1 + 1;
+            const doneItems = unitsDone + labsDone + (state.bestScore !== null ? 1 : 0) + (state.mockBestScore !== null ? 1 : 0);
+            const pct = Math.round((doneItems / totalItems) * 100);
+
+            document.getElementById('dash-units').textContent = unitsDone + ' / 2 單元';
+            document.getElementById('dash-labs').textContent = labsDone + ' / 4 實驗';
+            document.getElementById('dash-score').textContent = state.bestScore !== null ? state.bestScore + ' 分' : '尚未挑戰';
+            document.getElementById('dash-mock-score').textContent = state.mockBestScore !== null ? state.mockBestScore + ' 分' : '尚未作答';
+            document.getElementById('dash-percent').textContent = '總完成度 ' + pct + '%';
+            document.getElementById('dash-bar').style.width = pct + '%';
+        }
+
+        function markLabDone(key) {
+            if (!state.labs[key]) {
+                state.labs[key] = true;
+                const b = document.getElementById('badge-' + key);
+                if (b) {
+                    b.textContent = '✅ 已完成';
+                    b.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black';
+                }
+                updateDashboard();
+            }
+        }
+
+        /* ==================== 頁籤切換 ==================== */
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const pages = document.querySelectorAll('.page-section');
+
+        function switchPage(pageId) {
+            pages.forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.remove('hidden');
+
+            navTabs.forEach(t => {
+                t.classList.toggle('active', t.dataset.page === pageId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navTabs.forEach(t => t.addEventListener('click', () => switchPage(t.dataset.page)));
+        document.querySelectorAll('[data-goto]').forEach(btn => {
+            btn.addEventListener('click', () => switchPage(btn.dataset.goto));
+        });
+
+        document.getElementById('btn-mark-u3').addEventListener('click', function() {
+            state.readU3 = true;
+            this.textContent = '✅ 單元 3 已讀完！';
+            this.className = 'big-btn px-5 py-2.5 rounded-full bg-emerald-600 text-white font-black text-sm shadow';
+            updateDashboard();
+        });
+        document.getElementById('btn-mark-u4').addEventListener('click', function() {
+            state.readU4 = true;
+            this.textContent = '✅ 單元 4 已讀完！';
+            this.className = 'big-btn px-5 py-2.5 rounded-full bg-emerald-600 text-white font-black text-sm shadow';
+            updateDashboard();
+        });
+
+        /* ==================== 學習快易通翻牌 ==================== */
+        document.querySelectorAll('.flip-blank').forEach(el => {
+            el.addEventListener('click', function() {
+                if (this.classList.contains('revealed')) {
+                    this.classList.remove('revealed');
+                    this.textContent = '點我看答案';
+                } else {
+                    this.classList.add('revealed');
+                    this.textContent = this.dataset.ans;
+                }
+            });
+        });
+        document.querySelectorAll('.btn-reveal-all').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const g = this.dataset.group;
+                document.querySelectorAll('.flip-blank[data-group="' + g + '"]').forEach(el => {
+                    el.classList.add('revealed');
+                    el.textContent = el.dataset.ans;
+                });
+            });
+        });
+
+        /* ==================== 蒲福風級滑桿 ==================== */
+        const beaufortData = [
+            { name:'無風', emoji:'🕯️', desc:'煙直直往上升，沒有飄動，感覺不到風。' },
+            { name:'軟風', emoji:'💨', desc:'煙能表示風向，但風標沒有轉動。' },
+            { name:'輕風', emoji:'🍃', desc:'樹葉輕微搖動，風標開始轉動，臉上能感覺有風。' },
+            { name:'微風', emoji:'🚩', desc:'國旗飄展，樹葉及小枝條不停搖動。' },
+            { name:'和風', emoji:'📄', desc:'塵土和碎紙被吹起，樹的分枝搖動。' },
+            { name:'清風', emoji:'🌳', desc:'有葉的小樹開始搖擺。' },
+            { name:'強風', emoji:'☂️', desc:'樹的大枝搖動，撐傘變得困難。' },
+            { name:'疾風', emoji:'🚶', desc:'全樹搖動，迎風行走感到困難。' },
+            { name:'大風', emoji:'🌿', desc:'小樹枝被吹折，步行幾乎無法前進。' },
+            { name:'烈風', emoji:'🏠', desc:'建築物有輕微損壞，煙囪可能被吹倒。' },
+            { name:'狂風', emoji:'🌲', desc:'大樹被拔起，建築物有明顯破壞。' },
+            { name:'暴風', emoji:'⚠️', desc:'很少見，出現時會有重大災害。' },
+            { name:'颱風', emoji:'🌀', desc:'陸上極少見，會帶來更嚴重的災害。' }
+        ];
+        document.getElementById('beaufort-slider').addEventListener('input', function() {
+            const lv = parseInt(this.value, 10);
+            const d = beaufortData[lv];
+            document.getElementById('beaufort-badge').textContent = lv + ' 級：' + d.name;
+            document.getElementById('beaufort-emoji').textContent = d.emoji;
+            document.getElementById('beaufort-title').textContent = lv + ' 級｜' + d.name;
+            document.getElementById('beaufort-desc').textContent = d.desc;
+        });
+
+        /* ==================== 溶解 vs 融化 快問快答 ==================== */
+        const dmQuestions = [
+            { q:'煮綠豆湯時，砂糖在湯裡慢慢不見了。', ans:'dissolve', exp:'砂糖與湯水均勻混合，所以是「溶解」！' },
+            { q:'夏天放在桌上的冰塊變成一灘水。', ans:'melt', exp:'固體冰塊受熱變成液體水，所以是「融化」！' },
+            { q:'固體奶油放進熱平底鍋裡變成液體的油。', ans:'melt', exp:'奶油受熱從固體變液體，不需水，是「融化」！' },
+            { q:'用酒精把白板上的油性麥克筆跡擦掉。', ans:'dissolve', exp:'油性墨水被酒精溶解混合，所以是「溶解」！' },
+            { q:'冰淇淋沒趕快吃，滴下來變成液體。', ans:'melt', exp:'冰淇淋受熱變液體，屬於「融化」！' },
+            { q:'維他命 C 發泡錠放進開水裡變成飲料。', ans:'dissolve', exp:'發泡錠與開水均勻混合，屬於「溶解」！' }
+        ];
+        let dmIdx = 0;
+        function renderDmQuestion() {
+            const item = dmQuestions[dmIdx];
+            document.getElementById('dm-progress').textContent = '第 ' + (dmIdx + 1) + ' 題 / 共 ' + dmQuestions.length + ' 題';
+            document.getElementById('dm-question').textContent = item.q;
+            document.getElementById('dm-feedback').classList.add('hidden');
+            document.getElementById('btn-dm-next').classList.add('hidden');
+            document.getElementById('btn-dm-dissolve').disabled = false;
+            document.getElementById('btn-dm-melt').disabled = false;
+        }
+        function answerDm(choice) {
+            const item = dmQuestions[dmIdx];
+            const fb = document.getElementById('dm-feedback');
+            fb.classList.remove('hidden');
+            if (choice === item.ans) {
+                fb.className = 'rounded-xl p-3 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                fb.textContent = '✅ 答對囉！' + item.exp;
+            } else {
+                fb.className = 'rounded-xl p-3 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
+                fb.textContent = '❌ 再想一下！' + item.exp;
+            }
+            document.getElementById('btn-dm-dissolve').disabled = true;
+            document.getElementById('btn-dm-melt').disabled = true;
+            document.getElementById('btn-dm-next').classList.remove('hidden');
+        }
+        document.getElementById('btn-dm-dissolve').addEventListener('click', () => answerDm('dissolve'));
+        document.getElementById('btn-dm-melt').addEventListener('click', () => answerDm('melt'));
+        document.getElementById('btn-dm-next').addEventListener('click', () => {
+            dmIdx = (dmIdx + 1) % dmQuestions.length;
+            renderDmQuestion();
+        });
+
+        /* ==================== 實驗一：風向與風力觀測台 ==================== */
+        // 基準：0° 代表從西吹向東（箭頭由西向右指、鯉魚旗向右/東飄揚）
+        const windDirs = {
+            W:  { name:'西風',   go:'東',   deg:0 },
+            NW: { name:'西北風', go:'東南', deg:45 },
+            N:  { name:'北風',   go:'南',   deg:90 },
+            NE: { name:'東北風', go:'西南', deg:135 },
+            E:  { name:'東風',   go:'西',   deg:180 },
+            SE: { name:'東南風', go:'西北', deg:225 },
+            S:  { name:'南風',   go:'北',   deg:270 },
+            SW: { name:'西南風', go:'東北', deg:315 }
+        };
+        let curWindDir = 'W';
+        let curWindPow = 'weak';
+
+        function renderWind() {
+            const d = windDirs[curWindDir];
+            document.getElementById('wind-badge').textContent = d.name;
+
+            const arrowG = document.getElementById('wind-arrow-group');
+            const flagG = document.getElementById('flag-group');
+            const flutterG = document.getElementById('flag-flutter');
+
+            arrowG.setAttribute('transform', 'rotate(' + d.deg + ' 110 110)');
+            if (curWindPow === 'none') {
+                arrowG.style.opacity = '0';
+                flagG.setAttribute('transform', 'translate(110, 68) rotate(82)');
+                flutterG.setAttribute('class', '');
+            } else if (curWindPow === 'weak') {
+                arrowG.style.opacity = '0.75';
+                flagG.setAttribute('transform', 'translate(110, 68) rotate(' + d.deg + ') scale(0.88, 0.95)');
+                flutterG.setAttribute('class', 'flag-flutter-weak');
+            } else {
+                arrowG.style.opacity = '1';
+                flagG.setAttribute('transform', 'translate(110, 68) rotate(' + d.deg + ') scale(1.08, 1)');
+                flutterG.setAttribute('class', 'flag-flutter-strong');
+            }
+
+            const powText = curWindPow === 'none' ? '無風' : (curWindPow === 'weak' ? '弱風' : '強風');
+            document.getElementById('wind-info').textContent =
+                curWindPow === 'none'
+                    ? '目前是「無風」，鯉魚旗垂下來沒有飄動。'
+                    : '目前吹「' + d.name + '」（' + powText + '），藍色箭頭由風吹來的方向指向中心，鯉魚旗順風飄向「' + d.go + '」方。';
+        }
+
+        document.querySelectorAll('.wind-dir-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                curWindDir = this.dataset.dir;
+                document.querySelectorAll('.wind-dir-btn').forEach(b => {
+                    b.className = 'wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-sm text-sky-900';
+                });
+                this.className = 'wind-dir-btn big-btn py-2 rounded-xl border-2 border-sky-500 bg-sky-500 font-black text-sm text-white';
+                renderWind();
+                markLabDone('lab1');
+            });
+        });
+        document.querySelectorAll('.wind-pow-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                curWindPow = this.dataset.pow;
+                document.querySelectorAll('.wind-pow-btn').forEach(b => {
+                    b.className = 'wind-pow-btn big-btn px-5 py-2 rounded-xl border-2 border-slate-200 bg-white font-black text-sm text-slate-700';
+                });
+                const c = curWindPow === 'strong' ? 'rose' : 'emerald';
+                this.className = 'wind-pow-btn big-btn px-5 py-2 rounded-xl border-2 border-' + c + '-500 bg-' + c + '-500 font-black text-sm text-white';
+                renderWind();
+                markLabDone('lab1');
+            });
+        });
+
+        /* ==================== 實驗二：空氣 vs 水壓縮注射筒 ==================== */
+        let syrMode = 'air';
+        const syrSlider = document.getElementById('syr-slider');
+
+        function updateSyringe() {
+            const val = parseInt(syrSlider.value, 10);
+            const push = syrMode === 'air' ? Math.round(val * 1.15) : 0;
+            const fillW = 180 - push;
+            const fill = document.getElementById('syr-fill');
+            fill.setAttribute('width', fillW);
+            fill.setAttribute('fill', syrMode === 'air' ? '#e0e7ff' : '#bae6fd');
+            document.getElementById('syr-plunger').setAttribute('transform', 'translate(' + (-push) + ', 0)');
+
+            const pg = document.getElementById('syr-particles');
+            pg.innerHTML = '';
+            if (syrMode === 'air') {
+                for (let i = 0; i < 18; i++) {
+                    const cx = 46 + ((i * 29) % Math.max(20, fillW - 18));
+                    const cy = 42 + ((i * 19) % 36);
+                    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c.setAttribute('cx', cx);
+                    c.setAttribute('cy', cy);
+                    c.setAttribute('r', '4');
+                    c.setAttribute('fill', '#6366f1');
+                    pg.appendChild(c);
+                }
+                document.getElementById('syr-msg').textContent = val > 10
+                    ? '空氣被擠壓了！空間變小、分子變密集，放開手指活塞會彈回去。'
+                    : '目前裝有「空氣」，試著往右拖曳擠壓活塞！';
+            } else {
+                if (val > 5) {
+                    document.getElementById('syr-msg').textContent = '壓不下去！「水」無法被壓縮，占有固定的空間大小。';
+                } else {
+                    document.getElementById('syr-msg').textContent = '目前裝有「水」，試著拖曳看看能不能壓縮？';
+                }
+            }
+        }
+        document.getElementById('btn-syr-air').addEventListener('click', function() {
+            syrMode = 'air';
+            syrSlider.value = 0;
+            this.className = 'big-btn px-5 py-2 rounded-full border-2 border-indigo-500 bg-indigo-500 text-white font-black text-sm';
+            document.getElementById('btn-syr-water').className = 'big-btn px-5 py-2 rounded-full border-2 border-sky-300 bg-white text-sky-800 font-black text-sm';
+            updateSyringe();
+        });
+        document.getElementById('btn-syr-water').addEventListener('click', function() {
+            syrMode = 'water';
+            syrSlider.value = 0;
+            this.className = 'big-btn px-5 py-2 rounded-full border-2 border-sky-500 bg-sky-500 text-white font-black text-sm';
+            document.getElementById('btn-syr-air').className = 'big-btn px-5 py-2 rounded-full border-2 border-indigo-300 bg-white text-indigo-800 font-black text-sm';
+            updateSyringe();
+        });
+        syrSlider.addEventListener('input', () => { updateSyringe(); markLabDone('lab2'); });
+        syrSlider.addEventListener('change', () => {
+            if (syrMode === 'air') {
+                syrSlider.value = 0;
+                updateSyringe();
+            }
+        });
+
+        /* ==================== 實驗三：溶解與飽和燒杯實驗 ==================== */
+        const bk = { sub: 'salt', warm: false, water: 100, added: 0, dissolved: 0, sediment: 0 };
+        function getBkLimit() {
+            if (bk.sub === 'sand') return 0;
+            const base = Math.round((bk.water / 50) * 2); // 100mL=4, 150mL=6, 200mL=8, 250mL=10
+            return base + (bk.warm ? 2 : 0);
+        }
+        function getSubName() {
+            return bk.sub === 'salt' ? '食鹽' : (bk.sub === 'sugar' ? '砂糖' : '細沙');
+        }
+        function renderBeakerVisual() {
+            const h = Math.min(148, 36 + (bk.water / 50) * 22);
+            const y = 202 - h;
+            const wr = document.getElementById('beaker-water');
+            wr.setAttribute('y', y);
+            wr.setAttribute('height', h);
+            wr.setAttribute('fill', bk.sub === 'sugar' && bk.dissolved > 0 ? '#fef08a' : (bk.warm ? '#fecaca' : '#bae6fd'));
+
+            const gg = document.getElementById('beaker-grains');
+            gg.innerHTML = '';
+            const count = bk.sediment * 14;
+            const color = bk.sub === 'salt' ? '#f8fafc' : (bk.sub === 'sugar' ? '#d97706' : '#475569');
+            const stroke = bk.sub === 'salt' ? '#94a3b8' : 'none';
+            for (let i = 0; i < count; i++) {
+                const cx = 50 + ((i * 31) % 100);
+                const cy = 197 - Math.floor(i / 14) * 5 - (i % 3);
+                const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot.setAttribute('cx', cx);
+                dot.setAttribute('cy', cy);
+                dot.setAttribute('r', '3.2');
+                dot.setAttribute('fill', color);
+                if (stroke !== 'none') dot.setAttribute('stroke', stroke);
+                gg.appendChild(dot);
+            }
+
+            document.getElementById('stat-water').textContent = bk.water + ' mL';
+            document.getElementById('stat-dissolved').textContent = bk.dissolved + ' 匙';
+            document.getElementById('stat-sediment').textContent = bk.sediment + ' 匙';
+        }
+        function resetBeaker() {
+            bk.water = 100; bk.added = 0; bk.dissolved = 0; bk.sediment = 0;
+            renderBeakerVisual();
+            document.getElementById('beaker-msg').textContent =
+                '已重設燒杯！目前水量 100 mL，最多可溶解 ' + getBkLimit() + ' 匙「' + getSubName() + '」。';
+        }
+        document.querySelectorAll('.sub-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                bk.sub = this.dataset.sub;
+                document.querySelectorAll('.sub-btn').forEach(b => {
+                    b.className = 'sub-btn big-btn px-4 py-1.5 rounded-full border-2 border-slate-200 bg-white text-slate-700 font-black text-sm';
+                });
+                this.className = 'sub-btn big-btn px-4 py-1.5 rounded-full border-2 border-emerald-500 bg-emerald-500 text-white font-black text-sm';
+                resetBeaker();
+            });
+        });
+        document.getElementById('btn-temp-normal').addEventListener('click', function() {
+            bk.warm = false;
+            this.className = 'big-btn px-4 py-1.5 rounded-full border-2 border-sky-500 bg-sky-500 text-white font-black text-sm';
+            document.getElementById('btn-temp-warm').className = 'big-btn px-4 py-1.5 rounded-full border-2 border-rose-300 bg-white text-rose-700 font-black text-sm';
+            renderBeakerVisual();
+            document.getElementById('beaker-msg').textContent = '已切換為常溫水！目前上限為 ' + getBkLimit() + ' 匙。';
+        });
+        document.getElementById('btn-temp-warm').addEventListener('click', function() {
+            bk.warm = true;
+            this.className = 'big-btn px-4 py-1.5 rounded-full border-2 border-rose-500 bg-rose-500 text-white font-black text-sm';
+            document.getElementById('btn-temp-normal').className = 'big-btn px-4 py-1.5 rounded-full border-2 border-sky-300 bg-white text-sky-800 font-black text-sm';
+            renderBeakerVisual();
+            document.getElementById('beaker-msg').textContent = '已切換為溫熱水！溶解上限提高至 ' + getBkLimit() + ' 匙，快按「攪拌」試試！';
+        });
+        document.getElementById('btn-beaker-add').addEventListener('click', function() {
+            bk.sediment += 1;
+            bk.added += 1;
+            renderBeakerVisual();
+            document.getElementById('beaker-msg').textContent =
+                '已加入 1 平匙「' + getSubName() + '」，顆粒先堆積在杯底！請按「攪拌」觀察溶解情形。';
+            markLabDone('lab3');
+        });
+        document.getElementById('btn-beaker-stir').addEventListener('click', function() {
+            const rod = document.getElementById('beaker-rod');
+            rod.classList.remove('stirring');
+            void rod.offsetWidth;
+            rod.classList.add('stirring');
+
+            setTimeout(() => {
+                if (bk.sub === 'sand') {
+                    document.getElementById('beaker-msg').textContent = '細沙「無法溶解」於水中，攪拌後依然沉澱在杯底！';
+                } else {
+                    const lim = getBkLimit();
+                    const canDissolveMore = Math.max(0, lim - bk.dissolved);
+                    const moved = Math.min(bk.sediment, canDissolveMore);
+                    bk.dissolved += moved;
+                    bk.sediment -= moved;
+                    renderBeakerVisual();
+                    if (bk.sediment === 0 && moved > 0) {
+                        document.getElementById('beaker-msg').textContent = '✨ 顆粒完全溶解消失了！目前共溶解 ' + bk.dissolved + ' 匙（上限 ' + lim + ' 匙）。';
+                    } else if (bk.sediment > 0) {
+                        document.getElementById('beaker-msg').textContent = '⚠️ 已達飽和上限（' + lim + ' 匙），杯底仍有 ' + bk.sediment + ' 匙沉澱！試試「加水 (+50mL)」或切換溫熱水！';
+                    } else {
+                        document.getElementById('beaker-msg').textContent = '杯底沒有物質可以溶解囉，可以先按「加入一平匙」！';
+                    }
+                }
+            }, 600);
+            markLabDone('lab3');
+        });
+        document.getElementById('btn-beaker-water').addEventListener('click', function() {
+            if (bk.water >= 250) {
+                document.getElementById('beaker-msg').textContent = '燒杯已經裝滿 250 mL 囉！快按「攪拌」或「重設燒杯」。';
+                return;
+            }
+            bk.water += 50;
+            renderBeakerVisual();
+            document.getElementById('beaker-msg').textContent =
+                '💧 已加水至 ' + bk.water + ' mL！最大溶解上限提高到 ' + getBkLimit() + ' 匙，再按「攪拌」就能讓沉澱繼續溶解！';
+            markLabDone('lab3');
+        });
+        document.getElementById('btn-beaker-reset').addEventListener('click', resetBeaker);
+
+        /* ==================== 實驗四：量筒讀數小遊戲 ==================== */
+        let cylAns = 30;
+        let cylEye = 'level';
+        let cylPick = null;
+        function newCylQuestion() {
+            const choices = [10, 20, 30, 40, 50];
+            cylAns = choices[Math.floor(Math.random() * choices.length)];
+            cylPick = null;
+            const y = 168 - ((cylAns - 10) / 10) * 30;
+            document.getElementById('cyl-water').setAttribute('y', y);
+            document.getElementById('cyl-water').setAttribute('height', 198 - y);
+            document.getElementById('cyl-meniscus').setAttribute('d', 'M 67 ' + y + ' Q 90 ' + (y + 6) + ' 113 ' + y);
+
+            const box = document.getElementById('cyl-opts');
+            box.innerHTML = '';
+            choices.forEach(v => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = v + ' mL';
+                b.className = 'cyl-val-btn big-btn px-3 py-1.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-black';
+                b.addEventListener('click', function() {
+                    cylPick = v;
+                    document.querySelectorAll('.cyl-val-btn').forEach(x => {
+                        x.className = 'cyl-val-btn big-btn px-3 py-1.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-black';
+                    });
+                    this.className = 'cyl-val-btn big-btn px-3 py-1.5 rounded-xl border-2 border-sky-500 bg-sky-500 text-white text-sm font-black';
+                });
+                box.appendChild(b);
+            });
+            document.getElementById('cyl-msg').classList.add('hidden');
+        }
+        document.querySelectorAll('.cyl-eye-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                cylEye = this.dataset.eye;
+                document.querySelectorAll('.cyl-eye-btn').forEach(b => {
+                    b.className = 'cyl-eye-btn big-btn flex-1 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm font-black';
+                });
+                this.className = 'cyl-eye-btn big-btn flex-1 py-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-white text-sm font-black';
+            });
+        });
+        document.getElementById('btn-cyl-check').addEventListener('click', function() {
+            const msg = document.getElementById('cyl-msg');
+            msg.classList.remove('hidden');
+            if (cylEye !== 'level') {
+                msg.className = 'rounded-xl p-3 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
+                msg.textContent = '❌ 視角不對喔！讀取量筒刻度一定要「平視水面最低處」。';
+                return;
+            }
+            if (cylPick === cylAns) {
+                msg.className = 'rounded-xl p-3 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                msg.textContent = '✅ 完全正確！平視水面最低處，讀數就是 ' + cylAns + ' mL。';
+                markLabDone('lab4');
+            } else {
+                msg.className = 'rounded-xl p-3 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
+                msg.textContent = '視角對了！但刻度看錯囉，再檢查一下藍線的最低處吧（答案：' + cylAns + ' mL）。';
+            }
+        });
+        document.getElementById('btn-cyl-new').addEventListener('click', newCylQuestion);
+
+        /* ==================== 隨堂測驗（36 題題庫） ==================== */
+        const quizBank = [
+            // 單元 3 (18題)
+            { u:'u3', q:'判斷風的強弱，稱為什麼？', opts:['風向','風力','氣溫','雨量'], ans:1, exp:'風的強弱稱為風力。' },
+            { u:'u3', q:'看到鯉魚旗往「東方」飄動，代表吹什麼風？', opts:['東風','西風','南風','北風'], ans:1, exp:'風向是風吹來的方向，旗子往東飄表示風從西邊吹來，是西風。' },
+            { u:'u3', q:'使用指北針時，不可以靠近下列哪一種物品？', opts:['木頭書桌','橡皮擦','磁鐵或電器','塑膠尺'], ans:2, exp:'磁鐵、鐵製品和電器都會干擾指北針。' },
+            { u:'u3', q:'使用指北針的第一個步驟是什麼？', opts:['直接讀方位','平放等待指針靜止','用力搖晃','靠近手機'], ans:1, exp:'要先平放等待指針停止轉動。' },
+            { u:'u3', q:'自製風力風向計時，飄動紙條要選哪一種？', opts:['很重的厚紙板','較輕較軟的衛生紙條','硬塑膠板','鐵片'], ans:1, exp:'輕又軟的紙條才容易隨風飄動。' },
+            { u:'u3', q:'觀測風力風向時，最適合的地點是？', opts:['教室裡面','大樹底下','四周空曠無遮蔽處','兩棟大樓縫隙'], ans:2, exp:'空曠處沒有遮蔽物干擾風向與風力。' },
+            { u:'u3', q:'當「煙直直往上升」時，是蒲福風級的幾級？', opts:['0 級無風','3 級微風','6 級強風','12 級颱風'], ans:0, exp:'0 級無風時煙會垂直上升。' },
+            { u:'u3', q:'空氣流動時會產生什麼自然現象？', opts:['水','風','聲音','影子'], ans:1, exp:'空氣流動產生風。' },
+            { u:'u3', q:'把海綿壓進水中擠壓會冒出氣泡，證明了什麼？', opts:['海綿會溶化','海綿空隙裡有空氣','水會變少','海綿有磁力'], ans:1, exp:'氣泡就是海綿空隙裡的空氣。' },
+            { u:'u3', q:'紙團塞杯底垂直壓入水中，紙團不會溼，是因為？', opts:['紙團防水','空氣占有空間','杯子太小','水怕紙'], ans:1, exp:'空氣占有空間，讓水無法進入杯中。' },
+            { u:'u3', q:'空氣和水相比，哪一個可以被壓縮？', opts:['只有水','只有空氣','都可以','都不可以'], ans:1, exp:'空氣可被壓縮，水無法被壓縮。' },
+            { u:'u3', q:'吹「南風」烤肉時，為了避免被煙燻到要站在哪裡？', opts:['北方','南方','東方','西方'], ans:1, exp:'吹南風煙往北吹，要站在南方上風處。' },
+            { u:'u3', q:'機場跑道的風向袋朝「南方」飄動，代表吹什麼風？', opts:['南風','北風','東風','西風'], ans:1, exp:'風向袋朝南飄，代表風從北邊吹來，是北風。' },
+            { u:'u3', q:'中國古代用來判斷風向的「候風銅鳥」靈感來自？', opts:['公雞','魚','鳥類羽毛','烏龜'], ans:2, exp:'古人最早用羽毛「俔」判斷風向，再改良為候風銅鳥。' },
+            { u:'u3', q:'羽絨外套收納時把空氣擠出來，是利用空氣的哪個特性？', opts:['空氣占有空間','空氣很香','空氣有顏色','空氣是固體'], ans:0, exp:'擠出空氣減少占有的空間。' },
+            { u:'u3', q:'扇子搧得越快，產生的風力會？', opts:['越弱','越強','一樣','沒有風'], ans:1, exp:'空氣流動越快，風力越強。' },
+            { u:'u3', q:'風力風向計的紙條如果高於記號，代表？', opts:['無風','弱風','強風','颱風'], ans:2, exp:'高於記號代表強風。' },
+            { u:'u3', q:'空氣沒有固定的什麼？', opts:['顏色','重量','形狀','氣味'], ans:2, exp:'空氣沒有固定形狀，會隨容器改變。' },
+            // 單元 4 (18題)
+            { u:'u4', q:'觀察未知物質時，絕對不可以使用哪一種方法？', opts:['用眼睛看','用鼻子聞','用手摸','用嘴巴嘗'], ans:3, exp:'不可用嘴巴嘗未知物質，以免危險。' },
+            { u:'u4', q:'食鹽和特砂顏色都是白色，但可以用什麼方法區分？', opts:['顏色','形狀','氣味','軟硬'], ans:2, exp:'特砂有甜味，食鹽沒有氣味。' },
+            { u:'u4', q:'二砂和特砂都是砂糖，牠們最明顯不同的特徵是？', opts:['顏色','大小','味道','能不能溶解'], ans:0, exp:'二砂是黃褐色，特砂是白色。' },
+            { u:'u4', q:'下列哪一種物質「不能完全溶解」在水中？', opts:['食鹽','二砂','特砂','細沙'], ans:3, exp:'細沙無法溶解，會沉澱杯底。' },
+            { u:'u4', q:'使用量匙舀取物質時，怎樣才能讓每次加入的量相同？', opts:['半匙','隨便舀','刮成一平匙','堆很高'], ans:2, exp:'刮成一平匙量最準確一致。' },
+            { u:'u4', q:'讀取量筒刻度時，眼睛應該怎麼看？', opts:['從上往下看','從下往上看','平視水面最低處','斜著看'], ans:2, exp:'平視水面最低處最準確。' },
+            { u:'u4', q:'哪一種器材用來「精準量取水量」？', opts:['量匙','量筒','燒杯','玻棒'], ans:1, exp:'量筒刻度精細，用來精準量水。' },
+            { u:'u4', q:'固定水量中，砂糖可以無限制一直溶解嗎？', opts:['可以','不可以，量是有限的','攪拌越快就可以','換大湯匙就可以'], ans:1, exp:'固定水量中溶解量有限。' },
+            { u:'u4', q:'想讓杯底沉澱的砂糖繼續溶解，可以怎麼做？', opts:['用力攪拌就好','增加水量或提高水溫','蓋上蓋子','放進冰箱'], ans:1, exp:'增加水量或提高水溫可增加溶解量。' },
+            { u:'u4', q:'用「正」字記號紀錄溶解匙數，「正 ┬」代表幾匙？', opts:['5 匙','6 匙','7 匙','8 匙'], ans:2, exp:'正=5，┬=2，共 7 匙。' },
+            { u:'u4', q:'洗衣膠囊是利用什麼原理釋放裡面的洗衣精？', opts:['外膜溶解於水','外膜被磁鐵吸走','外膜被風吹破','外膜變成沙子'], ans:0, exp:'膠囊外膜遇水溶解。' },
+            { u:'u4', q:'手上沾到油性麥克筆跡，可以用什麼幫忙溶解清除？', opts:['清水','酒精或去光水','食鹽','細沙'], ans:1, exp:'油性墨水不溶於水，可用酒精或去光水。' },
+            { u:'u4', q:'沖泡檸檬紅茶覺得「太甜了」，應該怎麼辦？', opts:['再加紅茶粉','再加一些開水','搖一搖就好','再加糖'], ans:1, exp:'加水可以稀釋甜味。' },
+            { u:'u4', q:'下列哪一個現象屬於「融化」？', opts:['鹽巴在湯裡不見','奶油放熱鍋變液體','咖啡粉泡熱水','洗衣粉泡水'], ans:1, exp:'奶油受熱從固體變液體是融化。' },
+            { u:'u4', q:'「冰塊放進水裡變不見了」屬於哪一種現象？', opts:['溶解','融化','蒸發','吹散'], ans:1, exp:'冰塊受熱變成水是融化。' },
+            { u:'u4', q:'下列哪一項「不是」溶解的應用？', opts:['維他命C錠泡水','煮綠豆湯加糖','把蛋打進滾水變蛋花','沙士加食鹽'], ans:2, exp:'蛋遇熱凝固不是溶解。' },
+            { u:'u4', q:'溶解和融化怎麼記最不容易搞混？', opts:['一樣的意思','有「氵」的溶解要靠液體','溶解需要太陽','融化需要加很多水'], ans:1, exp:'溶解有三點水，需要液體混合。' },
+            { u:'u4', q:'用玻璃棒攪拌可以？', opts:['讓細沙溶解','加快溶解速度','讓糖變成鹽','增加溶解總量'], ans:1, exp:'攪拌能加快溶解速度，但不能增加總量。' }
+        ];
+
+        let qMode = 'all';
+        let curQuiz = [];
+        let qIdx = 0;
+        let qScore = 0;
+        let qWrongs = [];
+
+        document.querySelectorAll('.qmode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                qMode = this.dataset.qmode;
+                document.querySelectorAll('.qmode-btn').forEach(b => {
+                    b.className = 'qmode-btn big-btn px-6 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 font-black text-base';
+                });
+                this.className = 'qmode-btn big-btn px-6 py-3 rounded-2xl border-2 border-amber-500 bg-amber-500 text-white font-black text-base shadow';
+            });
+        });
+
+        function startQuiz() {
+            const pool = qMode === 'all' ? quizBank.slice() : quizBank.filter(x => x.u === qMode);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            curQuiz = pool.slice(0, 10);
+            qIdx = 0; qScore = 0; qWrongs = [];
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+            showQuizQ();
+        }
+        function showQuizQ() {
+            const item = curQuiz[qIdx];
+            document.getElementById('quiz-progress').textContent = '第 ' + (qIdx + 1) + ' / ' + curQuiz.length + ' 題';
+            document.getElementById('quiz-score-now').textContent = '目前得分：' + qScore + ' 分';
+            document.getElementById('quiz-q-text').textContent = item.q;
+            document.getElementById('quiz-fb').classList.add('hidden');
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+
+            const box = document.getElementById('quiz-opts');
+            box.innerHTML = '';
+            item.opts.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = '(' + (i + 1) + ') ' + o;
+                b.className = 'big-btn text-left px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-amber-50 font-bold text-slate-800';
+                b.addEventListener('click', () => pickQuizOpt(i));
+                box.appendChild(b);
+            });
+        }
+        function pickQuizOpt(i) {
+            const item = curQuiz[qIdx];
+            const fb = document.getElementById('quiz-fb');
+            fb.classList.remove('hidden');
+            document.querySelectorAll('#quiz-opts button').forEach(b => b.disabled = true);
+            if (i === item.ans) {
+                qScore += 10;
+                fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+                fb.textContent = '✅ 答對囉！' + item.exp;
+            } else {
+                qWrongs.push({ q: item.q, ans: item.opts[item.ans], exp: item.exp });
+                fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-bold bg-rose-100 text-rose-900 border border-rose-300';
+                fb.textContent = '❌ 答錯了！正確答案是「' + item.opts[item.ans] + '」。' + item.exp;
+            }
+            document.getElementById('quiz-score-now').textContent = '目前得分：' + qScore + ' 分';
+            document.getElementById('btn-quiz-next').classList.remove('hidden');
+        }
+        document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+        document.getElementById('btn-quiz-next').addEventListener('click', () => {
+            qIdx++;
+            if (qIdx < curQuiz.length) {
+                showQuizQ();
+            } else {
+                if (state.bestScore === null || qScore > state.bestScore) state.bestScore = qScore;
+                updateDashboard();
+                document.getElementById('quiz-play').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = qScore + ' 分';
+                const wl = document.getElementById('quiz-wrong-list');
+                wl.innerHTML = qWrongs.length === 0
+                    ? '<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-black text-center">🌟 太棒了！全部答對！</div>'
+                    : '<div class="font-black text-rose-800 mb-2">錯題回顧：</div>' + qWrongs.map(w =>
+                        '<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm font-bold text-slate-800"><div>Q：' + w.q + '</div><div class="text-emerald-700 mt-1">正解：' + w.ans + '（' + w.exp + '）</div></div>'
+                      ).join('');
+            }
+        });
+        document.getElementById('btn-retry-quiz').addEventListener('click', () => {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+        });
+
+        /* ==================== 模擬期末考（滿分 100 分） ==================== */
+        const mockTF = [
+            { q:'我們觀察食鹽、砂糖和細沙等物質時，可以用眼睛看、用手摸、用鼻子聞、用嘴巴嘗等方式。', ans:'X', exp:'觀察未知或實驗物質時，絕對不可以用嘴巴嘗！' },
+            { q:'風的強弱稱為風力，當旗子飄得愈高、風車轉得愈快時，表示風力愈強。', ans:'O', exp:'物體飄動愈高、轉動愈快代表風力愈強。' },
+            { q:'判斷風向時，我們可以直接用「左邊吹來」或「前面吹來」來記錄，因為每個人站的位置都一樣。', ans:'X', exp:'要用東、西、南、北等固定方位，才不會因站的位置不同而改變。' },
+            { q:'使用指北針時，不可以靠近電器、鐵製品或磁鐵，以免影響指北針的準確度。', ans:'O', exp:'電器、鐵製品和磁鐵都會干擾指北針。' },
+            { q:'在操場上看到鯉魚旗往「東方」飄動，表示這時候的風是從西方吹來的，風向為「東風」。', ans:'X', exp:'從西方吹來的風叫做「西風」，不是東風。' },
+            { q:'自製風力風向計時，應該選擇比較硬、比較重的厚紙板來當作飄動條，這樣才不會被風吹壞。', ans:'X', exp:'應該選擇較輕、較軟的紙條（如衛生紙條）才能隨風飄動。' },
+            { q:'在戶外觀測風力與風向時，應該選擇四周沒有建築物擋住的空曠地方，測量結果才會準確。', ans:'O', exp:'空曠處沒有遮蔽物，測到的風力與風向較準確。' },
+            { q:'空氣是透明、無色的，而且存在我們的四周，例如海綿的空隙裡也有空氣。', ans:'O', exp:'把海綿壓入水中擠壓會冒出氣泡，證明海綿空隙裡有空氣。' },
+            { q:'只要讓空氣流動，就能產生風；扇子搧得愈快，產生的風力就愈弱。', ans:'X', exp:'扇子搧得愈快，空氣流動愈快，風力會愈強。' },
+            { q:'空氣沒有固定的形狀，所以可以填充在各種形狀的物品中，例如長條加油棒、充氣骰子。', ans:'O', exp:'空氣沒有固定形狀，會隨著容器改變形狀。' },
+            { q:'把底部塞有紙團的透明塑膠杯「杯口朝下」垂直壓入水中，紙團不會溼掉，這是因為水會害怕空氣。', ans:'X', exp:'是因為「空氣占有空間」，所以水進不去杯子裡。' },
+            { q:'容器中的空氣被擠壓時，所占有的空間大小會改變，表示空氣可以被壓縮；水也可以被壓縮。', ans:'X', exp:'空氣可以被壓縮，但「水」無法被壓縮。' },
+            { q:'打噴嚏時如果剛好位於「上風處」，病菌會更容易隨著風四處飛散到下風處。', ans:'O', exp:'病菌會隨著空氣流動從上風處飄向下風處。' },
+            { q:'煮綠豆湯時加入砂糖，喝的時候看不見砂糖顆粒，但可以嘗到甜味，這表示砂糖已經「融化」在湯裡了。', ans:'X', exp:'砂糖在湯裡均勻混合看不見是「溶解」，不是「融化」。' },
+            { q:'進行溶解實驗時，使用量匙舀取食鹽或砂糖，每次都要刮成「一平匙」，這樣加入的量才會一樣多。', ans:'O', exp:'刮成一平匙能確保每次加入的物質量一致。' },
+            { q:'讀取量筒裡的水量時，眼睛應該要「從上往下看」水面，讀出來的刻度才會最準確。', ans:'X', exp:'應該要「平視水面最低處」才能準確讀數。' },
+            { q:'在固定水量中，不斷加入砂糖並充分攪拌，砂糖可以無限制的一直溶解下去。', ans:'X', exp:'固定水量中，物質溶解的量是有限的。' },
+            { q:'當杯底出現砂糖沉澱時，只要用力一直攪拌，就可以讓杯底的砂糖繼續溶解，增加溶解的總量。', ans:'X', exp:'攪拌只能加快溶解速度，無法增加總溶解量。' },
+            { q:'夏天放在桌上的冰塊變成一灘水，是因為冰塊「受熱融化」，而不是「溶解」。', ans:'O', exp:'固體受熱變成液體叫做「融化」。' },
+            { q:'油性筆的墨水不溶解於水，如果手上不小心沾到油性麥克筆，只用清水很難洗乾淨。', ans:'O', exp:'油性墨水不溶於水，需要酒精、甘油或去光水協助清除。' }
+        ];
+
+        const mockMC = [
+            { q:'小妍在觀察桌上的「特砂（白砂糖）」和「食鹽」，他在紀錄上寫下「都是白色顆粒，但特砂有甜甜的氣味，食鹽沒有氣味」，請問他採用了哪些觀察方法？', opts:['眼睛看和用手摸','眼睛看和用鼻子聞','用鼻子聞和用嘴巴嘗','用嘴巴嘗和用手摸'], ans:1, exp:'看出白色顆粒是眼睛看，聞出甜甜氣味或無氣味是用鼻子聞。' },
+            { q:'A.量匙 B.量筒 C.燒杯 D.玻棒 E.指北針 F.放大鏡。上面哪些器材是「測量或進行溶解實驗」時會用到的工具？', opts:['ACE','BDF','ABCD','CDEF'], ans:2, exp:'溶解實驗會用到量匙、量筒、燒杯與玻璃棒（ABCD）。' },
+            { q:'下列哪些現象可以讓我們知道「風的存在」？ A.樹葉飄動 B.風鈴發出聲音 C.書桌放在地上不動 D.風車轉動 E.頭髮飛起來 F.石頭沉在水裡', opts:['ABDE','ACDF','BCEF','ABCD'], ans:0, exp:'樹葉飄動、風鈴響、風車轉、頭髮飛都能顯示風的存在。' },
+            { q:'關於「使用指北針」的正確順序，下列何者正確？ A.轉動盤面，讓指針指北端對準「北」字 B.將指北針平放，等待指針停止轉動 C.盤面上的東、西、南、北就是正確方位', opts:['A→B→C','B→A→C','C→A→B','B→C→A'], ans:1, exp:'先平放等待靜止(B)→轉盤面讓指北端對準北(A)→讀出方位(C)。' },
+            { q:'下列哪些是生活中利用「空氣占有空間」或「可以被壓縮」的例子？ A.輪胎充氣方便車子行走 B.氣泡袋保護物品免於碰撞 C.羽絨外套擠出空氣方便收納 D.拔河比賽 E.打彈珠', opts:['ABC','BCD','ADE','CDE'], ans:0, exp:'輪胎充氣、氣泡袋防撞、羽絨外套擠空氣都是空氣的應用。' },
+            { q:'奕希不小心把「細沙」和「食鹽」混在一起，且把它們裝進杯子加水充分攪拌後，會出現什麼現象？', opts:['細沙會消失，食鹽沉在杯底','細沙和食鹽都會沉在杯底','食鹽完全溶解，細沙沉在杯底','兩者都會完全溶解在水裡'], ans:2, exp:'食鹽可完全溶解，細沙無法溶解會沉澱在杯底。' },
+            { q:'將「二砂（黃砂糖）」和「特砂（白砂糖）」比較，牠們有什麼明顯不同的特徵？', opts:['都是液體','顏色明顯不同','二砂可以溶解，特砂不行','特砂有鹹味'], ans:1, exp:'二砂為黃褐色，特砂為白色，顏色明顯不同。' },
+            { q:'小妍用注射筒做空氣壓縮實驗：先將活塞拉開充滿空氣，用橡膠塊抵住注射筒口。請問下列敘述何者正確？', opts:['拇指下壓時，活塞完全壓不下去','放開拇指後，活塞會停在原地不動','空氣被擠壓時空間大小會改變，放開後活塞會彈回','換成裝滿水的注射筒，活塞也能輕易壓到底'], ans:2, exp:'空氣可被壓縮，放開手指活塞會彈回。' },
+            { q:'烤肉時會產生大量的煙，如果當天吹的是「南風」，為了避免被煙燻到，小妍應該要站在烤肉架的哪一個方位？', opts:['北方','南方','東方','西方'], ans:1, exp:'吹南風時煙往北飄，站在南方（上風處）才不會被煙燻到。' },
+            { q:'機場跑道旁常會裝設紅白相間的「風向袋」。如果風向袋朝著「南方」飄動，代表此時吹的是什麼風？', opts:['南風','北風','東風','西風'], ans:1, exp:'風向袋朝南飄，代表風從北方吹來，是「北風」。' },
+            { q:'下列哪一項「不是」應用到「溶解」的生活實例？', opts:['在開水中加入維他命 C 發泡錠','在湯中加入食鹽調味','把雞蛋打進滾水裡煮成蛋花湯','洗衣膠囊遇到水釋放洗衣精'], ans:2, exp:'雞蛋遇熱凝固是受熱變化，不是溶解。' },
+            { q:'在「10 mL 的水中」加入不同物質直到不能溶解的平匙數如下：甲 2 匙、乙 5 匙、丙 4 匙、丁 0 匙。請問哪一種物質在 10 mL 水中的溶解量最大？', opts:['甲','乙','丙','丁'], ans:1, exp:'乙可以溶解 5 平匙，溶解量最大。' },
+            { q:'承上題，表格中的「丁」物質溶解匙數為 0，它最有可能是哪一種物質？', opts:['特砂','食鹽','二砂','細沙'], ans:3, exp:'細沙無法溶解在水中，溶解匙數為 0。' },
+            { q:'兩個相同的透明杯子都裝了 50 mL 的水，甲杯是「冷水」，乙杯是「熱水」，各加入 8 平匙砂糖並充分攪拌。結果甲杯底部有很多砂糖沉澱，請問乙杯最有可能是什麼情形？', opts:['沉澱比甲杯更多','沉澱比甲杯少，甚至完全溶解','完全沒有變化','水會全部變成固體'], ans:1, exp:'提高水溫可以增加砂糖的溶解量，因此熱水杯沉澱較少或完全溶解。' },
+            { q:'翰翰在沖泡即溶檸檬紅茶粉時，發現杯底有很多粉末沒有溶解、沉澱在杯底。下列哪一個「不是」造成沉澱的原因？', opts:['沒有充分攪拌','沒有加入足夠的開水','太早加入冰塊導致水溫太低','用了透明的玻璃杯裝水'], ans:3, exp:'杯子是否透明不會影響溶解。' },
+            { q:'承上題，如果翰翰覺得這杯檸檬紅茶喝起來「太甜了」，他應該怎麼做最合適？', opts:['再加入一些開水','再加入一些紅茶粉','把杯子搖一搖','拿到冰箱冰起來'], ans:0, exp:'加入開水可以稀釋甜味。' },
+            { q:'關於「風力風向計」的製作與改良，下列哪一種處理方式最能讓實驗成功？', opts:['紙條太硬不會飄，改用較軟的衛生紙或薄塑膠袋','紙板底座太輕被吹走，拿去室內測量','紙條卡在竹筷上轉不動，每次都用手撥一下','把裝置放在教室角落'], ans:0, exp:'紙條夠軟夠輕才容易隨風飄動。' },
+            { q:'根據蒲福風級的標準，當「煙往上升、沒有飄動」時，是幾級風？', opts:['0 級無風','3 級微風','6 級強風','12 級颱風'], ans:0, exp:'0 級無風時，煙會筆直往上升。' },
+            { q:'下列哪一個生活現象屬於「融化」，而不是「溶解」？', opts:['把方糖放進紅茶裡攪拌後不見','奶油放進熱平底鍋裡變成液體的油','用酒精擦掉白板上的麥克筆跡','把洗衣粉倒進水盆裡洗衣服'], ans:1, exp:'固體奶油受熱變成液體是「融化」。' },
+            { q:'下列哪一種物品可以用「酒精」或「去光水」來幫助清除它的墨水痕跡？', opts:['鋼筆（水性）','白板筆（水性）','麥克筆（油性）','粉筆'], ans:2, exp:'油性麥克筆不溶於水，可用酒精或去光水溶解清除。' }
+        ];
+
+        const mockMatch = [
+            { sec:'一、實驗器材與功能配對（4分）', id:'m1', prompt:'1. 可以量取比較精準的水量', opts:['甲：量匙','乙：量筒','丙：燒杯','丁：玻棒'], ans:'乙：量筒', exp:'量筒刻度精細，用來精準量水。' },
+            { sec:'一、實驗器材與功能配對（4分）', id:'m2', prompt:'2. 盛裝實驗的物質，材質透明方便觀察', opts:['甲：量匙','乙：量筒','丙：燒杯','丁：玻棒'], ans:'丙：燒杯', exp:'燒杯材質透明，方便觀察溶解過程。' },
+            { sec:'一、實驗器材與功能配對（4分）', id:'m3', prompt:'3. 量取物質，控制每次加入的量', opts:['甲：量匙','乙：量筒','丙：燒杯','丁：玻棒'], ans:'甲：量匙', exp:'量匙刮成平匙，控制每次加入的量。' },
+            { sec:'一、實驗器材與功能配對（4分）', id:'m4', prompt:'4. 用來攪拌加入水中的物質', opts:['甲：量匙','乙：量筒','丙：燒杯','丁：玻棒'], ans:'丁：玻棒', exp:'玻璃棒用來攪拌加快溶解。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m5', prompt:'1. 風力的（　）可以從紙條飄動的高低來判斷。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'強弱', exp:'風的強弱稱為風力。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m6', prompt:'2. 風向是風「吹來」的方向，與物體飄動的方向會（　）。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'相反', exp:'物體飄動方向與風向相反。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m7', prompt:'3. 如果鯉魚旗飄向「東南方」，表示這時候的風向是（　）。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'西北風', exp:'飄向東南代表風從西北吹來，是西北風。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m8', prompt:'4. 空氣流動時會產生（　）。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'風', exp:'空氣流動產生風。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m9', prompt:'5. 空氣沒有固定的（　）。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'形狀', exp:'空氣無固定形狀。' },
+            { sec:'二、學習快易通與風向判斷（6分）', id:'m10', prompt:'6. 空氣占有（　）。', opts:['相反','空間','風','強弱','形狀','西北風'], ans:'空間', exp:'空氣占有空間。' },
+            { sec:'三、溶解與壓縮推理（5分）', id:'m11', prompt:'1. 每溶完一平匙畫一筆「正」字，畫了「正 ┬」代表溶解了幾平匙？', opts:['5 平匙','6 平匙','7 平匙','8 平匙'], ans:'7 平匙', exp:'「正」是 5 筆，「┬」是 2 筆，共 7 平匙。' },
+            { sec:'三、溶解與壓縮推理（5分）', id:'m12', prompt:'2. 讓杯底沉澱的砂糖繼續溶解，可以（　）水量。', opts:['增加','減少'], ans:'增加', exp:'增加水量能提高溶解量。' },
+            { sec:'三、溶解與壓縮推理（5分）', id:'m13', prompt:'3. 或是（　）水溫，讓砂糖繼續溶解。', opts:['提高','降低'], ans:'提高', exp:'提高水溫能提高溶解量。' },
+            { sec:'三、溶解與壓縮推理（5分）', id:'m14', prompt:'4. 擠壓裝有（　）的注射筒時，活塞可以往內推、空間變小。', opts:['空氣','水'], ans:'空氣', exp:'空氣可以被壓縮。' },
+            { sec:'三、溶解與壓縮推理（5分）', id:'m15', prompt:'5. 擠壓裝有（　）的注射筒時，活塞無法被壓縮。', opts:['空氣','水'], ans:'水', exp:'水無法被壓縮。' }
+        ];
+
+        const mockRead = [
+            { q:'膠囊的外殼具有什麼特性，才能讓裡面的藥物或洗衣精釋放出來？', opts:['遇熱會變硬','可以溶解於水','完全不溶於水','可以被磁鐵吸引'], ans:1, exp:'文章提到膠囊外殼可以溶解於水，溶解後釋出成分。' },
+            { q:'根據文章，藥物做成膠囊狀的主要作用之一是什麼？', opts:['讓藥物變苦','隔離苦味或難聞氣味','讓藥物變大顆','讓藥物不容易保存'], ans:1, exp:'膠囊可隔離有苦味或難聞氣味的藥物。' },
+            { q:'關於「洗衣膠囊」的敘述，下列何者正確？', opts:['每次使用要自己用剪刀剪開外膜','不能添加柔軟精','只要放一顆就能同時達到清潔與省事的效果','外膜會一直留在衣服上不會不見'], ans:2, exp:'只要放一顆即可同時清潔、柔軟或芳香，既省事又便利。' },
+            { q:'下列哪一種人最適合使用「洗衣膠囊」？', opts:['喜歡一直聞到苦味的人','不知道洗衣服該倒多少洗衣精的人','沒有水可以洗衣服的人','想用細沙洗衣服的人'], ans:1, exp:'洗衣膠囊解決了一些人不知道應該放多少洗劑的問題。' },
+            { q:'文章中的洗衣膠囊原理，最主要是應用了我們學過的哪一種科學現象？', opts:['風力發電','空氣可以被壓縮','溶解','磁力相斥'], ans:2, exp:'外膜遇水「溶解」釋放洗衣精。' }
+        ];
+
+        function renderMockExam() {
+            const tfBox = document.getElementById('mock-tf-container');
+            tfBox.innerHTML = '';
+            mockTF.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-4 space-y-2';
+                div.innerHTML =
+                    '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                        '<div class="text-sm sm:text-base font-bold text-slate-800">' + (idx + 1) + '. ' + item.q + '</div>' +
+                        '<div class="flex gap-2 shrink-0">' +
+                            '<label class="tf-btn tf-btn-o"><input type="radio" name="tf-' + idx + '" value="O">○</label>' +
+                            '<label class="tf-btn tf-btn-x"><input type="radio" name="tf-' + idx + '" value="X">╳</label>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div id="tf-fb-' + idx + '" class="hidden text-xs sm:text-sm font-bold rounded-xl p-2"></div>';
+                tfBox.appendChild(div);
+            });
+
+            const mcBox = document.getElementById('mock-mc-container');
+            mcBox.innerHTML = '';
+            mockMC.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2';
+                let optsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">';
+                item.opts.forEach((o, oIdx) => {
+                    optsHtml += '<label class="cursor-pointer flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-purple-50 text-sm font-bold text-slate-800">' +
+                        '<input type="radio" name="mc-' + idx + '" value="' + oIdx + '" class="accent-purple-600"> (' + (oIdx + 1) + ') ' + o + '</label>';
+                });
+                optsHtml += '</div>';
+                div.innerHTML = '<div class="text-sm sm:text-base font-black text-slate-900">' + (idx + 1) + '. ' + item.q + '</div>' + optsHtml +
+                    '<div id="mc-fb-' + idx + '" class="hidden text-xs sm:text-sm font-bold rounded-xl p-2"></div>';
+                mcBox.appendChild(div);
+            });
+
+            const matchBox = document.getElementById('mock-match-container');
+            matchBox.innerHTML = '';
+            let lastSec = '';
+            let curGrid = null;
+            mockMatch.forEach(item => {
+                if (item.sec !== lastSec) {
+                    lastSec = item.sec;
+                    const h = document.createElement('h4');
+                    h.className = 'font-black text-emerald-800 text-base';
+                    h.textContent = item.sec;
+                    matchBox.appendChild(h);
+                    curGrid = document.createElement('div');
+                    curGrid.className = 'space-y-2.5';
+                    matchBox.appendChild(curGrid);
+                }
+                const row = document.createElement('div');
+                row.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5';
+                let sel = '<select id="' + item.id + '" class="px-3 py-1.5 rounded-xl border-2 border-emerald-300 bg-white text-sm font-black text-emerald-900"><option value="">請選擇</option>';
+                item.opts.forEach(o => { sel += '<option value="' + o + '">' + o + '</option>'; });
+                sel += '</select>';
+                row.innerHTML = '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="text-sm sm:text-base font-bold text-slate-800">' + item.prompt + '</span>' + sel + '</div>' +
+                    '<div id="' + item.id + '-fb" class="hidden text-xs sm:text-sm font-bold rounded-xl p-2"></div>';
+                curGrid.appendChild(row);
+            });
+
+            const readBox = document.getElementById('mock-read-container');
+            readBox.innerHTML = '';
+            mockRead.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2';
+                let optsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">';
+                item.opts.forEach((o, oIdx) => {
+                    optsHtml += '<label class="cursor-pointer flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-amber-50 text-sm font-bold text-slate-800">' +
+                        '<input type="radio" name="rd-' + idx + '" value="' + oIdx + '" class="accent-amber-600"> (' + (oIdx + 1) + ') ' + o + '</label>';
+                });
+                optsHtml += '</div>';
+                div.innerHTML = '<div class="text-sm sm:text-base font-black text-slate-900">' + (idx + 1) + '. ' + item.q + '</div>' + optsHtml +
+                    '<div id="rd-fb-' + idx + '" class="hidden text-xs sm:text-sm font-bold rounded-xl p-2"></div>';
+                readBox.appendChild(div);
+            });
+        }
+
+        function gradeMockExam() {
+            let sTF = 0, sMC = 0, sMatch = 0, sRead = 0;
+
+            mockTF.forEach((item, idx) => {
+                const sel = document.querySelector('input[name="tf-' + idx + '"]:checked');
+                const fb = document.getElementById('tf-fb-' + idx);
+                fb.classList.remove('hidden');
+                if (sel && sel.value === item.ans) {
+                    sTF += 2;
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    fb.textContent = '✅ 答對！' + item.exp;
+                } else {
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    fb.textContent = '❌ 正確答案：' + (item.ans === 'O' ? '○' : '╳') + '。' + item.exp;
+                }
+            });
+
+            mockMC.forEach((item, idx) => {
+                const sel = document.querySelector('input[name="mc-' + idx + '"]:checked');
+                const fb = document.getElementById('mc-fb-' + idx);
+                fb.classList.remove('hidden');
+                if (sel && parseInt(sel.value, 10) === item.ans) {
+                    sMC += 2;
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    fb.textContent = '✅ 答對！' + item.exp;
+                } else {
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    fb.textContent = '❌ 正確答案：(' + (item.ans + 1) + ') ' + item.opts[item.ans] + '。' + item.exp;
+                }
+            });
+
+            mockMatch.forEach(item => {
+                const val = document.getElementById(item.id).value;
+                const fb = document.getElementById(item.id + '-fb');
+                fb.classList.remove('hidden');
+                if (val === item.ans) {
+                    sMatch += 1;
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    fb.textContent = '✅ 答對！' + item.exp;
+                } else {
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    fb.textContent = '❌ 正確答案：「' + item.ans + '」。' + item.exp;
+                }
+            });
+
+            mockRead.forEach((item, idx) => {
+                const sel = document.querySelector('input[name="rd-' + idx + '"]:checked');
+                const fb = document.getElementById('rd-fb-' + idx);
+                fb.classList.remove('hidden');
+                if (sel && parseInt(sel.value, 10) === item.ans) {
+                    sRead += 1;
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    fb.textContent = '✅ 答對！' + item.exp;
+                } else {
+                    fb.className = 'text-xs sm:text-sm font-bold rounded-xl p-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    fb.textContent = '❌ 正確答案：(' + (item.ans + 1) + ') ' + item.opts[item.ans] + '。' + item.exp;
+                }
+            });
+
+            const total = sTF + sMC + sMatch + sRead;
+            if (state.mockBestScore === null || total > state.mockBestScore) state.mockBestScore = total;
+            updateDashboard();
+
+            document.getElementById('mock-score-tf').textContent = sTF + ' / 40';
+            document.getElementById('mock-score-mc').textContent = sMC + ' / 40';
+            document.getElementById('mock-score-match').textContent = sMatch + ' / 15';
+            document.getElementById('mock-score-read').textContent = sRead + ' / 5';
+            document.getElementById('mock-total-score').textContent = total + ' 分';
+            document.getElementById('mock-score-board').classList.remove('hidden');
+            document.getElementById('mock-score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetMockExam() {
+            renderMockExam();
+            document.getElementById('mock-score-board').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('btn-mock-submit').addEventListener('click', gradeMockExam);
+        document.getElementById('btn-mock-reset').addEventListener('click', resetMockExam);
+        document.getElementById('btn-mock-reset-top').addEventListener('click', resetMockExam);
+
+        /* ==================== 初始化 ==================== */
+        renderWind();
+        updateSyringe();
+        renderBeakerVisual();
+        newCylQuestion();
+        renderDmQuestion();
+        renderMockExam();
+        updateDashboard();
+    });
+    </script>
+</body>
+</html>
