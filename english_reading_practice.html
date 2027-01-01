@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Reading Practice</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #fffbeb;
+      background-image: radial-gradient(#fde68a 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Key emphasis styling for bold & underlined words in dialogue/poem */
+    .key-word {
+      background-color: #fef08a;
+      border-bottom: 3px solid #fb7185;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #7c2d12;
+    }
+
+    .rhyme-word {
+      background-color: #fde68a;
+      border-bottom: 3px solid #f97316;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #7c2d12;
+    }
+
+    /* Active card highlight during playback */
+    .card-active {
+      background-color: #fff7ed !important;
+      border-color: #f97316 !important;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25) !important;
+      transform: scale(1.01);
+    }
+
+    /* Orange left border for items inside the selected range */
+    .in-range-card {
+      border-left: 5px solid #f97316 !important;
+    }
+
+    /* Custom slider styling */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f97316;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Animated wave bars inside active play button */
+    @keyframes wave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .wave-bar {
+      display: inline-block;
+      width: 3px;
+      height: 8px;
+      background-color: currentColor;
+      border-radius: 9999px;
+      animation: wave 0.8s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-16">
+  <div class="max-w-3xl mx-auto px-3 sm:px-5 pt-3">
+
+    <!-- 1. Compact Header & 3-Tab Switcher -->
+    <header class="mb-3 bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-200 rounded-2xl px-3.5 py-2.5 shadow-sm border-2 border-white">
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="text-base sm:text-xl font-extrabold text-amber-950 tracking-tight truncate">
+          English Reading Practice
+        </h1>
+        <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-amber-900 bg-white/70 px-2 py-0.5 rounded-full">
+          EN-US
+        </span>
+      </div>
+
+      <!-- Tight single-row horizontal 3-tab switcher -->
+      <nav aria-label="課程分頁切換" class="mt-2 grid grid-cols-3 gap-1.5 bg-amber-900/10 p-1 rounded-xl">
+        <button id="tabBtnFriend" type="button" class="tab-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>🐘</span>
+          <span class="sm:hidden">故事</span>
+          <span class="hidden sm:inline">My New Friend</span>
+        </button>
+        <button id="tabBtnPoem" type="button" class="tab-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>❤️</span>
+          <span class="sm:hidden">小詩</span>
+          <span class="hidden sm:inline">I Love You!</span>
+        </button>
+        <button id="tabBtnVerbs" type="button" class="tab-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>📚</span>
+          <span class="sm:hidden">三態</span>
+          <span class="hidden sm:inline">動詞三態 (1–113)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 2. Sticky Control Bar -->
+    <section id="stickyControlPanel" class="sticky top-1.5 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-3 shadow-lg border-2 border-amber-200 mb-3">
+      <div class="flex flex-col gap-2">
+
+        <!-- Narrator Persona Dropdown & Speed Slider -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- Persona Selector -->
+          <div class="bg-sky-50 rounded-xl px-2.5 py-1.5 border border-sky-200 flex items-center gap-2">
+            <label for="personaSelect" class="shrink-0 text-xs font-bold text-sky-900 whitespace-nowrap">
+              🎭 發音角色
+            </label>
+            <select id="personaSelect" aria-label="發音角色" class="w-full rounded-lg border border-sky-300 bg-white px-2 py-1 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-500 cursor-pointer">
+              <option value="teacher">👩‍🏫 美語老師（標準清晰）</option>
+              <option value="kid">🧒 10歲兒童（活潑生動）</option>
+              <option value="storyteller">👨 故事哥哥（沉穩生動）</option>
+              <option value="coach">🐢 慢速跟讀教練（超慢清晰）</option>
+            </select>
+          </div>
+
+          <!-- Speed Slider -->
+          <div class="bg-amber-50 rounded-xl px-2.5 py-1.5 border border-amber-200 flex items-center gap-2">
+            <span class="text-xs shrink-0" aria-hidden="true">🐢</span>
+            <input id="rateSlider" type="range" min="0.5" max="1.5" step="0.1" value="0.9" aria-label="語速調整" class="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer" />
+            <span class="text-xs shrink-0" aria-hidden="true">🐇</span>
+            <span id="rateValue" class="shrink-0 px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold text-xs min-w-[2.6rem] text-center shadow-sm">
+              0.9x
+            </span>
+          </div>
+        </div>
+
+        <!-- Crisp single-row grid-cols-4 icon-only playback buttons -->
+        <div class="grid grid-cols-4 gap-2">
+          <button id="playAllBtn" type="button" title="連續朗讀全部" aria-label="連續朗讀全部" class="h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <button id="playRangeTopBtn" type="button" title="播放選定範圍" aria-label="播放選定範圍" class="h-11 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h12M4 12h8M4 18h6"/>
+              <path d="M15 11l6 4-6 4V11z" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button id="loopToggleBtn" type="button" title="循環播放：關" aria-label="循環播放" aria-pressed="false" class="h-11 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-700 border border-slate-300 shadow-sm transition-all cursor-pointer flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 2l4 4-4 4"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <path d="M7 22l-4-4 4-4"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </button>
+          <button id="stopBtn" type="button" title="停止朗讀" aria-label="停止朗讀" class="h-11 rounded-xl bg-rose-500 hover:bg-rose-600 active:scale-95 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Compact status text line -->
+        <div id="statusText" class="text-xs font-bold text-slate-500 text-center truncate">
+          準備好了，隨時可以開始！
+        </div>
+
+        <!-- Shared range selection bar across all 3 tabs -->
+        <div class="pt-1.5 border-t border-amber-100 flex items-center justify-between gap-2 text-xs font-bold text-amber-950">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span>🎯 從第</span>
+            <input id="rangeStartInput" type="number" min="1" max="26" value="1" aria-label="起始編號" class="w-14 px-1.5 py-1 rounded-lg border-2 border-amber-300 bg-white text-center font-bold text-amber-900 focus:outline-none focus:border-orange-500" />
+            <span>到第</span>
+            <input id="rangeEndInput" type="number" min="1" max="26" value="26" aria-label="結束編號" class="w-14 px-1.5 py-1 rounded-lg border-2 border-amber-300 bg-white text-center font-bold text-amber-900 focus:outline-none focus:border-orange-500" />
+            <span id="rangeUnitLabel">句 (共 26)</span>
+          </div>
+          <button id="playRangeInlineBtn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-800 border border-orange-300 font-bold transition-colors cursor-pointer">
+            ▶ 播放
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Notice Banner if Web Speech API is unsupported -->
+    <div id="unsupportedBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold text-center">
+      此瀏覽器目前不支援語音朗讀功能（Web Speech API），但您仍可正常閱讀所有內容。建議使用 Chrome、Safari 或 Edge 開啟以獲得最佳發音體驗。
+    </div>
+
+    <!-- Active Tab Title Pill -->
+    <div id="activeSectionHeader" class="mb-2.5 flex items-center justify-between gap-2 px-1">
+      <h2 id="activeSectionTitle" class="text-sm sm:text-base font-extrabold text-amber-950">
+        🐘 My New Friend Is So Fun!
+      </h2>
+      <span id="activeSectionTip" class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+        點擊右側 🔊 唸該句
+      </span>
+    </div>
+
+    <!-- Verbs Search Bar (visible only on Tab 3) -->
+    <div id="verbsSearchBar" class="hidden mb-3 bg-white rounded-2xl p-2.5 border-2 border-amber-200 shadow-sm">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input id="verbSearchInput" type="text" placeholder="搜尋動詞、中文或編號（例如：go、去、read、73）..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 focus:border-amber-400 focus:outline-none text-sm font-semibold text-slate-700" />
+        </div>
+        <span id="verbCountBadge" class="shrink-0 text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+          113 / 113
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="contentContainer" class="flex flex-col gap-2.5"></main>
+
+    <!-- Footer Hint -->
+    <footer class="text-center mt-8 text-xs text-slate-500 font-semibold">
+      💡 小提醒：使用 iPhone / iPad 時，請確認側邊靜音開關未開啟，才能聽到聲音喔！
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+       * 1. DATA: Tab 1 (My New Friend Is So Fun! - 26 lines)
+       * ------------------------------------------------------------------ */
+      const friendLines = [
+        { speaker: "Snake", html: "Hi, Gerald!", speak: "Hi, Gerald!" },
+        { speaker: "Gerald", html: "Hi, Snake! Have you seen Piggie?", speak: "Hi, Snake! Have you seen Piggie?" },
+        { speaker: "Snake", html: "Piggie just met Brian Bat for the first time. Now they are playing.", speak: "Piggie just met Brian Bat for the first time. Now they are playing." },
+        { speaker: "Gerald", html: "Fun! Brian Bat is nice!", speak: "Fun! Brian Bat is nice!" },
+        { speaker: "Snake", html: 'I know. Brian is my <span class="key-word">Best Friend!</span>', speak: "I know. Brian is my Best Friend!" },
+        { speaker: "Gerald", html: 'Piggy is <em class="key-word">my</em> Best Friend!', speak: "Piggy is my Best Friend!" },
+        { speaker: "Snake", html: "Both Piggie and Brian are so nice!", speak: "Both Piggie and Brian are so nice!" },
+        { speaker: "Gerald", html: 'They must be having a <span class="key-word"><u>really</u></span> fun time!', speak: "They must be having a really fun time!" },
+        { speaker: "Snake", html: 'Yeah! A <span class="key-word"><u>really</u></span> fun time!', speak: "Yeah! A really fun time!" },
+        { speaker: "Gerald", html: 'They must be having a <span class="key-word"><u>super</u></span> fun time!', speak: "They must be having a super fun time!" },
+        { speaker: "Snake", html: 'Yeah! A <span class="key-word"><u>super</u></span> fun time!', speak: "Yeah! A super fun time!" },
+        { speaker: "Gerald", html: 'They must be having a <span class="key-word"><u>super-duper</u></span> fun time!', speak: "They must be having a super-duper fun time!" },
+        { speaker: "Snake", html: 'Yeah! A <span class="key-word"><u>super-duper</u></span> fun time!', speak: "Yeah! A super-duper fun time!" },
+        { speaker: "Gerald", html: 'They must be having a— Oh no, What if they are having <span class="key-word">too much</span> fun?', speak: "They must be having a— Oh no, What if they are having too much fun?" },
+        { speaker: "Snake", html: "How can they have too much fun?", speak: "How can they have too much fun?" },
+        { speaker: "Gerald", html: 'They could be having <span class="key-word">more</span> fun than they have with us!', speak: "They could be having more fun than they have with us!" },
+        { speaker: "Snake", html: '<span class="key-word">MORE FUN?!</span>', speak: "More fun?!" },
+        { speaker: "Gerald", html: "If they are having that much fun together, then... maybe they do not need us.", speak: "If they are having that much fun together, then... maybe they do not need us." },
+        { speaker: "Snake", html: '<span class="key-word">I DO NOT WANT TO LOSE MY BEST FRIEND!!!</span>', speak: "I do not want to lose my best friend!" },
+        { speaker: "Gerald", html: 'We must do something! We must tell them to stop <span class="key-word">having fun!</span>', speak: "We must do something! We must tell them to stop having fun!" },
+        { speaker: "Snake", html: 'Gerald! Piggy! Brian! We <span class="key-word"><u>have</u></span> to tell you something!', speak: "Gerald! Piggy! Brian! We have to tell you something!" },
+        { speaker: "Piggy, Brian", html: '<span class="key-word"><u>So</u></span> do we. We made Best Friend drawings! Do you want to see our drawings?', speak: "So do we. We made Best Friend drawings! Do you want to see our drawings?" },
+        { speaker: "Gerald", html: "I must cover my eyes!", speak: "I must cover my eyes!" },
+        { speaker: "Snake", html: "I cannot cover my eyes!", speak: "I cannot cover my eyes!" },
+        { speaker: "Piggy, Brian", html: '<span class="key-word">Ta-da!</span>', speak: "Ta-da!" },
+        { speaker: "Snake, Gerald", html: 'You made drawings of— <span class="key-word">US!</span>', speak: "You made drawings of— us!" }
+      ];
+
+      /* ------------------------------------------------------------------
+       * 2. DATA: Tab 2 (I Love You! Poem - 12 lines)
+       * ------------------------------------------------------------------ */
+      const poemLines = [
+        { left: "🐦", right: "🌳", html: 'Every <span class="rhyme-word">bird</span> loves a <span class="rhyme-word">tree</span>.', speak: "Every bird loves a tree." },
+        { left: "🌸", right: "🐝", html: 'Every <span class="rhyme-word">flower</span> loves a <span class="rhyme-word">bee</span>.', speak: "Every flower loves a bee." },
+        { left: "🔒", right: "🔑", html: 'Every <span class="rhyme-word">lock</span> loves a <span class="rhyme-word">key</span>.', speak: "Every lock loves a key." },
+        { left: "🧦", right: "👟", html: 'Every <span class="rhyme-word">sock</span> loves a <span class="rhyme-word">shoe</span>.', speak: "Every sock loves a shoe." },
+        { left: "👻", right: "", html: 'Every <span class="rhyme-word">ghost</span> loves a <span class="rhyme-word">boo</span>.', speak: "Every ghost loves a boo." },
+        { left: "🪏", right: "🪣", html: 'Every <span class="rhyme-word">shovel</span> loves a <span class="rhyme-word">pail</span>.', speak: "Every shovel loves a pail." },
+        { left: "🐵", right: "", html: 'Every <span class="rhyme-word">monkey</span> loves a <span class="rhyme-word">tail</span>.', speak: "Every monkey loves a tail." },
+        { left: "🌊", right: "🐳", html: 'Every <span class="rhyme-word">wave</span> loves a <span class="rhyme-word">whale</span>,', speak: "Every wave loves a whale," },
+        { left: "🧑‍🌾", right: "", html: 'Every <span class="rhyme-word">farmer</span> loves a <span class="rhyme-word">rake</span>.', speak: "Every farmer loves a rake." },
+        { left: "🦆", right: "", html: 'Every <span class="rhyme-word">duck</span> loves a <span class="rhyme-word">lake</span>.', speak: "Every duck loves a lake." },
+        { left: "🕯️", right: "🎂", html: 'Every <span class="rhyme-word">candle</span> loves a <span class="rhyme-word">cake</span>.', speak: "Every candle loves a cake." },
+        { left: "❤️", right: "", html: 'And <span class="rhyme-word">I love you!</span>', speak: "And I love you!" }
+      ];
+
+      /* ------------------------------------------------------------------
+       * 3. DATA: Tab 3 (113 Common English Irregular Verbs)
+       * ------------------------------------------------------------------ */
+      const irregularVerbs = [
+        { id: 1, base: "be", past: "was, were", pp: "been", zh: "是" },
+        { id: 2, base: "beat", past: "beat", pp: "beaten", zh: "打敗" },
+        { id: 3, base: "become", past: "became", pp: "become", zh: "變成" },
+        { id: 4, base: "begin", past: "began", pp: "begun", zh: "開始" },
+        { id: 5, base: "bend", past: "bent", pp: "bent", zh: "彎曲" },
+        { id: 6, base: "bet", past: "bet", pp: "bet", zh: "打賭" },
+        { id: 7, base: "bite", past: "bit", pp: "bitten", zh: "咬" },
+        { id: 8, base: "bleed", past: "bled", pp: "bled", zh: "流血" },
+        { id: 9, base: "blow", past: "blew", pp: "blown", zh: "吹" },
+        { id: 10, base: "break", past: "broke", pp: "broken", zh: "打破" },
+        { id: 11, base: "bring", past: "brought", pp: "brought", zh: "帶來" },
+        { id: 12, base: "build", past: "built", pp: "built", zh: "建造" },
+        { id: 13, base: "burn", past: "burned / burnt", pp: "burned / burnt", zh: "燃燒", ttsPast: "burnt", ttsPp: "burnt" },
+        { id: 14, base: "buy", past: "bought", pp: "bought", zh: "買" },
+        { id: 15, base: "can", past: "could", pp: "--", zh: "能夠", ttsPp: "" },
+        { id: 16, base: "catch", past: "caught", pp: "caught", zh: "抓住" },
+        { id: 17, base: "choose", past: "chose", pp: "chosen", zh: "選擇" },
+        { id: 18, base: "come", past: "came", pp: "come", zh: "來" },
+        { id: 19, base: "cost", past: "cost", pp: "cost", zh: "花費" },
+        { id: 20, base: "cut", past: "cut", pp: "cut", zh: "切、割" },
+        { id: 21, base: "deal", past: "dealt", pp: "dealt", zh: "處理" },
+        { id: 22, base: "dig", past: "dug", pp: "dug", zh: "挖" },
+        { id: 23, base: "do", past: "did", pp: "done", zh: "做" },
+        { id: 24, base: "draw", past: "drew", pp: "drawn", zh: "畫" },
+        { id: 25, base: "dream", past: "dreamed / dreamt", pp: "dreamed / dreamt", zh: "做夢", ttsPast: "dreamed", ttsPp: "dreamed" },
+        { id: 26, base: "drink", past: "drank", pp: "drunk", zh: "喝" },
+        { id: 27, base: "drive", past: "drove", pp: "driven", zh: "駕駛" },
+        { id: 28, base: "eat", past: "ate", pp: "eaten", zh: "吃" },
+        { id: 29, base: "fall", past: "fell", pp: "fallen", zh: "落下" },
+        { id: 30, base: "feed", past: "fed", pp: "fed", zh: "餵食" },
+        { id: 31, base: "feel", past: "felt", pp: "felt", zh: "感覺" },
+        { id: 32, base: "fight", past: "fought", pp: "fought", zh: "打架、對抗" },
+        { id: 33, base: "find", past: "found", pp: "found", zh: "找到" },
+        { id: 34, base: "flee", past: "fled", pp: "fled", zh: "逃跑" },
+        { id: 35, base: "fly", past: "flew", pp: "flown", zh: "飛" },
+        { id: 36, base: "forbid", past: "forbade", pp: "forbidden", zh: "禁止" },
+        { id: 37, base: "forget", past: "forgot", pp: "forgotten", zh: "忘記" },
+        { id: 38, base: "forgive", past: "forgave", pp: "forgiven", zh: "原諒" },
+        { id: 39, base: "freeze", past: "froze", pp: "frozen", zh: "結冰" },
+        { id: 40, base: "get", past: "got", pp: "gotten / got", zh: "得到", ttsPp: "gotten" },
+        { id: 41, base: "give", past: "gave", pp: "given", zh: "給" },
+        { id: 42, base: "go", past: "went", pp: "gone", zh: "去" },
+        { id: 43, base: "grow", past: "grew", pp: "grown", zh: "生長" },
+        { id: 44, base: "hang", past: "hung", pp: "hung", zh: "懸掛" },
+        { id: 45, base: "have", past: "had", pp: "had", zh: "有" },
+        { id: 46, base: "hear", past: "heard", pp: "heard", zh: "聽見" },
+        { id: 47, base: "hide", past: "hid", pp: "hidden", zh: "躲藏" },
+        { id: 48, base: "hit", past: "hit", pp: "hit", zh: "打、擊中" },
+        { id: 49, base: "hold", past: "held", pp: "held", zh: "握住" },
+        { id: 50, base: "hurt", past: "hurt", pp: "hurt", zh: "傷害" },
+        { id: 51, base: "keep", past: "kept", pp: "kept", zh: "保持" },
+        { id: 52, base: "kneel", past: "knelt", pp: "knelt", zh: "跪" },
+        { id: 53, base: "know", past: "knew", pp: "known", zh: "知道" },
+        { id: 54, base: "lay", past: "laid", pp: "laid", zh: "放置、下蛋" },
+        { id: 55, base: "lead", past: "led", pp: "led", zh: "帶領" },
+        { id: 56, base: "lean", past: "leaned / leant", pp: "leaned / leant", zh: "倚靠", ttsPast: "leaned", ttsPp: "leaned" },
+        { id: 57, base: "learn", past: "learned / learnt", pp: "learned / learnt", zh: "學習", ttsPast: "learned", ttsPp: "learned" },
+        { id: 58, base: "leave", past: "left", pp: "left", zh: "離開" },
+        { id: 59, base: "lend", past: "lent", pp: "lent", zh: "借出" },
+        { id: 60, base: "let", past: "let", pp: "let", zh: "讓" },
+        { id: 61, base: "lie", past: "lay", pp: "lain", zh: "躺" },
+        { id: 62, base: "lie", past: "lied", pp: "lied", zh: "說謊" },
+        { id: 63, base: "light", past: "lit", pp: "lit", zh: "點亮" },
+        { id: 64, base: "lose", past: "lost", pp: "lost", zh: "遺失、輸" },
+        { id: 65, base: "make", past: "made", pp: "made", zh: "做、製造" },
+        { id: 66, base: "may", past: "might", pp: "--", zh: "可能", ttsPp: "" },
+        { id: 67, base: "mean", past: "meant", pp: "meant", zh: "意思是" },
+        { id: 68, base: "meet", past: "met", pp: "met", zh: "遇見" },
+        { id: 69, base: "mistake", past: "mistook", pp: "mistaken", zh: "誤會" },
+        { id: 70, base: "overcome", past: "overcame", pp: "overcome", zh: "克服" },
+        { id: 71, base: "pay", past: "paid", pp: "paid", zh: "付款" },
+        { id: 72, base: "put", past: "put", pp: "put", zh: "放" },
+        { id: 73, base: "read", past: "read", pp: "read", zh: "讀 (過去式/分詞唸 red)", ttsPast: "red", ttsPp: "red" },
+        { id: 74, base: "ride", past: "rode", pp: "ridden", zh: "騎" },
+        { id: 75, base: "ring", past: "rang", pp: "rung", zh: "響鈴" },
+        { id: 76, base: "rise", past: "rose", pp: "risen", zh: "升起" },
+        { id: 77, base: "run", past: "ran", pp: "run", zh: "跑" },
+        { id: 78, base: "say", past: "said", pp: "said", zh: "說" },
+        { id: 79, base: "see", past: "saw", pp: "seen", zh: "看見" },
+        { id: 80, base: "seek", past: "sought", pp: "sought", zh: "尋找" },
+        { id: 81, base: "sell", past: "sold", pp: "sold", zh: "賣" },
+        { id: 82, base: "send", past: "sent", pp: "sent", zh: "寄送" },
+        { id: 83, base: "set", past: "set", pp: "set", zh: "設定、放置" },
+        { id: 84, base: "shake", past: "shook", pp: "shaken", zh: "搖晃" },
+        { id: 85, base: "shall", past: "should", pp: "--", zh: "將", ttsPp: "" },
+        { id: 86, base: "shine", past: "shone", pp: "shone", zh: "發光" },
+        { id: 87, base: "shoot", past: "shot", pp: "shot", zh: "射擊" },
+        { id: 88, base: "show", past: "showed", pp: "shown", zh: "展示" },
+        { id: 89, base: "shut", past: "shut", pp: "shut", zh: "關閉" },
+        { id: 90, base: "sing", past: "sang", pp: "sung", zh: "唱歌" },
+        { id: 91, base: "sink", past: "sank", pp: "sunk", zh: "下沉" },
+        { id: 92, base: "sit", past: "sat", pp: "sat", zh: "坐" },
+        { id: 93, base: "sleep", past: "slept", pp: "slept", zh: "睡覺" },
+        { id: 94, base: "slide", past: "slid", pp: "slid", zh: "滑動" },
+        { id: 95, base: "smell", past: "smelled / smelt", pp: "smelled / smelt", zh: "聞", ttsPast: "smelled", ttsPp: "smelled" },
+        { id: 96, base: "speak", past: "spoke", pp: "spoken", zh: "說話" },
+        { id: 97, base: "spell", past: "spelled / spelt", pp: "spelled / spelt", zh: "拼字", ttsPast: "spelled", ttsPp: "spelled" },
+        { id: 98, base: "spend", past: "spent", pp: "spent", zh: "花費" },
+        { id: 99, base: "stand", past: "stood", pp: "stood", zh: "站立" },
+        { id: 100, base: "steal", past: "stole", pp: "stolen", zh: "偷" },
+        { id: 101, base: "stick", past: "stuck", pp: "stuck", zh: "黏貼" },
+        { id: 102, base: "strike", past: "struck", pp: "struck", zh: "敲打" },
+        { id: 103, base: "swear", past: "swore", pp: "sworn", zh: "發誓" },
+        { id: 104, base: "sweep", past: "swept", pp: "swept", zh: "打掃" },
+        { id: 105, base: "swim", past: "swam", pp: "swum", zh: "游泳" },
+        { id: 106, base: "take", past: "took", pp: "taken", zh: "拿" },
+        { id: 107, base: "teach", past: "taught", pp: "taught", zh: "教導" },
+        { id: 108, base: "tear", past: "tore", pp: "torn", zh: "撕破" },
+        { id: 109, base: "tell", past: "told", pp: "told", zh: "告訴" },
+        { id: 110, base: "think", past: "thought", pp: "thought", zh: "想" },
+        { id: 111, base: "throw", past: "threw", pp: "thrown", zh: "丟" },
+        { id: 112, base: "win", past: "won", pp: "won", zh: "贏" },
+        { id: 113, base: "write", past: "wrote", pp: "written", zh: "寫" }
+      ];
+
+      /* ------------------------------------------------------------------
+       * 4. PERSONAS
+       * ------------------------------------------------------------------ */
+      const personas = {
+        teacher: {
+          label: "美語老師",
+          rateMultiplier: 1.0,
+          pitch: 1.05,
+          keywords: ["Samantha", "Aria", "Jenny", "Ava", "Google US English", "Zira", "Allison", "Susan"]
+        },
+        kid: {
+          label: "10歲兒童",
+          rateMultiplier: 1.05,
+          pitch: 1.28,
+          keywords: ["Ana", "Tessa", "Samantha", "Ava", "Google US English", "Aria", "Jenny"]
+        },
+        storyteller: {
+          label: "故事哥哥",
+          rateMultiplier: 0.95,
+          pitch: 0.9,
+          keywords: ["Guy", "Daniel", "Alex", "Aaron", "David", "Mark", "Fred", "Tom", "Male"]
+        },
+        coach: {
+          label: "慢速跟讀教練",
+          rateMultiplier: 0.78,
+          pitch: 1.0,
+          keywords: ["Google US English", "Samantha", "Aria", "Jenny", "Ava", "Alex"]
+        }
+      };
+
+      const tabMeta = {
+        friend: { title: "🐘 My New Friend Is So Fun!", tip: "點擊右側 🔊 唸該句", unit: "句", max: friendLines.length },
+        poem: { title: "❤️ I Love You! (Poem)", tip: "押韻小詩朗讀", unit: "句", max: poemLines.length },
+        verbs: { title: "📚 動詞三態 (1–113)", tip: "點單字可單獨發音", unit: "個", max: irregularVerbs.length }
+      };
+
+      /* ------------------------------------------------------------------
+       * 5. DOM REFERENCES & STATE
+       * ------------------------------------------------------------------ */
+      const tabBtnFriend = document.getElementById("tabBtnFriend");
+      const tabBtnPoem = document.getElementById("tabBtnPoem");
+      const tabBtnVerbs = document.getElementById("tabBtnVerbs");
+      const stickyControlPanel = document.getElementById("stickyControlPanel");
+      const personaSelect = document.getElementById("personaSelect");
+      const rateSlider = document.getElementById("rateSlider");
+      const rateValue = document.getElementById("rateValue");
+      const playAllBtn = document.getElementById("playAllBtn");
+      const playRangeTopBtn = document.getElementById("playRangeTopBtn");
+      const playRangeInlineBtn = document.getElementById("playRangeInlineBtn");
+      const loopToggleBtn = document.getElementById("loopToggleBtn");
+      const stopBtn = document.getElementById("stopBtn");
+      const statusText = document.getElementById("statusText");
+      const rangeStartInput = document.getElementById("rangeStartInput");
+      const rangeEndInput = document.getElementById("rangeEndInput");
+      const rangeUnitLabel = document.getElementById("rangeUnitLabel");
+      const unsupportedBanner = document.getElementById("unsupportedBanner");
+      const activeSectionTitle = document.getElementById("activeSectionTitle");
+      const activeSectionTip = document.getElementById("activeSectionTip");
+      const verbsSearchBar = document.getElementById("verbsSearchBar");
+      const verbSearchInput = document.getElementById("verbSearchInput");
+      const verbCountBadge = document.getElementById("verbCountBadge");
+      const contentContainer = document.getElementById("contentContainer");
+
+      let currentTab = "friend";
+      let isLoopEnabled = false;
+      let isPlayingQueue = false;
+      let queueStartIdx = 0;
+      let queueEndIdx = 0;
+      let sessionCounter = 0;
+      let verbQuery = "";
+      let visibleVerbs = irregularVerbs.slice();
+
+      const tabRanges = {
+        friend: { start: 1, end: friendLines.length },
+        poem: { start: 1, end: poemLines.length },
+        verbs: { start: 1, end: irregularVerbs.length }
+      };
+
+      let synth = null;
+      let usVoices = [];
+      let chosenVoice = null;
+
+      /* ------------------------------------------------------------------
+       * 6. HELPERS
+       * ------------------------------------------------------------------ */
+      function getSpeakerBadge(speaker) {
+        if (speaker === "Snake") return { cls: "bg-emerald-100 text-emerald-800 border-emerald-300", emoji: "🐍" };
+        if (speaker === "Gerald") return { cls: "bg-sky-100 text-sky-800 border-sky-300", emoji: "🐘" };
+        if (speaker === "Piggy, Brian") return { cls: "bg-pink-100 text-pink-800 border-pink-300", emoji: "🐷🦇" };
+        return { cls: "bg-violet-100 text-violet-800 border-violet-300", emoji: "🐍🐘" };
+      }
+
+      /**
+       * Keep natural connected phrasing & prevent spelling out ALL-CAPS words like "US"
+       */
+      function normalizeForSpeech(rawText) {
+        return rawText
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "") // strip emojis
+          .replace(/\s+/g, " ")
+          .replace(/—/g, ", ")
+          .replace(/!{2,}/g, "!")
+          .trim();
+      }
+
+      function syncTabButtons() {
+        const map = { friend: tabBtnFriend, poem: tabBtnPoem, verbs: tabBtnVerbs };
+        Object.keys(map).forEach((key) => {
+          const btn = map[key];
+          if (key === currentTab) {
+            btn.className = "tab-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap bg-white text-amber-900 shadow-sm";
+          } else {
+            btn.className = "tab-btn px-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap text-amber-900/75 hover:bg-white/50";
+          }
+        });
+      }
+
+      function syncRangeUI() {
+        const meta = tabMeta[currentTab];
+        const r = tabRanges[currentTab];
+        rangeStartInput.max = String(meta.max);
+        rangeEndInput.max = String(meta.max);
+        rangeStartInput.value = String(r.start);
+        rangeEndInput.value = String(r.end);
+        rangeUnitLabel.textContent = `${meta.unit} (共 ${meta.max})`;
+      }
+
+      function readAndNormalizeRange() {
+        const max = tabMeta[currentTab].max;
+        let s = parseInt(rangeStartInput.value, 10);
+        let e = parseInt(rangeEndInput.value, 10);
+        if (isNaN(s) || s < 1) s = 1;
+        if (s > max) s = max;
+        if (isNaN(e) || e < 1) e = max;
+        if (e > max) e = max;
+        if (s > e) {
+          const tmp = s;
+          s = e;
+          e = tmp;
+        }
+        tabRanges[currentTab] = { start: s, end: e };
+        rangeStartInput.value = String(s);
+        rangeEndInput.value = String(e);
+        return { start: s, end: e };
+      }
+
+      function syncScrollMargins() {
+        const h = stickyControlPanel ? stickyControlPanel.offsetHeight : 160;
+        const margin = `${Math.ceil(h + 24)}px`;
+        document.querySelectorAll("[id^='item-card-']").forEach((el) => {
+          el.style.scrollMarginTop = margin;
+        });
+      }
+
+      function scrollCardIntoView(card) {
+        if (!card) return;
+        try {
+          const panelRect = stickyControlPanel ? stickyControlPanel.getBoundingClientRect() : { bottom: 160 };
+          const headerBottom = Math.max(0, panelRect.bottom);
+          const rect = card.getBoundingClientRect();
+          const buffer = 24;
+          if (rect.top < headerBottom + buffer || rect.bottom > window.innerHeight - buffer) {
+            const targetTop = Math.max(0, window.scrollY + rect.top - headerBottom - buffer);
+            window.scrollTo({ top: targetTop, behavior: "smooth" });
+          }
+        } catch (_) {}
+      }
+
+      /* ------------------------------------------------------------------
+       * 7. RENDERING
+       * ------------------------------------------------------------------ */
+      function renderActiveTab() {
+        const meta = tabMeta[currentTab];
+        activeSectionTitle.textContent = meta.title;
+        activeSectionTip.textContent = meta.tip;
+        syncTabButtons();
+        syncRangeUI();
+
+        if (currentTab === "verbs") {
+          verbsSearchBar.classList.remove("hidden");
+          renderVerbs();
+        } else {
+          verbsSearchBar.classList.add("hidden");
+          renderStoryOrPoem();
+        }
+        syncScrollMargins();
+      }
+
+      function renderStoryOrPoem() {
+        const list = currentTab === "friend" ? friendLines : poemLines;
+        const r = tabRanges[currentTab];
+        const frag = document.createDocumentFragment();
+
+        list.forEach((item, idx) => {
+          const num = idx + 1;
+          const inRange = num >= r.start && num <= r.end;
+
+          const card = document.createElement("article");
+          card.id = `item-card-${idx}`;
+          card.className = `flex items-center justify-between gap-3 bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-100 shadow-sm transition-all duration-200 ${inRange ? "in-range-card" : ""}`;
+
+          const left = document.createElement("div");
+          left.className = "flex-1 min-w-0";
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "flex items-center gap-2 mb-1";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "text-xs font-bold text-slate-400";
+          numSpan.textContent = `#${num}`;
+          metaRow.appendChild(numSpan);
+
+          if (currentTab === "friend") {
+            const sp = getSpeakerBadge(item.speaker);
+            const badge = document.createElement("span");
+            badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-extrabold ${sp.cls}`;
+            badge.textContent = `${sp.emoji} ${item.speaker}`;
+            metaRow.appendChild(badge);
+          } else {
+            const badge = document.createElement("span");
+            badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-extrabold bg-rose-50 text-rose-700 border-rose-200";
+            badge.textContent = `${item.left || "❤️"} Line ${num}`;
+            metaRow.appendChild(badge);
+          }
+
+          const p = document.createElement("p");
+          p.className = "text-base sm:text-lg leading-relaxed text-slate-800 break-words";
+          if (currentTab === "poem") {
+            const leftIcon = item.left ? `<span class="mr-1.5" aria-hidden="true">${item.left}</span>` : "";
+            const rightIcon = item.right ? `<span class="ml-1.5" aria-hidden="true">${item.right}</span>` : "";
+            p.innerHTML = `${leftIcon}${item.html}${rightIcon}`;
+          } else {
+            p.innerHTML = item.html;
+          }
+
+          left.appendChild(metaRow);
+          left.appendChild(p);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = `play-btn-${idx}`;
+          btn.className = "shrink-0 w-11 h-11 rounded-xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center";
+          btn.setAttribute("aria-label", `朗讀第 ${num} 句`);
+          btn.setAttribute("title", `朗讀第 ${num} 句`);
+          btn.innerHTML = `<span class="btn-icon text-lg leading-none">🔊</span>`;
+          btn.addEventListener("click", () => {
+            isPlayingQueue = false;
+            speakItemAt(idx, false);
+          });
+
+          card.appendChild(left);
+          card.appendChild(btn);
+          frag.appendChild(card);
+        });
+
+        contentContainer.innerHTML = "";
+        contentContainer.appendChild(frag);
+      }
+
+      function renderVerbs() {
+        const q = verbQuery.trim().toLowerCase();
+        visibleVerbs = irregularVerbs.filter((v) => {
+          if (!q) return true;
+          return (
+            String(v.id) === q ||
+            v.base.toLowerCase().includes(q) ||
+            v.past.toLowerCase().includes(q) ||
+            v.pp.toLowerCase().includes(q) ||
+            v.zh.toLowerCase().includes(q)
+          );
+        });
+
+        verbCountBadge.textContent = `${visibleVerbs.length} / ${irregularVerbs.length}`;
+        const r = tabRanges.verbs;
+        const frag = document.createDocumentFragment();
+
+        if (visibleVerbs.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "text-center py-8 bg-white rounded-2xl border-2 border-dashed border-amber-200 text-slate-500 font-bold text-sm";
+          empty.textContent = "找不到符合的動詞，換個關鍵字試試看吧！";
+          frag.appendChild(empty);
+        } else {
+          visibleVerbs.forEach((v, idx) => {
+            const inRange = v.id >= r.start && v.id <= r.end;
+            const card = document.createElement("article");
+            card.id = `item-card-${idx}`;
+            card.className = `bg-white rounded-2xl p-3 border-2 border-amber-100 shadow-sm transition-all duration-200 flex flex-col gap-2 ${inRange ? "in-range-card" : ""}`;
+
+            // Top row: #id, Chinese meaning, Play all 3 button
+            const topRow = document.createElement("div");
+            topRow.className = "flex items-center justify-between gap-2";
+
+            const info = document.createElement("div");
+            info.className = "flex items-center gap-2 min-w-0";
+            info.innerHTML = `<span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">#${v.id}</span><span class="font-bold text-sm text-slate-700 truncate">${v.zh}</span>`;
+
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.id = `play-btn-${idx}`;
+            playBtn.className = "shrink-0 w-9 h-9 rounded-lg bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center";
+            playBtn.setAttribute("aria-label", `朗讀第 ${v.id} 個動詞三態`);
+            playBtn.innerHTML = `<span class="btn-icon text-base leading-none">🔊</span>`;
+            playBtn.addEventListener("click", () => {
+              isPlayingQueue = false;
+              speakItemAt(idx, false);
+            });
+
+            topRow.appendChild(info);
+            topRow.appendChild(playBtn);
+
+            // Bottom row: 3 clickable form pills
+            const formsRow = document.createElement("div");
+            formsRow.className = "grid grid-cols-3 gap-1.5";
+
+            const baseSpeak = v.ttsBase !== undefined ? v.ttsBase : v.base;
+            const pastSpeak = v.ttsPast !== undefined ? v.ttsPast : v.past;
+            const ppSpeak = v.ttsPp !== undefined ? v.ttsPp : (v.pp === "--" ? "" : v.pp);
+
+            function makeFormBtn(label, displayText, speakText) {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 transition-colors cursor-pointer";
+              b.innerHTML = `<div class="text-[10px] font-bold text-slate-400">${label}</div><div class="text-xs sm:text-sm font-extrabold text-slate-800 break-words">${displayText}</div>`;
+              if (speakText) {
+                b.addEventListener("click", () => {
+                  isPlayingQueue = false;
+                  speakSingleWord(speakText, idx, v.id);
+                });
+              } else {
+                b.disabled = true;
+                b.classList.add("opacity-50", "cursor-default");
+              }
+              return b;
+            }
+
+            formsRow.appendChild(makeFormBtn("原形", v.base, baseSpeak));
+            formsRow.appendChild(makeFormBtn("過去式", v.past, pastSpeak));
+            formsRow.appendChild(makeFormBtn("過去分詞", v.pp, ppSpeak));
+
+            card.appendChild(topRow);
+            card.appendChild(formsRow);
+            frag.appendChild(card);
+          });
+        }
+
+        contentContainer.innerHTML = "";
+        contentContainer.appendChild(frag);
+      }
+
+      /* ------------------------------------------------------------------
+       * 8. WEB SPEECH API (Natural Connected US English)
+       * ------------------------------------------------------------------ */
+      function initSpeech() {
+        try {
+          if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+            unsupportedBanner.classList.remove("hidden");
+            return;
+          }
+          synth = window.speechSynthesis;
+          loadVoices();
+          if (typeof synth.onvoiceschanged !== "undefined") {
+            synth.onvoiceschanged = function () {
+              try { loadVoices(); } catch (_) {}
+            };
+          }
+        } catch (_) {
+          unsupportedBanner.classList.remove("hidden");
+        }
+      }
+
+      function loadVoices() {
+        if (!synth) return;
+        const all = synth.getVoices() || [];
+        usVoices = all.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-") === "en-us");
+        if (usVoices.length === 0) {
+          usVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        }
+        selectBestVoiceForPersona(personaSelect.value);
+      }
+
+      function selectBestVoiceForPersona(key) {
+        const persona = personas[key] || personas.teacher;
+        if (usVoices.length === 0) {
+          chosenVoice = null;
+          return;
+        }
+        let match = null;
+        for (const kw of persona.keywords) {
+          const found = usVoices.find((v) => v.name && v.name.toLowerCase().includes(kw.toLowerCase()));
+          if (found) { match = found; break; }
+        }
+        chosenVoice = match || usVoices[0] || null;
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll("[id^='item-card-']").forEach((c) => c.classList.remove("card-active"));
+        document.querySelectorAll("button[id^='play-btn-']").forEach((btn) => {
+          btn.classList.remove("bg-orange-500", "text-white");
+          btn.classList.add("bg-amber-400", "text-amber-950");
+          const icon = btn.querySelector(".btn-icon");
+          if (icon) icon.innerHTML = "🔊";
+        });
+      }
+
+      function highlightCard(idx) {
+        clearHighlights();
+        const card = document.getElementById(`item-card-${idx}`);
+        const btn = document.getElementById(`play-btn-${idx}`);
+        if (card) {
+          card.classList.add("card-active");
+          scrollCardIntoView(card);
+        }
+        if (btn) {
+          btn.classList.remove("bg-amber-400", "text-amber-950");
+          btn.classList.add("bg-orange-500", "text-white");
+          const icon = btn.querySelector(".btn-icon");
+          if (icon) {
+            icon.innerHTML = `<span class="inline-flex items-end gap-[2px] h-4"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>`;
+          }
+        }
+      }
+
+      function createUtterance(text) {
+        const persona = personas[personaSelect.value] || personas.teacher;
+        const baseRate = parseFloat(rateSlider.value) || 0.9;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        if (chosenVoice) u.voice = chosenVoice;
+        u.pitch = persona.pitch;
+        u.rate = Math.min(2.0, Math.max(0.4, baseRate * persona.rateMultiplier));
+        return u;
+      }
+
+      function speakSingleWord(word, rowIdx, verbId) {
+        if (!synth) { unsupportedBanner.classList.remove("hidden"); return; }
+        const mySession = ++sessionCounter;
+        try { synth.cancel(); } catch (_) {}
+
+        highlightCard(rowIdx);
+        statusText.textContent = `正在朗讀 #${verbId}：${word}`;
+        try {
+          const u = createUtterance(word);
+          u.onend = () => {
+            if (mySession !== sessionCounter) return;
+            clearHighlights();
+            statusText.textContent = "準備好了，隨時可以開始！";
+          };
+          u.onerror = () => {
+            if (mySession !== sessionCounter) return;
+            clearHighlights();
+          };
+          synth.speak(u);
+        } catch (_) {
+          clearHighlights();
+        }
+      }
+
+      function speakItemAt(idx, continueQueue) {
+        if (!synth) { unsupportedBanner.classList.remove("hidden"); return; }
+        const mySession = ++sessionCounter;
+        try { synth.cancel(); } catch (_) {}
+
+        const list = currentTab === "friend" ? friendLines : (currentTab === "poem" ? poemLines : visibleVerbs);
+        const item = list[idx];
+        if (!item) { stopSpeech(); return; }
+
+        highlightCard(idx);
+        const persona = personas[personaSelect.value] || personas.teacher;
+
+        function onItemDone() {
+          if (mySession !== sessionCounter) return;
+          if (continueQueue && isPlayingQueue) {
+            const nextIdx = idx + 1;
+            if (nextIdx <= queueEndIdx && nextIdx < list.length) {
+              setTimeout(() => {
+                if (mySession === sessionCounter && isPlayingQueue) {
+                  speakItemAt(nextIdx, true);
+                }
+              }, currentTab === "verbs" ? 380 : 300);
+            } else if (isLoopEnabled) {
+              setTimeout(() => {
+                if (mySession === sessionCounter && isPlayingQueue) {
+                  statusText.textContent = "🔁 循環播放中，重新開始...";
+                  speakItemAt(queueStartIdx, true);
+                }
+              }, 450);
+            } else {
+              isPlayingQueue = false;
+              clearHighlights();
+              statusText.textContent = "🎉 朗讀完畢！好棒！";
+            }
+          } else {
+            clearHighlights();
+            statusText.textContent = "準備好了，隨時可以開始！";
+          }
+        }
+
+        if (currentTab === "verbs") {
+          statusText.textContent = `正在朗讀 #${item.id} ${item.base}（${persona.label}）`;
+          const parts = [];
+          const base = item.ttsBase !== undefined ? item.ttsBase : item.base;
+          const past = item.ttsPast !== undefined ? item.ttsPast : item.past;
+          const pp = item.ttsPp !== undefined ? item.ttsPp : (item.pp === "--" ? "" : item.pp);
+          if (base) parts.push(base);
+          if (past) parts.push(past);
+          if (pp) parts.push(pp);
+
+          let pIdx = 0;
+          function speakNextPart() {
+            if (mySession !== sessionCounter) return;
+            if (pIdx >= parts.length) { onItemDone(); return; }
+            try {
+              const u = createUtterance(parts[pIdx]);
+              pIdx++;
+              u.onend = () => {
+                if (mySession !== sessionCounter) return;
+                setTimeout(speakNextPart, 220);
+              };
+              u.onerror = () => {
+                if (mySession !== sessionCounter) return;
+                clearHighlights();
+              };
+              synth.speak(u);
+            } catch (_) {
+              clearHighlights();
+            }
+          }
+          speakNextPart();
+        } else {
+          // Speak entire sentence as ONE natural connected phrase (so "a" is pronounced as schwa /ə/)
+          statusText.textContent = `正在朗讀第 ${idx + 1} / ${list.length} 句（${persona.label}）`;
+          const text = normalizeForSpeech(item.speak);
+          try {
+            const u = createUtterance(text);
+            u.onend = onItemDone;
+            u.onerror = () => {
+              if (mySession !== sessionCounter) return;
+              clearHighlights();
+            };
+            synth.speak(u);
+          } catch (_) {
+            clearHighlights();
+          }
+        }
+      }
+
+      function stopSpeech() {
+        sessionCounter++;
+        isPlayingQueue = false;
+        try { if (synth) synth.cancel(); } catch (_) {}
+        clearHighlights();
+        statusText.textContent = "已停止朗讀。";
+      }
+
+      function playAll() {
+        if (!synth) { unsupportedBanner.classList.remove("hidden"); return; }
+        const list = currentTab === "friend" ? friendLines : (currentTab === "poem" ? poemLines : visibleVerbs);
+        if (list.length === 0) return;
+        isPlayingQueue = true;
+        queueStartIdx = 0;
+        queueEndIdx = list.length - 1;
+        speakItemAt(0, true);
+      }
+
+      function playRange() {
+        if (!synth) { unsupportedBanner.classList.remove("hidden"); return; }
+        const r = readAndNormalizeRange();
+
+        if (currentTab === "verbs") {
+          // Clear search so the requested numeric ID range is always playable
+          verbQuery = "";
+          verbSearchInput.value = "";
+          renderVerbs();
+          const sIdx = visibleVerbs.findIndex((v) => v.id === r.start);
+          const eIdx = visibleVerbs.findIndex((v) => v.id === r.end);
+          if (sIdx === -1 || eIdx === -1) return;
+          isPlayingQueue = true;
+          queueStartIdx = sIdx;
+          queueEndIdx = eIdx;
+          speakItemAt(sIdx, true);
+        } else {
+          const list = currentTab === "friend" ? friendLines : poemLines;
+          isPlayingQueue = true;
+          queueStartIdx = Math.max(0, r.start - 1);
+          queueEndIdx = Math.min(list.length - 1, r.end - 1);
+          speakItemAt(queueStartIdx, true);
+        }
+      }
+
+      function toggleLoop() {
+        isLoopEnabled = !isLoopEnabled;
+        loopToggleBtn.setAttribute("aria-pressed", isLoopEnabled ? "true" : "false");
+        loopToggleBtn.setAttribute("title", isLoopEnabled ? "循環播放：開" : "循環播放：關");
+        if (isLoopEnabled) {
+          loopToggleBtn.classList.remove("bg-slate-200", "hover:bg-slate-300", "text-slate-700", "border-slate-300");
+          loopToggleBtn.classList.add("bg-indigo-500", "hover:bg-indigo-600", "text-white", "border-indigo-600");
+          statusText.textContent = "🔁 已開啟循環播放";
+        } else {
+          loopToggleBtn.classList.remove("bg-indigo-500", "hover:bg-indigo-600", "text-white", "border-indigo-600");
+          loopToggleBtn.classList.add("bg-slate-200", "hover:bg-slate-300", "text-slate-700", "border-slate-300");
+          statusText.textContent = "已關閉循環播放";
+        }
+      }
+
+      function switchTab(next) {
+        if (currentTab === next) return;
+        stopSpeech();
+        currentTab = next;
+        renderActiveTab();
+        statusText.textContent = "準備好了，隨時可以開始！";
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) {}
+      }
+
+      /* ------------------------------------------------------------------
+       * 9. EVENT LISTENERS & INIT
+       * ------------------------------------------------------------------ */
+      tabBtnFriend.addEventListener("click", () => switchTab("friend"));
+      tabBtnPoem.addEventListener("click", () => switchTab("poem"));
+      tabBtnVerbs.addEventListener("click", () => switchTab("verbs"));
+
+      personaSelect.addEventListener("change", (e) => {
+        selectBestVoiceForPersona(e.target.value);
+        const p = personas[e.target.value];
+        if (p) statusText.textContent = `已切換為：${p.label}`;
+      });
+
+      rateSlider.addEventListener("input", (e) => {
+        rateValue.textContent = `${parseFloat(e.target.value).toFixed(1)}x`;
+      });
+
+      playAllBtn.addEventListener("click", playAll);
+      playRangeTopBtn.addEventListener("click", playRange);
+      playRangeInlineBtn.addEventListener("click", playRange);
+      loopToggleBtn.addEventListener("click", toggleLoop);
+      stopBtn.addEventListener("click", stopSpeech);
+
+      rangeStartInput.addEventListener("change", () => {
+        readAndNormalizeRange();
+        renderActiveTab();
+      });
+      rangeEndInput.addEventListener("change", () => {
+        readAndNormalizeRange();
+        renderActiveTab();
+      });
+
+      verbSearchInput.addEventListener("input", (e) => {
+        stopSpeech();
+        verbQuery = e.target.value;
+        renderVerbs();
+      });
+
+      window.addEventListener("resize", syncScrollMargins);
+
+      // Render immediately so all content is visible even without speech support
+      renderActiveTab();
+      initSpeech();
+    })();
+  </script>
+</body>
+</html>
