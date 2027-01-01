@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語小達人：第七～十二課複習</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --blue: #3B82F6;
+      --blue-dark: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --pink: #EC4899;
+      --pink-dark: #BE185D;
+      --pink-soft: #FCE7F3;
+      --purple: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --purple-soft: #EDE9FE;
+      --teal: #14B8A6;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --orange: #EA580C;
+      --orange-soft: #FFEDD5;
+      --radius: 20px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(254, 243, 199, 0.65) 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(219, 234, 254, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(252, 231, 243, 0.55) 0%, transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+      line-height: 1.55;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 108px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: #EF4444;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+      display: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: popIn 0.22s ease-out;
+    }
+    #toast.ok {
+      background: var(--emerald-dark);
+      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.3);
+    }
+
+    /* Sticky Clean Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #FDE68A;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 12px 8px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FCD34D, #F59E0B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.3);
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #92400E;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand p {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D97706;
+    }
+    .sound-btn {
+      border: none;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Multi-selector Pill Grid */
+    .scope-bar {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 7px;
+    }
+    .scope-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+    .scope-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: #94A3B8;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .scope-btn:active { transform: scale(0.95); }
+    .scope-btn.active-7 { background: var(--amber); border-color: #D97706; color: #fff; }
+    .scope-btn.active-8 { background: var(--blue); border-color: #1D4ED8; color: #fff; }
+    .scope-btn.active-9 { background: var(--pink); border-color: #BE185D; color: #fff; }
+    .scope-btn.active-10 { background: var(--purple); border-color: #6D28D9; color: #fff; }
+    .scope-btn.active-11 { background: var(--teal); border-color: #0F766E; color: #fff; }
+    .scope-btn.active-12 { background: #6366F1; border-color: #4338CA; color: #fff; }
+    .scope-btn.active-lang3 { background: var(--orange); border-color: #C2410C; color: #fff; }
+    .scope-btn.active-lang4 { background: #0D9488; border-color: #115E59; color: #fff; }
+    .scope-btn.active-all { background: var(--emerald); border-color: #059669; color: #fff; }
+    .scope-summary {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber-dark);
+      margin-top: 5px;
+    }
+
+    /* 8-Tab Nav Bar */
+    .tabs-nav {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: #F1F5F9;
+      color: #475569;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #FB923C);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+    }
+    .tab-panel { display: none; animation: popIn 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 2px solid #F1F5F9;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .card-7, .card-amber { border-color: #FDE68A; }
+    .card-8, .card-blue { border-color: #BFDBFE; }
+    .card-9, .card-pink { border-color: #FBCFE8; }
+    .card-10, .card-purple { border-color: #DDD6FE; }
+    .card-11, .card-teal { border-color: #99F6E4; }
+    .card-12, .card-indigo { border-color: #C7D2FE; }
+    .card-emerald { border-color: #A7F3D0; }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-amber, .btn-7 { background: var(--amber); color: #fff; }
+    .btn-blue, .btn-8 { background: var(--blue); color: #fff; }
+    .btn-pink, .btn-9 { background: var(--pink); color: #fff; }
+    .btn-purple, .btn-10 { background: var(--purple); color: #fff; }
+    .btn-teal, .btn-11 { background: var(--teal); color: #fff; }
+    .btn-indigo, .btn-12 { background: #6366F1; color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .badge-7 { background: var(--amber); }
+    .badge-8 { background: var(--blue); }
+    .badge-9 { background: var(--pink); }
+    .badge-10 { background: var(--purple); }
+    .badge-11 { background: var(--teal); }
+    .badge-12 { background: #6366F1; }
+    .badge-lang3 { background: var(--orange); }
+    .badge-lang4 { background: #0D9488; }
+    .badge-all { background: var(--emerald-dark); }
+    .badge-cat {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B, #3B82F6, #10B981);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Home */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (min-width: 600px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+    .stat-box .lbl { font-size: 11px; font-weight: 800; }
+    .stat-box .val { font-size: 22px; font-weight: 900; margin-top: 2px; }
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .lessons-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .lessons-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Reading */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .reading-p {
+      background: #FFFBEB;
+      border: 1.5px solid #FEF3C7;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+    .hl {
+      background: #FEF08A;
+      color: #854D0E;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+    .hide-hl .hl { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
+    .qa-item {
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .qa-q {
+      width: 100%;
+      border: none;
+      background: #F8FAFC;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .qa-a {
+      display: none;
+      padding: 12px 14px;
+      background: #ECFDF5;
+      color: var(--emerald-dark);
+      font-weight: 800;
+      font-size: 15px;
+      border-top: 1px solid #D1FAE5;
+    }
+    .qa-a.open { display: block; }
+
+    /* Flashcards */
+    .mode-switch {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--amber-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .fc-wrap { max-width: 380px; margin: 0 auto; }
+    .perspective { perspective: 1000px; height: 280px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .perspective.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #FEF3C7, #FFFBEB 60%, #FFFFFF);
+      border: 4px solid #FCD34D;
+    }
+    .flip-back {
+      background: linear-gradient(135deg, #DBEAFE, #FFFFFF 60%, #FCE7F3);
+      border: 4px solid #93C5FD;
+      transform: rotateY(180deg);
+      gap: 10px;
+    }
+    .fc-big { font-size: 92px; font-weight: 900; color: #0F172A; line-height: 1; }
+    .char-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mini-char {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 16px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .mini-char.active { background: var(--amber); color: #fff; border-color: #D97706; }
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #F1F5F9; font-size: 14px; }
+    th { background: #FFFBEB; color: #92400E; font-weight: 900; }
+    td.td-char { font-size: 26px; font-weight: 900; color: #0F172A; }
+
+    /* Sentences */
+    .sent-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      outline: none;
+      background: #fff;
+    }
+    .sent-input:focus { border-color: var(--blue); }
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .pattern-slot {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #93C5FD;
+      background: #fff;
+      width: 112px;
+      text-align: center;
+      outline: none;
+    }
+    .hint-box {
+      background: #FEFCE8;
+      border: 1.5px solid #FDE047;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #713F12;
+      font-weight: 700;
+    }
+    .backup-box {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      margin-top: 8px;
+    }
+    .backup-box.open { display: block; }
+    .backup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #BBF7D0;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Strict Aligned Grids for 加油站 & 語文天地 */
+    .note-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #334155;
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .note-title:first-of-type { margin-top: 0; }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sim-tile {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sim-char {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #0F172A;
+    }
+    .sim-zy {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sim-word { font-size: 13px; font-weight: 800; color: #334155; }
+    .sim-tip { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sim-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #94A3B8;
+      padding: 0 2px;
+    }
+
+    .poly-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .poly-char {
+      font-size: 36px;
+      font-weight: 900;
+      text-align: center;
+      background: #fff;
+      border: 2px solid #FDBA74;
+      color: #C2410C;
+      border-radius: 14px;
+      padding: 8px 0;
+      line-height: 1.1;
+    }
+    .poly-rows { display: flex; flex-direction: column; gap: 6px; }
+    .poly-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .zy-pill {
+      display: inline-block;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--orange);
+      padding: 3px 6px;
+      border-radius: 8px;
+    }
+    .poly-word { font-size: 14px; font-weight: 800; color: var(--text); }
+
+    .punct-grid {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #F0FDFA;
+      border: 2px solid #99F6E4;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .punct-sym {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--teal-dark);
+      text-align: center;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid #5EEAD4;
+      padding: 8px 0;
+      line-height: 1.1;
+    }
+
+    .idiom-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 640px) { .idiom-list { grid-template-columns: repeat(2, 1fr); } }
+    .idiom-card {
+      background: #FEFCE8;
+      border: 1.5px solid #FDE047;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .idiom-name { font-size: 15px; font-weight: 900; color: #854D0E; }
+    .idiom-desc { font-size: 13px; font-weight: 700; color: #475569; margin-top: 2px; }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 13px;
+      font-weight: 800;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #334155;
+    }
+    .ba-card {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .ba-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .ba-before { font-size: 14px; color: var(--muted); text-decoration: line-through; }
+    .ba-after { font-size: 14px; font-weight: 900; color: var(--emerald-dark); margin-top: 3px; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .compare-box { background: #F8FAFC; border: 2px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) { .strategy-grid { grid-template-columns: repeat(3, 1fr); } }
+    .strategy-tile {
+      background: #fff;
+      border: 2px solid #C7D2FE;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .strategy-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #6366F1;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .punct-choice-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .punct-choice-btn {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #fff;
+      color: #0F172A;
+      cursor: pointer;
+    }
+    .punct-choice-btn.ok { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+    .punct-choice-btn.no { background: var(--pink-soft); border-color: var(--pink); color: var(--pink-dark); }
+
+    /* Typo Click-to-Identify */
+    .typo-sent {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 4px;
+    }
+    .typo-tile {
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      min-width: 38px;
+      height: 42px;
+      padding: 0 6px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: #0F172A;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .typo-tile:hover:not(:disabled) { border-color: #FBBF24; background: #FEF9C3; }
+    .typo-tile.is-miss { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; opacity: 0.8; }
+    .typo-tile.is-found {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      transform: scale(1.06);
+    }
+    .typo-punct { font-size: 20px; font-weight: 900; color: var(--muted); padding: 0 1px; user-select: none; }
+    .typo-fb {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #FFF7ED;
+      color: #9A3412;
+      border: 1.5px solid #FDBA74;
+    }
+    .typo-correct {
+      margin-top: 10px;
+      background: #ECFDF5;
+      border: 2px solid #6EE7B7;
+      border-radius: 14px;
+      padding: 12px;
+      animation: popIn 0.22s ease-out;
+    }
+    .typo-pill-w { background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid #F9A8D4; padding: 1px 8px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+    .typo-pill-r { background: #fff; color: var(--emerald-dark); border: 1.5px solid var(--emerald); padding: 1px 8px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+    .typo-inp {
+      width: 56px;
+      height: 38px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #A7F3D0;
+      color: var(--emerald-dark);
+      outline: none;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      transition: all 0.14s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); }
+    .quiz-opt.wrong { border-color: var(--pink); background: var(--pink-soft); color: var(--pink-dark); }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--blue-dark);
+      flex-shrink: 0;
+    }
+
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .shake { animation: shake 0.28s ease-in-out; }
+
+    @media (max-width: 420px) {
+      .sim-char, .poly-char { font-size: 32px; }
+      .poly-card { grid-template-columns: 68px 1fr; }
+      .poly-row { grid-template-columns: 64px 1fr; }
+      .punct-grid { grid-template-columns: 72px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast">至少要保留一課喔！</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div class="brand">
+          <div class="brand-icon">📚</div>
+          <div>
+            <h1>國語小達人：第七～十二課複習</h1>
+            <p>大字對齊・單複選即時同步・無外掛純單檔</p>
+          </div>
+        </div>
+        <button class="sound-btn" onclick="toggleSound()">
+          <span id="snd-icon">🔊</span>
+          <span id="snd-txt">音效</span>
+        </button>
+      </div>
+
+      <div class="scope-bar">
+        <div class="scope-grid">
+          <button id="scope-7" class="scope-btn active-7" onclick="toggleUnit(7)">第7課</button>
+          <button id="scope-8" class="scope-btn active-8" onclick="toggleUnit(8)">第8課</button>
+          <button id="scope-9" class="scope-btn active-9" onclick="toggleUnit(9)">第9課</button>
+          <button id="scope-10" class="scope-btn active-10" onclick="toggleUnit(10)">第10課</button>
+          <button id="scope-11" class="scope-btn active-11" onclick="toggleUnit(11)">第11課</button>
+          <button id="scope-12" class="scope-btn active-12" onclick="toggleUnit(12)">第12課</button>
+          <button id="scope-lang3" class="scope-btn active-lang3" onclick="toggleUnit('lang3')">語文天地三</button>
+          <button id="scope-lang4" class="scope-btn active-lang4" onclick="toggleUnit('lang4')">語文天地四</button>
+          <button id="scope-all" class="scope-btn active-all" onclick="selectAllUnits()">全選</button>
+        </div>
+        <div id="scope-summary" class="scope-summary">已選 6 課 + 語文天地 2 篇 ｜ 90 字</div>
+      </div>
+
+      <nav class="tabs-nav">
+        <button id="tab-home" class="tab-btn active" onclick="switchTab('home')">🏠 首頁</button>
+        <button id="tab-reading" class="tab-btn" onclick="switchTab('reading')">📖 課文</button>
+        <button id="tab-flash" class="tab-btn" onclick="switchTab('flash')">🃏 閃卡</button>
+        <button id="tab-sent" class="tab-btn" onclick="switchTab('sent')">✍️ 造句</button>
+        <button id="tab-notes" class="tab-btn" onclick="switchTab('notes')">💡 加油站</button>
+        <button id="tab-lang" class="tab-btn" onclick="switchTab('lang')">🌏 語文天地</button>
+        <button id="tab-typo" class="tab-btn" onclick="switchTab('typo')">✏️ 改錯字</button>
+        <button id="tab-quiz" class="tab-btn" onclick="switchTab('quiz')">📝 小測驗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 首頁 -->
+    <section id="panel-home" class="tab-panel active">
+      <div class="card card-amber">
+        <h2 style="font-size:21px;font-weight:900;margin-bottom:4px;">歡迎來到國語複習樂園！🌟</h2>
+        <p style="font-size:14px;color:var(--muted);">點擊上方「第7課～第12課、語文天地三、語文天地四」或「全選」，所有分頁與測驗題庫會立即同步！</p>
+        <div class="stats-grid">
+          <div class="stat-box" style="background:var(--blue-soft);border-color:#93C5FD;color:var(--blue-dark);">
+            <div class="lbl">已看閃卡</div>
+            <div class="val"><span id="st-cards">0</span>/<span id="st-cards-total">90</span></div>
+          </div>
+          <div class="stat-box" style="background:var(--amber-soft);border-color:#FCD34D;color:var(--amber-dark);">
+            <div class="lbl">完成造句</div>
+            <div class="val"><span id="st-sent">0</span>/<span id="st-sent-total">30</span></div>
+          </div>
+          <div class="stat-box" style="background:var(--pink-soft);border-color:#F9A8D4;color:var(--pink-dark);">
+            <div class="lbl">完成改錯字</div>
+            <div class="val"><span id="st-typo">0</span>/<span id="st-typo-total">36</span></div>
+          </div>
+          <div class="stat-box" style="background:var(--emerald-soft);border-color:#6EE7B7;color:var(--emerald-dark);">
+            <div class="lbl">測驗最高分</div>
+            <div class="val"><span id="st-best">0</span>分</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;">
+          <span>目前範圍閃卡進度</span>
+          <span id="st-pct">0%</span>
+        </div>
+        <div class="progress-track"><div id="st-bar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div id="home-cards" class="lessons-grid"></div>
+    </section>
+
+    <!-- 2. 課文 -->
+    <section id="panel-reading" class="tab-panel">
+      <div class="card card-amber">
+        <div class="ctrl-bar">
+          <div id="reading-subtabs" class="subtabs"></div>
+          <button id="hl-toggle" class="btn btn-outline" onclick="toggleHighlight()">✨ 標記重點：開</button>
+        </div>
+      </div>
+      <div id="reading-body"></div>
+
+      <!-- 讀寫練功房 & 神奇讀卡機 -->
+      <div class="card card-emerald" style="margin-top:18px;">
+        <h2 style="font-size:19px;font-weight:900;color:var(--emerald-dark);margin-bottom:10px;">📚 讀寫練功房＆神奇讀卡機（點擊展開）</h2>
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.classList.toggle('open');sfxFlip();">
+            <span>📖 讀寫練功房 1：我最愛的一堂課</span>
+            <span style="font-size:12px;color:var(--emerald-dark);">▼ 展開</span>
+          </button>
+          <div class="qa-a">小豆子最愛藝術課，除了畫畫，還能捏紙黏土、做卡片，下課前十分鐘自由欣賞同學作品。寫作重點：用「感受＋事件」寫出支持自己想法的理由。</div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.classList.toggle('open');sfxFlip();">
+            <span>📖 讀寫練功房 2：黑猩猩的守護者（珍・古德）</span>
+            <span style="font-size:12px;color:var(--emerald-dark);">▼ 展開</span>
+          </button>
+          <div class="qa-a">珍・古德 26 歲前往非洲研究黑猩猩，花了一年多取得「信賴」（拆詞：相信＋依賴），並建立保護區、投入保育宣傳，被稱為「黑猩猩的守護者」。</div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.classList.toggle('open');sfxFlip();">
+            <span>🃏 神奇讀卡機 1：石頭湯</span>
+            <span style="font-size:12px;color:var(--emerald-dark);">▼ 展開</span>
+          </button>
+          <div class="qa-a">三個旅人借大鍋子用石頭煮湯，村民好奇紛紛拿出牛奶、馬鈴薯、紅蘿蔔、黑木耳、雞肉，最後煮成人間美味，告訴我們「團結合作與分享」的力量！</div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.classList.toggle('open');sfxFlip();">
+            <span>🃏 神奇讀卡機 2：你都讀什麼書呢？</span>
+            <span style="font-size:12px;color:var(--emerald-dark);">▼ 展開</span>
+          </button>
+          <div class="qa-a">小黑熊阿威拜訪鄰居送蜂蜜，從每戶門口的書櫃推測主人（山豬、孫悟空、外星人？），最後大家一起來迎接他，展現森林鄰居的熱情與閱讀樂趣。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 閃卡 -->
+    <section id="panel-flash" class="tab-panel">
+      <div class="card card-amber">
+        <div class="ctrl-bar">
+          <div>
+            <h2 style="font-size:19px;font-weight:900;">🃏 生字閃卡與語詞</h2>
+            <p id="flash-count-label" style="font-size:12px;font-weight:800;color:var(--amber-dark);">目前範圍共 90 字</p>
+          </div>
+          <div class="mode-switch">
+            <button id="mode-card" class="mode-btn active" onclick="setVocabMode('card')">3D 閃卡</button>
+            <button id="mode-list" class="mode-btn" onclick="setVocabMode('list')">語詞列表</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocab-empty" class="card" style="display:none;text-align:center;font-weight:800;color:var(--muted);">
+        請在上方勾選至少一課（第7～12課）即可練習生字閃卡喔！
+      </div>
+
+      <div id="vocab-card-view">
+        <div class="fc-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 4px;">
+            <span id="fc-badge" class="badge badge-7">第 7 課</span>
+            <span id="fc-idx" style="font-size:13px;font-weight:900;color:var(--muted);">1 / 90</span>
+          </div>
+          <div id="flashcard" class="perspective" onclick="flipCard()">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span style="position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:var(--amber-dark);background:#fff;padding:3px 10px;border-radius:999px;border:1px solid #FDE68A;">點擊翻面</span>
+                <div id="fc-char" class="fc-big">摺</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div id="fc-b-char" style="font-size:52px;font-weight:900;color:#0F172A;">摺</div>
+                  <div style="text-align:left;">
+                    <div id="fc-zy" style="font-size:22px;font-weight:900;color:var(--blue-dark);">ㄓㄜˊ</div>
+                    <div style="font-size:12px;font-weight:800;color:var(--muted);margin-top:2px;">
+                      部首：<strong id="fc-rad" style="color:#0F172A;background:#fff;padding:1px 6px;border-radius:6px;border:1px solid #CBD5E1;">手</strong>
+                      　<strong id="fc-str" style="color:#0F172A;">14</strong>畫
+                    </div>
+                  </div>
+                </div>
+                <div style="width:80%;height:2px;background:#BFDBFE;border-radius:999px;"></div>
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:var(--blue-dark);">課本語詞</div>
+                  <div id="fc-word" style="font-size:19px;font-weight:900;color:#0F172A;">摺紙</div>
+                </div>
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:var(--pink-dark);">延伸詞語</div>
+                  <div id="fc-ext" style="font-size:14px;font-weight:700;color:#334155;">摺疊、對摺</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:14px;">
+            <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一個</button>
+            <button class="btn" style="background:var(--amber-soft);color:var(--amber-dark);" onclick="shuffleCards()">🔀 洗牌</button>
+            <button class="btn btn-amber" onclick="nextCard()">下一個 ➡️</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <div style="text-align:center;font-size:12px;font-weight:800;color:var(--muted);">快速跳轉生字</div>
+          <div id="fc-grid" class="char-grid"></div>
+        </div>
+      </div>
+
+      <div id="vocab-list-view" class="card table-wrap" style="display:none;">
+        <table>
+          <thead>
+            <tr><th>課別</th><th>生字</th><th>注音</th><th>部首/筆畫</th><th>課本語詞</th><th>延伸詞語</th></tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 造句 -->
+    <section id="panel-sent" class="tab-panel">
+      <div class="card card-blue">
+        <div class="ctrl-bar">
+          <div>
+            <h2 style="font-size:19px;font-weight:900;">✍️ 照樣造句＆語詞造句</h2>
+            <p style="font-size:12px;font-weight:700;color:var(--muted);">預設空白讓小孩自己先想答案，每題皆附 2 組備選答案！</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button id="global-hint-btn" class="btn btn-amber" onclick="toggleGlobalHints()">💡 顯示提示：開</button>
+            <button class="btn btn-outline" onclick="clearAllSentences()">🧹 全部清空</button>
+          </div>
+        </div>
+      </div>
+      <div id="sent-wrap"></div>
+    </section>
+
+    <!-- 5. 加油站 -->
+    <section id="panel-notes" class="tab-panel">
+      <div id="notes-wrap"></div>
+    </section>
+
+    <!-- 6. 語文天地 -->
+    <section id="panel-lang" class="tab-panel">
+      <div id="lang-wrap"></div>
+    </section>
+
+    <!-- 7. 改錯字 -->
+    <section id="panel-typo" class="tab-panel">
+      <div class="card card-pink">
+        <div class="ctrl-bar">
+          <div>
+            <h2 style="font-size:19px;font-weight:900;">✏️ 改錯字練習（點選錯字）</h2>
+            <p style="font-size:12px;font-weight:700;color:var(--muted);">讀一讀句子，直接點選寫錯的那一個字！</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span id="typo-badge" class="badge badge-all">已找到：0 / 36</span>
+            <button id="typo-hint-btn" class="btn btn-amber" onclick="toggleTypoGlobalHints()">💡 提示：開</button>
+            <button class="btn btn-outline" onclick="clearAllTypos()">🧹 全部重玩</button>
+          </div>
+        </div>
+      </div>
+      <div id="typo-wrap"></div>
+    </section>
+
+    <!-- 8. 小測驗 -->
+    <section id="panel-quiz" class="tab-panel">
+      <div class="card card-blue" style="max-width:650px;margin:0 auto;">
+        <div id="quiz-active">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <span id="quiz-pool-badge" class="badge badge-all">題庫：-- 題 ｜ 隨機抽 10 題</span>
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="startQuiz()">🔄 換一批新題目（隨機10題）</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span id="quiz-badge" class="badge" style="background:var(--blue);">第 1 / 10 題</span>
+            <span style="font-size:13px;font-weight:900;color:#475569;">得分：<strong id="quiz-score" style="color:var(--blue-dark);font-size:18px;">0</strong></span>
+          </div>
+          <div class="progress-track" style="margin-bottom:14px;">
+            <div id="quiz-bar" class="progress-fill" style="background:var(--blue);width:10%;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+            <span id="quiz-unit-pill" class="badge badge-7">第 7 課</span>
+            <span id="quiz-cat-pill" class="badge-cat">課文閱讀</span>
+          </div>
+          <h3 id="quiz-q" style="font-size:18px;font-weight:900;color:#1E293B;margin-bottom:14px;line-height:1.6;"></h3>
+          <div id="quiz-opts"></div>
+          <div id="quiz-fb" style="display:none;border-radius:16px;padding:12px 14px;margin-top:6px;border:2px solid transparent;">
+            <div id="quiz-fb-title" style="font-size:16px;font-weight:900;margin-bottom:4px;"></div>
+            <div id="quiz-fb-desc" style="font-size:14px;font-weight:700;"></div>
+          </div>
+          <button id="quiz-next" class="btn btn-blue" style="display:none;width:100%;margin-top:12px;padding:12px;font-size:15px;" onclick="nextQuestion()">下一題 →</button>
+        </div>
+
+        <div id="quiz-result" style="display:none;text-align:center;padding:24px 10px;">
+          <div id="res-emoji" style="font-size:60px;margin-bottom:8px;">🏆</div>
+          <h3 style="font-size:24px;font-weight:900;color:#1E293B;margin-bottom:6px;">測驗完成！</h3>
+          <div style="font-size:48px;font-weight:900;color:var(--blue-dark);margin-bottom:6px;"><span id="res-score">100</span> <span style="font-size:18px;color:var(--muted);">分</span></div>
+          <p id="res-msg" style="font-size:15px;font-weight:700;color:#475569;margin-bottom:18px;"></p>
+          <button class="btn btn-blue" style="padding:12px 26px;font-size:15px;" onclick="startQuiz()">🔄 換一批新題目（隨機10題）</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========== WEB AUDIO ==========
+    let soundOn = true, actx = null;
+    function getAudio() {
+      if (!actx) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (C) actx = new C();
+      }
+      return actx;
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('snd-icon').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('snd-txt').textContent = soundOn ? '音效' : '靜音';
+    }
+    function tone(freq, type, dur) {
+      if (!soundOn) return;
+      try {
+        const c = getAudio();
+        if (!c) return;
+        if (c.state === 'suspended') c.resume();
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, c.currentTime);
+        g.gain.setValueAtTime(0.11, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + (dur || 0.12));
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + (dur || 0.12));
+      } catch (e) {}
+    }
+    function sfxFlip() { tone(460, 'sine', 0.05); }
+    function sfxOk() { tone(523, 'sine', 0.1); setTimeout(() => tone(659, 'sine', 0.1), 80); setTimeout(() => tone(784, 'sine', 0.16), 160); }
+    function sfxBad() { tone(220, 'triangle', 0.18); setTimeout(() => tone(175, 'triangle', 0.2), 130); }
+    function showToast(msg, ok) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = ok ? 'ok' : '';
+      el.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = 'none'; }, 1900);
+    }
+
+    // ========== DATA ==========
+    const LESSONS = {
+      7: { n: 7, short: "最年輕的奶奶", emoji: "👵", desc: "從奶奶手背上的斑點與皺紋聯想到星星和藏寶圖，展現充滿活力與創意的模樣。" },
+      8: { n: 8, short: "魔「髮」哥哥", emoji: "✂️", desc: "開朗的理髮師哥哥用幽默與關懷，把小飛打球輸球的不愉快全都剪掉囉！" },
+      9: { n: 9, short: "穿白袍的醫生伯伯", emoji: "🩺", desc: "用白雲、啄木鳥、樹幹與蘋果等有趣譬喻，寫出看醫生的溫暖經驗與願望。" },
+      10: { n: 10, short: "唉呀！誤會大了", emoji: "🐻‍❄️", desc: "揭開北極熊透明毛與豬愛在泥巴打滾的秘密，提醒大家多了解動物、減少誤會！" },
+      11: { n: 11, short: "石虎的告白", emoji: "🐆", desc: "以臺灣原生貓科動物石虎的視角，介紹外形習性、生存危機與守護家園呼籲。" },
+      12: { n: 12, short: "昆蟲的保命妙招", emoji: "🦋", desc: "介紹小灰蝶、竹節蟲、甲蟲與椿象五花八門的保命妙招，展現生命力的奇妙！" }
+    };
+
+    const READING = {
+      7: {
+        title: "第七課：最年輕的奶奶",
+        ps: [
+          "奶奶的手背上有好多<span class='hl'>斑點</span>和<span class='hl'>皺紋</span>，<span class='hl'>淘氣</span>的我最喜歡把食指放在上頭，玩連連看遊戲。",
+          "有時，我把奶奶手上的斑點當成<span class='hl'>星星</span>，連出奇特的星座。奶奶笑說自己<span class='hl'>不懂</span>星座，只知道凡事努力。髮上的銀光，比<span class='hl'>清晨的陽光</span>還明亮。",
+          "有時，我把皺紋當成<span class='hl'>群山</span>，連出一條<span class='hl'>藏寶路線圖</span>。一張紙在奶奶手中摺摺剪剪，不一會兒就變成美麗的<span class='hl'>窗花</span>，就像一位<span class='hl'>大藝術家</span>。",
+          "在我心中，她充滿<span class='hl'>活力和創意</span>，是全世界<span class='hl'>最年輕的奶奶</span>！"
+        ],
+        summary: "從奶奶手背上的斑點與皺紋聯想到星星和藏寶圖，讚美奶奶愛美、勤勞又心靈手巧，是全世界最年輕的奶奶。",
+        qa: [
+          ["1. 奶奶的手背上有什麼？", "斑點和皺紋"],
+          ["2. 作者把斑點和皺紋分別當成什麼？", "斑點當成星星，皺紋當成群山"],
+          ["3. 奶奶笑說自己是什麼「座」？", "凡事努力座"],
+          ["4. 奶奶用手摺摺剪剪變成什麼？", "美麗的窗花"]
+        ]
+      },
+      8: {
+        title: "第八課：魔「髮」哥哥",
+        ps: [
+          "理髮師的笑聲好響亮，是一位十分<span class='hl'>開朗</span>的哥哥。每一次讓他剪完頭髮，心情一定會很好，所以大家都叫他<span class='hl'>「魔『髮』哥哥」</span>。",
+          "我搖搖頭說今天打籃球輸了。哥哥說：「一定是那顆球有<span class='hl'>近視眼</span>，所以總是對不準籃框！」",
+          "「我們把<span class='hl'>不愉快</span>全數剪掉，倒進垃圾桶。」哥哥也分享自己頭髮曾經被剪壞的秘密，鼓勵<span class='hl'>小飛</span>下次再努力。",
+          "鏡子中的自己，有<span class='hl'>整齊的頭髮</span>，還有<span class='hl'>微笑</span>。「魔『髮』哥哥」果然有<span class='hl'>魔法</span>！"
+        ],
+        summary: "開朗的理髮師哥哥幽默安慰打籃球輸球的小飛，鼓勵他把不愉快剪掉、下次再努力。",
+        qa: [
+          ["1. 為什麼大家叫他「魔『髮』哥哥」？", "因為每次讓他剪完頭髮心情一定會很好"],
+          ["2. 哥哥幽默地說那顆球怎麼了？", "有近視眼，總是對不準籃框"],
+          ["3. 文中的主角「我」叫什麼名字？", "小飛"]
+        ]
+      },
+      9: {
+        title: "第九課：穿白袍的醫生伯伯",
+        ps: [
+          "醫生伯伯，穿著白袍，<span class='hl'>像雲一樣白</span>；戴上聽筒，<span class='hl'>像啄木鳥</span>，把我的前胸和後背，<span class='hl'>當成樹幹</span>，仔細聽、輕輕敲。",
+          "我的臉蛋，<span class='hl'>像蘋果那麼紅</span>。醫生伯伯露出<span class='hl'>陽光般溫暖的微笑</span>，說：「<span class='hl'>多喝水，多休息，乖乖的吃藥</span>，身體很快就會好！」",
+          "等我長大，也要像您一樣<span class='hl'>穿上白袍</span>，對所有生病的孩子露出陽光般溫暖的微笑！"
+        ],
+        summary: "用白雲、啄木鳥、樹幹、蘋果等譬喻描寫看醫生的過程，表達感謝與長大想當醫生的願望。",
+        qa: [
+          ["1. 醫生伯伯的白袍像什麼？", "像雲一樣白"],
+          ["2. 醫生伯伯戴上聽筒像什麼？", "像啄木鳥"],
+          ["3. 醫生伯伯交代哪三件事？", "多喝水、多休息、乖乖吃藥"]
+        ]
+      },
+      10: {
+        title: "第十課：唉呀！誤會大了",
+        ps: [
+          "事實上，北極熊的毛<span class='hl'>根本不是白色的，而是透明的！</span>因為<span class='hl'>光線反射</span>，才讓眼睛誤以為是白色；皮膚其實像<span class='hl'>眼珠子一樣黑</span>。",
+          "豬不但有<span class='hl'>極好的記憶力和方向感</span>，還喜歡聽音樂、也是<span class='hl'>游泳高手</span>。在泥巴裡打滾，不是不愛乾淨，而是要<span class='hl'>防止被蟲子咬</span>。",
+          "因為<span class='hl'>我們對牠們了解太少</span>，所以對許多動物產生了很大的誤會。"
+        ],
+        summary: "介紹北極熊透明毛與黑皮膚、豬聰明愛乾淨等真相，提醒我們多了解動物、減少誤會。",
+        qa: [
+          ["1. 北極熊的毛原來是什麼顏色？", "透明的"],
+          ["2. 為什麼北極熊的毛看起來像白色？", "因為光線反射"],
+          ["3. 豬在泥巴裡打滾是為了防止什麼？", "防止被蟲子咬"]
+        ]
+      },
+      11: {
+        title: "第十一課：石虎的告白",
+        ps: [
+          "石虎<span class='hl'>額頭畫著兩條白紋</span>，眼睛下方有白色眼線，尾巴布滿<span class='hl'>黑色斑點</span>，圓耳、耳後有白斑。",
+          "我是現今臺灣<span class='hl'>獨一無二的原生貓科動物</span>，總是<span class='hl'>獨來獨往</span>，喜歡在<span class='hl'>夜晚外出</span>覓食。",
+          "人類把我們的家園<span class='hl'>占為己有</span>，家人和好友面臨<span class='hl'>路殺、捕獸夾與毒殺</span>危機。<span class='hl'>人類呀！你們可以把原來的家園還給我們嗎？</span>"
+        ],
+        summary: "以石虎視角介紹外形、原生貓科身分與夜行習性，並呼籲人類守護牠們的家園。",
+        qa: [
+          ["1. 石虎的額頭畫著什麼？", "兩條白紋"],
+          ["2. 石虎喜歡在什麼時候外出覓食？", "夜晚"],
+          ["3. 石虎希望人類怎麼做？", "把原來的家園還給牠們"]
+        ]
+      },
+      12: {
+        title: "第十二課：昆蟲的保命妙招",
+        ps: [
+          "有些昆蟲會在身上<span class='hl'>「作假」</span>（如<span class='hl'>小灰蝶</span>後翅斑點像眼睛）；有些會<span class='hl'>隱身四周景物</span>（如<span class='hl'>竹節蟲</span>假裝樹枝）。",
+          "<span class='hl'>甲蟲類</span>經常一動也不動，<span class='hl'>毛毛蟲</span>會在緊急時裝死向下掉落；<span class='hl'>椿象</span>會放出難聞氣體擊退敵人（聞風而逃）。",
+          "昆蟲為了活命演化出<span class='hl'>五花八門</span>的保命妙招，更是<span class='hl'>生命力的表現</span>。"
+        ],
+        summary: "介紹小灰蝶、竹節蟲、甲蟲／毛毛蟲、椿象四種昆蟲的保命妙招，展現自然界生命力的奇妙。",
+        qa: [
+          ["1. 小灰蝶後翅上的斑點像什麼？", "像眼睛，讓敵人誤以為是頭部"],
+          ["2. 誰常常假裝自己是樹枝？", "竹節蟲"],
+          ["3. 椿象如何擊退敵人？", "放出難聞的氣體"]
+        ]
+      }
+    };
+
+    const VOCAB = [
+      // Lesson 7
+      { l: 7, c: "摺", z: "ㄓㄜˊ", r: "手", s: 14, w: "摺紙", e: "摺疊、對摺" },
+      { l: 7, c: "凡", z: "ㄈㄢˊ", r: "几", s: 3, w: "平凡", e: "凡事、非凡" },
+      { l: 7, c: "背", z: "ㄅㄟˋ / ㄅㄟ", r: "肉", s: 9, w: "背面、背包", e: "背後、手背" },
+      { l: 7, c: "仔", z: "ㄗˇ", r: "人", s: 5, w: "仔細", e: "牛仔褲、公仔" },
+      { l: 7, c: "梳", z: "ㄕㄨ", r: "木", s: 10, w: "梳理", e: "梳頭、梳子" },
+      { l: 7, c: "斑", z: "ㄅㄢ", r: "文", s: 12, w: "斑點", e: "斑馬線、黑斑" },
+      { l: 7, c: "藝", z: "ㄧˋ", r: "艸", s: 19, w: "藝術", e: "才藝、園藝" },
+      { l: 7, c: "夾", z: "ㄐㄧㄚˊ", r: "大", s: 7, w: "髮夾", e: "皮夾、夾心" },
+      { l: 7, c: "皺", z: "ㄓㄡˋ", r: "皮", s: 15, w: "皺紋", e: "發皺、弄皺" },
+      { l: 7, c: "術", z: "ㄕㄨˋ", r: "行", s: 11, w: "魔術", e: "美術、技術" },
+      { l: 7, c: "藏", z: "ㄘㄤˊ / ㄗㄤˋ", r: "艸", s: 18, w: "收藏、寶藏", e: "躲藏、藏寶圖" },
+      { l: 7, c: "淘", z: "ㄊㄠˊ", r: "水", s: 11, w: "淘氣", e: "淘汰、淘米" },
+      { l: 7, c: "創", z: "ㄔㄨㄤˋ", r: "刀", s: 12, w: "創意", e: "創造、創新" },
+      { l: 7, c: "捏", z: "ㄋㄧㄝ", r: "手", s: 10, w: "捏臉", e: "捏泥土、拿捏" },
+      { l: 7, c: "懂", z: "ㄉㄨㄥˇ", r: "心", s: 16, w: "懂得", e: "懂事、聽懂" },
+      // Lesson 8
+      { l: 8, c: "刀", z: "ㄉㄠ", r: "刀", s: 2, w: "剪刀", e: "小刀、美工刀" },
+      { l: 8, c: "框", z: "ㄎㄨㄤ", r: "木", s: 10, w: "籃框", e: "相框、門框" },
+      { l: 8, c: "店", z: "ㄉㄧㄢˋ", r: "广", s: 8, w: "理髮店", e: "書店、花店" },
+      { l: 8, c: "曾", z: "ㄘㄥˊ / ㄗㄥ", r: "曰", s: 12, w: "曾經、曾祖父", e: "未曾、曾先生" },
+      { l: 8, c: "誤", z: "ㄨˋ", r: "言", s: 14, w: "失誤", e: "錯誤、誤會" },
+      { l: 8, c: "魔", z: "ㄇㄛˊ", r: "鬼", s: 21, w: "魔法", e: "魔術、惡魔" },
+      { l: 8, c: "機", z: "ㄐㄧ", r: "木", s: 16, w: "機會", e: "手機、飛機" },
+      { l: 8, c: "愉", z: "ㄩˊ", r: "心", s: 12, w: "愉快", e: "愉悅、不愉快" },
+      { l: 8, c: "圍", z: "ㄨㄟˊ", r: "口", s: 12, w: "圍巾", e: "包圍、周圍" },
+      { l: 8, c: "鏡", z: "ㄐㄧㄥˋ", r: "金", s: 19, w: "鏡子", e: "眼鏡、照鏡子" },
+      { l: 8, c: "數", z: "ㄕㄨˇ / ㄕㄨˋ", r: "攴", s: 15, w: "全數、數數", e: "數學、數量" },
+      { l: 8, c: "巾", z: "ㄐㄧㄣ", r: "巾", s: 3, w: "毛巾", e: "圍巾、紙巾" },
+      { l: 8, c: "齊", z: "ㄑㄧˊ", r: "齊", s: 14, w: "整齊", e: "齊全、一齊" },
+      { l: 8, c: "桶", z: "ㄊㄨㄥˇ", r: "木", s: 11, w: "垃圾桶", e: "水桶、木桶" },
+      { l: 8, c: "視", z: "ㄕˋ", r: "見", s: 11, w: "近視", e: "電視、重視" },
+      // Lesson 9
+      { l: 9, c: "醫", z: "ㄧ", r: "酉", s: 18, w: "醫生", e: "醫院、中醫" },
+      { l: 9, c: "穿", z: "ㄔㄨㄢ", r: "穴", s: 9, w: "穿著", e: "穿衣、穿透" },
+      { l: 9, c: "袍", z: "ㄆㄠˊ", r: "衣", s: 10, w: "白袍", e: "長袍、袍子" },
+      { l: 9, c: "戴", z: "ㄉㄞˋ", r: "戈", s: 17, w: "戴上", e: "戴帽、穿戴" },
+      { l: 9, c: "筒", z: "ㄊㄨㄥˇ", r: "竹", s: 12, w: "聽筒", e: "筆筒、手電筒" },
+      { l: 9, c: "啄", z: "ㄓㄨㄛˊ", r: "口", s: 11, w: "啄木鳥", e: "啄食、啄米" },
+      { l: 9, c: "備", z: "ㄅㄟˋ", r: "人", s: 12, w: "準備", e: "設備、具備" },
+      { l: 9, c: "幹", z: "ㄍㄢˋ", r: "干", s: 13, w: "樹幹", e: "幹活、能幹" },
+      { l: 9, c: "敲", z: "ㄑㄧㄠ", r: "攴", s: 14, w: "輕敲", e: "敲門、敲打" },
+      { l: 9, c: "毒", z: "ㄉㄨˊ", r: "毋", s: 8, w: "病毒", e: "中毒、解毒" },
+      { l: 9, c: "蘋", z: "ㄆㄧㄥˊ", r: "艸", s: 20, w: "蘋果", e: "青蘋果" },
+      { l: 9, c: "般", z: "ㄅㄢ", r: "舟", s: 10, w: "一般", e: "陽光般" },
+      { l: 9, c: "溫", z: "ㄨㄣ", r: "水", s: 13, w: "溫暖", e: "體溫、溫柔" },
+      { l: 9, c: "乖", z: "ㄍㄨㄞ", r: "丿", s: 8, w: "乖乖", e: "乖巧、聽話" },
+      { l: 9, c: "藥", z: "ㄧㄠˋ", r: "艸", s: 19, w: "吃藥", e: "藥水、中藥" },
+      // Lesson 10
+      { l: 10, c: "呆", z: "ㄉㄞ", r: "口", s: 7, w: "呆頭呆腦", e: "發呆" },
+      { l: 10, c: "印", z: "ㄧㄣˋ", r: "卩", s: 6, w: "印象", e: "腳印、列印" },
+      { l: 10, c: "象", z: "ㄒㄧㄤˋ", r: "豕", s: 12, w: "大象", e: "印象、氣象" },
+      { l: 10, c: "憶", z: "ㄧˋ", r: "心", s: 16, w: "記憶", e: "回憶、記憶力" },
+      { l: 10, c: "滾", z: "ㄍㄨㄣˇ", r: "水", s: 14, w: "打滾", e: "滾動、翻滾" },
+      { l: 10, c: "豬", z: "ㄓㄨ", r: "豕", s: 15, w: "小豬", e: "野豬、豬肉" },
+      { l: 10, c: "根", z: "ㄍㄣ", r: "木", s: 10, w: "根本", e: "樹根、一根" },
+      { l: 10, c: "反", z: "ㄈㄢˇ", r: "又", s: 4, w: "反射", e: "相反、反對" },
+      { l: 10, c: "射", z: "ㄕㄜˋ", r: "寸", s: 10, w: "反射", e: "射箭、發射" },
+      { l: 10, c: "膚", z: "ㄈㄨ", r: "肉", s: 15, w: "皮膚", e: "肌膚、膚色" },
+      { l: 10, c: "雪", z: "ㄒㄩㄝˇ", r: "雨", s: 11, w: "雪花", e: "雪白、下雪" },
+      { l: 10, c: "腦", z: "ㄋㄠˇ", r: "肉", s: 13, w: "腦袋", e: "電腦、腦海" },
+      { l: 10, c: "實", z: "ㄕˊ", r: "宀", s: 14, w: "事實", e: "老實、誠實" },
+      { l: 10, c: "能", z: "ㄋㄥˊ", r: "肉", s: 10, w: "可能", e: "能力、能量" },
+      { l: 10, c: "極", z: "ㄐㄧˊ", r: "木", s: 13, w: "北極熊", e: "極好、南極" },
+      // Lesson 11
+      { l: 11, c: "貓", z: "ㄇㄠ", r: "豸", s: 16, w: "貓科", e: "小貓、貓咪" },
+      { l: 11, c: "虎", z: "ㄏㄨˇ", r: "虍", s: 8, w: "石虎", e: "老虎、虎斑" },
+      { l: 11, c: "額", z: "ㄜˊ", r: "頁", s: 18, w: "額頭", e: "名額、超額" },
+      { l: 11, c: "捉", z: "ㄓㄨㄛ", r: "手", s: 10, w: "捉到", e: "捉迷藏、捕捉" },
+      { l: 11, c: "蛙", z: "ㄨㄚ", r: "虫", s: 12, w: "青蛙", e: "樹蛙、牛蛙" },
+      { l: 11, c: "祖", z: "ㄗㄨˇ", r: "示", s: 9, w: "祖先", e: "祖父、祖母" },
+      { l: 11, c: "萬", z: "ㄨㄢˋ", r: "艸", s: 13, w: "一萬年", e: "千萬、萬一" },
+      { l: 11, c: "獨", z: "ㄉㄨˊ", r: "犬", s: 16, w: "獨一無二", e: "獨立、孤獨" },
+      { l: 11, c: "灣", z: "ㄨㄢ", r: "水", s: 25, w: "臺灣", e: "海灣、港灣" },
+      { l: 11, c: "臺", z: "ㄊㄞˊ", r: "至", s: 14, w: "臺灣", e: "舞臺、講臺" },
+      { l: 11, c: "威", z: "ㄨㄟ", r: "女", s: 9, w: "威風", e: "威力、威脅" },
+      { l: 11, c: "肉", z: "ㄖㄡˋ", r: "肉", s: 6, w: "雞肉", e: "牛肉、果肉" },
+      { l: 11, c: "雞", z: "ㄐㄧ", r: "隹", s: 18, w: "雞肉", e: "公雞、小雞" },
+      { l: 11, c: "占", z: "ㄓㄢˋ / ㄓㄢ", r: "卜", s: 5, w: "占為己有、占卜", e: "霸占、占星" },
+      { l: 11, c: "類", z: "ㄌㄟˋ", r: "頁", s: 19, w: "人類", e: "種類、分類" },
+      // Lesson 12
+      { l: 12, c: "昆", z: "ㄎㄨㄣ", r: "日", s: 8, w: "昆蟲", e: "昆布" },
+      { l: 12, c: "攻", z: "ㄍㄨㄥ", r: "攴", s: 7, w: "攻擊", e: "進攻、攻打" },
+      { l: 12, c: "擊", z: "ㄐㄧˊ", r: "手", s: 17, w: "攻擊", e: "擊退、射擊" },
+      { l: 12, c: "演", z: "ㄧㄢˇ", r: "水", s: 14, w: "演化", e: "演戲、演技" },
+      { l: 12, c: "保", z: "ㄅㄠˇ", r: "人", s: 9, w: "保命", e: "保護、保重" },
+      { l: 12, c: "命", z: "ㄇㄧㄥˋ", r: "口", s: 8, w: "保命", e: "生命、命令" },
+      { l: 12, c: "翅", z: "ㄔˋ", r: "羽", s: 10, w: "後翅", e: "翅膀、雞翅" },
+      { l: 12, c: "敵", z: "ㄉㄧˊ", r: "攴", s: 15, w: "敵人", e: "敵方、敵軍" },
+      { l: 12, c: "免", z: "ㄇㄧㄢˇ", r: "儿", s: 7, w: "以免", e: "免費、難免" },
+      { l: 12, c: "周", z: "ㄓㄡ", r: "口", s: 8, w: "四周", e: "周圍、周邊" },
+      { l: 12, c: "竹", z: "ㄓㄨˊ", r: "竹", s: 6, w: "竹節蟲", e: "竹子、竹筍" },
+      { l: 12, c: "節", z: "ㄐㄧㄝˊ", r: "竹", s: 13, w: "竹節蟲", e: "節日、季節" },
+      { l: 12, c: "技", z: "ㄐㄧˋ", r: "手", s: 7, w: "演技", e: "技巧、技術" },
+      { l: 12, c: "退", z: "ㄊㄨㄟˋ", r: "辵", s: 10, w: "擊退", e: "後退、退步" },
+      { l: 12, c: "屁", z: "ㄆㄧˋ", r: "尸", s: 7, w: "放屁蟲", e: "放屁" }
+    ];
+
+    const PATTERNS = [
+      { id: "p1", l: 7, title: "比（名詞）的（名詞）還（形容詞）", hint: "例句：比清晨的陽光還明亮", parts: ["比", "的", "還"], backups: ["比夏天的冰淇淋還冰涼", "比秋天的楓葉還火紅"] },
+      { id: "p2", l: 7, title: "把（A）當成（B）", hint: "例句：把奶奶手上的斑點當成星星", parts: ["把", "當成"], backups: ["把天上的白雲當成棉花糖", "把地上的落葉當成金地毯"] },
+      { id: "p3", l: 8, title: "把（情緒詞）全數（動詞）", hint: "例句：把不愉快全數剪掉", parts: ["把", "全數"], backups: ["把快樂全數記錄", "把不安委屈全數拋開"] },
+      { id: "p4", l: 8, title: "（名詞）的（名詞）好（形容詞）", hint: "例句：理髮師的笑聲好響亮", parts: ["的", "好"], backups: ["新娘的婚紗好華麗", "百合花的香氣好濃郁"] },
+      { id: "p5", l: 9, title: "像（名詞）一樣（形容詞）", hint: "例句：像雲一樣白", parts: ["像", "一樣"], backups: ["像蘋果一樣紅", "像星星一樣亮"] },
+      { id: "p6", l: 9, title: "露出（名詞）般（形容詞）的微笑", hint: "例句：露出陽光般溫暖的微笑", parts: ["露出", "般", "的微笑"], backups: ["露出糖果般甜甜的微笑", "露出花朵般美麗的微笑"] },
+      { id: "p7", l: 10, title: "不是……，而是……", hint: "例句：北極熊的毛根本不是白色的，而是透明的！", parts: ["不是", "，而是"], backups: ["大象不是用鼻子喝水，而是用鼻子吸水後再噴進嘴裡。", "這篇故事不是虛構的，而是取材於真實發生過的事。"] },
+      { id: "p8", l: 10, title: "不但……，還……", hint: "例句：豬不但有極好的記憶力，還喜歡聽音樂", parts: ["不但", "，還"], backups: ["弟弟不但在學校認真學習，回家後還主動做家事。", "這本書不但有可愛的插圖，還有很多有趣的知識。"] },
+      { id: "p9", l: 11, title: "越來越……，越來越……", hint: "例句：使我們的生活空間越來越小、食物來源越來越少", parts: ["越來越", "、越來越"], backups: ["春天到了，天氣越來越暖和、花朵越來越美麗。", "弟弟長得越來越高、越來越懂事了。"] },
+      { id: "p10", l: 11, title: "雖然叫「A」，但我其實……", hint: "例句：雖然叫「虎」，但我其實長得像貓", parts: ["雖然叫「", "」，但我其實"], backups: ["雖然叫「海馬」，但我其實是住在海裡的魚。", "雖然叫「飛魚」，但我其實是用胸鰭滑翔的魚。"] },
+      { id: "p11", l: 12, title: "為了……，（行動）", hint: "例句：昆蟲為了活命，演化出五花八門的保命妙招", parts: ["為了", "，"], backups: ["為了能成為甲蟲解說員，我投入許多時間研究牠們。", "為了進入理想的學校，哥哥決定每天認真複習。"] },
+      { id: "p12", l: 12, title: "（行動），以免……", hint: "例句：爸爸提醒我早點睡，以免明天上學遲到", parts: ["，以免"], backups: ["運動前要先暖身，以免突然用力導致肌肉拉傷。", "姐姐練習鋼琴時非常專注，以免彈錯音符。"] },
+      { id: "p13", l: 12, title: "（情況1），但是（轉折情況2）", hint: "例句：昆蟲的數量多，但是大部分體型小", parts: ["，但是"], backups: ["今天的陽光很耀眼，但是騎車時被風一吹還是會覺得冷。", "這題數學看起來很長，但是仔細讀完其實很簡單。"] }
+    ];
+
+    const MAKE_SENTS = [
+      { id: "m1", l: 7, word: "創意", hint: "新奇、獨特的想法。", backups: ["這件作品極富創意，難怪會獲得第一名。", "美術課時，老師稱讚我的畫作充滿創意。"] },
+      { id: "m2", l: 7, word: "淘氣", hint: "頑皮、愛搗蛋的樣子。", backups: ["淘氣的弟弟把玩具全部擺在客廳的地板上。", "這隻淘氣的小貓把毛線球弄得滿地都是。"] },
+      { id: "m3", l: 7, word: "凡事", hint: "無論什麼事情。", backups: ["玉琪善解人意，凡事都為別人著想。", "只要凡事盡心盡力，就一定能有收穫。"] },
+      { id: "m4", l: 8, word: "開朗", hint: "個性樂觀、活潑，笑容滿面。", backups: ["小華個性很開朗，大家都喜歡和他做朋友。", "開朗的奶奶每天早上都會去公園散步。"] },
+      { id: "m5", l: 8, word: "失誤", hint: "因為過失而造成的錯誤。", backups: ["這場比賽雖然有失誤，但大家已經盡力了。", "做事要細心，才不會發生不該有的失誤。"] },
+      { id: "m6", l: 8, word: "果然", hint: "事實與所說或所料相符。", backups: ["桌上的餅乾屑沒清，過不久果然引來螞蟻。", "努力練習後，他果然在比賽中得到好成績。"] },
+      { id: "m7", l: 9, word: "準備", hint: "事先計畫、安排妥當。", backups: ["我們準備了水果和餅乾，明天要去野餐。", "睡前我會準備好明天上課要用的文具。"] },
+      { id: "m8", l: 9, word: "溫暖", hint: "令人感覺舒服、親切。", backups: ["冬天的太陽照在身上，感覺好溫暖。", "老師溫暖的微笑，讓緊張的我安心下來。"] },
+      { id: "m9", l: 9, word: "乖乖", hint: "聽話、懂事的樣子。", backups: ["生病時要乖乖吃藥，身體才會快點好。", "放學後，我會乖乖先把功課寫完。"] },
+      { id: "m10", l: 10, word: "此外", hint: "除了前面提到的以外。", backups: ["這間餐廳餐點健康，此外還設有遊戲區。", "北極熊的毛透明，此外皮膚還是黑色的。"] },
+      { id: "m11", l: 10, word: "印象", hint: "事物在腦海中留下的感覺。", backups: ["她的名字很特別，所以我對她印象深刻。", "第一次去看長頸鹿，讓我印象非常深刻。"] },
+      { id: "m12", l: 10, word: "事實上", hint: "澄清誤會，說出真實情況。", backups: ["鯨魚長得像魚，事實上牠是哺乳動物。", "大家以為他不敢上臺，事實上他準備很充分。"] },
+      { id: "m13", l: 11, word: "獨一無二", hint: "只有一個，沒有相同的。", backups: ["石虎是臺灣獨一無二的原生貓科動物。", "每個人的筆跡都是獨一無二的。"] },
+      { id: "m14", l: 11, word: "獨來獨往", hint: "單獨行動，不和別人成群。", backups: ["這隻老鷹喜歡在天空獨來獨往的飛翔。", "石虎習慣獨來獨往，在夜晚外出覓食。"] },
+      { id: "m15", l: 11, word: "占為己有", hint: "將別人的東西拿來當自己的。", backups: ["不能將別人的遺失物占為己有。", "人類不該把野生動物的家園占為己有。"] },
+      { id: "m16", l: 12, word: "五花八門", hint: "形容花樣繁多、變化多端。", backups: ["博物館展出的化石五花八門，非常精彩。", "夜市裡的美食五花八門，令人垂涎。"] },
+      { id: "m17", l: 12, word: "聞風而逃", hint: "聽到風聲或消息就趕緊逃走。", backups: ["一有腳步聲，昆蟲就會聞風而逃。", "壞人一聽到警笛聲就聞風而逃。"] }
+    ];
+
+    const TYPO_ITEMS = [
+      // Lesson 7
+      { id: "t7_1", l: 7, sent: "過馬路時，斑長叮嚀大家走斑馬線。", wrong: "斑", right: "班", hint: "「班長」是班級的班", pos: 5 },
+      { id: "t7_2", l: 7, sent: "奶奶的手背上有好多班點。", wrong: "班", right: "斑", hint: "「斑點」中間是文" },
+      { id: "t7_3", l: 7, sent: "叔叔夾我家的路上，不小心掉了皮夾。", wrong: "夾", right: "來", hint: "「來我家」是過來的來", pos: 2 },
+      { id: "t7_4", l: 7, sent: "奶奶在銀髮上又梳又來，整理得好整齊。", wrong: "來", right: "夾", hint: "「又梳又夾」是髮夾的夾" },
+      { id: "t7_5", l: 7, sent: "奶奶的手背上有一條一條的破紋。", wrong: "破", right: "皺", hint: "「皺紋」是皮部的皺" },
+      { id: "t7_6", l: 7, sent: "奶奶笑說自己不董星座，只知道努力做事。", wrong: "董", right: "懂", hint: "「不懂」是心部的懂" },
+      // Lesson 8
+      { id: "t8_1", l: 8, sent: "剪完頭髮，我看著境子中的自己微笑。", wrong: "境", right: "鏡", hint: "「鏡子」是金字旁的鏡" },
+      { id: "t8_2", l: 8, sent: "哥哥把所有的不偷快全數剪掉。", wrong: "偷", right: "愉", hint: "「愉快」是豎心旁的愉" },
+      { id: "t8_3", l: 8, sent: "鏡子裡的我有整濟的頭髮。", wrong: "濟", right: "齊", hint: "「整齊」的齊" },
+      { id: "t8_4", l: 8, sent: "奶奶每天穿著園裙去整理花草。", wrong: "園", right: "圍", hint: "「圍裙」是囗部的圍" },
+      { id: "t8_5", l: 8, sent: "他把不愉快倒進垃圾痛裡。", wrong: "痛", right: "桶", hint: "「垃圾桶」是木字旁的桶" },
+      { id: "t8_6", l: 8, sent: "不是籃框的問題，是我的失吳。", wrong: "吳", right: "誤", hint: "「失誤」是言字旁的誤" },
+      // Lesson 9
+      { id: "t9_1", l: 9, sent: "媽媽騎車戴我去上學。", wrong: "戴", right: "載", hint: "有「車」的載，載人載物" },
+      { id: "t9_2", l: 9, sent: "出門騎車要記得載上安全帽。", wrong: "載", right: "戴", hint: "戴帽子、戴眼鏡的「戴」" },
+      { id: "t9_3", l: 9, sent: "媽媽戴著公事包去上班。", wrong: "戴", right: "帶", hint: "隨身攜帶的「帶」" },
+      { id: "t9_4", l: 9, sent: "醫生伯伯像啄木鳥，准備抓蟲。", wrong: "准", right: "準", hint: "「準備」的準" },
+      { id: "t9_5", l: 9, sent: "他露出陽光般濕暖的微笑。", wrong: "濕", right: "溫", hint: "「溫暖」的溫" },
+      { id: "t9_6", l: 9, sent: "我會好好休息，乘乘的吃藥。", wrong: "乘", right: "乖", hint: "「乖乖」的乖" },
+      // Lesson 10
+      { id: "t10_1", l: 10, sent: "妹妹不小心被地上凸起的樹跟絆倒。", wrong: "跟", right: "根", hint: "「樹根」是木字旁的根" },
+      { id: "t10_2", l: 10, sent: "豬總是被大家誤會成呆頭呆總。", wrong: "總", right: "腦", hint: "兩撇是囟，左邊肉部的「腦」", pos: 12 },
+      { id: "t10_3", l: 10, sent: "北極熊的毛是因為光線反對才像白色。", wrong: "對", right: "射", hint: "「反射」的射" },
+      { id: "t10_4", l: 10, sent: "我和好反一起討論北極熊的皮膚。", wrong: "反", right: "友", hint: "「好友」的第一、二筆交錯" },
+      { id: "t10_5", l: 10, sent: "豬不但有極好的記億力，還愛聽音樂。", wrong: "億", right: "憶", hint: "「記憶力」是豎心旁的憶" },
+      { id: "t10_6", l: 10, sent: "豬在泥巴打滾，是防止皮扶被咬。", wrong: "扶", right: "膚", hint: "「皮膚」的膚是肉部" },
+      // Lesson 11
+      { id: "t11_1", l: 11, sent: "石虎的類頭上畫著兩條白紋。", wrong: "類", right: "額", hint: "「額頭」是頁部的額" },
+      { id: "t11_2", l: 11, sent: "這隻小鳥是石虎剛剛足到的。", wrong: "足", right: "捉", hint: "「捉到」是提手旁的捉" },
+      { id: "t11_3", l: 11, sent: "石虎喜歡在夜晚外出找青哇。", wrong: "哇", right: "蛙", hint: "「青蛙」是虫字旁的蛙" },
+      { id: "t11_4", l: 11, sent: "人類把石虎的家園古為己有。", wrong: "古", right: "占", hint: "「占為己有」是卜部的占" },
+      { id: "t11_5", l: 11, sent: "一萬年前，石虎的阻先就來到臺灣。", wrong: "阻", right: "祖", hint: "「祖先」是示部的祖" },
+      { id: "t11_6", l: 11, sent: "在山林裡已經很難看到石虎威封的樣子。", wrong: "封", right: "風", hint: "「威風」的風" },
+      // Lesson 12
+      { id: "t12_1", l: 12, sent: "昆蟲常受到收擊，演化出保命妙招。", wrong: "收", right: "攻", hint: "「攻擊」是攻" },
+      { id: "t12_2", l: 12, sent: "小灰蝶的斑點會讓滴人誤以為是頭部。", wrong: "滴", right: "敵", hint: "「敵人」是敵" },
+      { id: "t12_3", l: 12, sent: "竹節蟲常假裝自己是樹技。", wrong: "技", right: "枝", hint: "「樹枝」是木字旁的枝" },
+      { id: "t12_4", l: 12, sent: "昆蟲會用高明的演枝來保命。", wrong: "枝", right: "技", hint: "「演技」是提手旁的技" },
+      { id: "t12_5", l: 12, sent: "牠讓自己和景物相像，以兔被發現。", wrong: "兔", right: "免", hint: "「以免」少一點，不是兔子" },
+      { id: "t12_6", l: 12, sent: "椿象放出臭氣，能成功擊腿敵人。", wrong: "腿", right: "退", hint: "「擊退」是辵部的退" }
+    ];
+
+    const PUNCT_CHECKS = [
+      { id: "pc1", u: "lang3", q: "大家都叫他「魔□髮□哥哥」。", ans: "『 』", opts: ["『 』", "・", "（　）", "——"], ex: "單引號「 」裡面的引用要使用雙引號『 』。" },
+      { id: "pc2", u: "lang3", q: "珍□古德是一位很有愛心的動物研究專家。", ans: "・", opts: ["『 』", "・", "（　）", "——"], ex: "外國人名與姓氏之間要使用間隔號「・」。" },
+      { id: "pc3", u: "lang4", q: "石虎□雖然叫「虎」，但其實長得像貓□是臺灣原生動物。", ans: "（　）", opts: ["『 』", "・", "（　）", "——"], ex: "解釋前面的話大多使用圓括號夾注號（　）。" },
+      { id: "pc4", u: "lang4", q: "那個古董花瓶□一千年前的瓷器□是博物館的鎮館之寶。", ans: "——", opts: ["『 』", "・", "（　）", "——"], ex: "補充說明且句意不中斷時，大多使用夾注號「——」。" }
+    ];
+
+    // RICH CURATED QUIZ BANK (NO 造詞 QUESTIONS)
+    const QUIZ_BANK = [
+      // Lesson 7
+      { l: 7, cat: "課文閱讀", q: "作者最喜歡把食指放在奶奶的手背上玩什麼遊戲？", opts: ["連連看遊戲", "猜拳遊戲", "捉迷藏", "大富翁"], a: 0, ex: "第一段寫到：「最喜歡把食指放在上頭，玩連連看遊戲。」" },
+      { l: 7, cat: "課文閱讀", q: "作者把奶奶手背上的「斑點」當成什麼？", opts: ["藏寶圖", "星星", "群山", "窗花"], a: 1, ex: "作者把斑點當成「星星」，連出奇特的星座。" },
+      { l: 7, cat: "課文閱讀", q: "奶奶笑說自己不懂星座，只知道什麼「座」？", opts: ["獅子座", "凡事努力座", "快樂座", "健康座"], a: 1, ex: "奶奶說自己只知道凡事努力。" },
+      { l: 7, cat: "字音", q: "下列哪一個詞語中的「藏」字，讀音是「ㄗㄤˋ」？", opts: ["收藏", "捉迷藏", "寶藏", "躲藏"], a: 2, ex: "「寶藏」讀作 ㄗㄤˋ；其餘讀作 ㄘㄤˊ。" },
+      { l: 7, cat: "字音", q: "「弟弟每天自己□著書包去上學。」□中的「背」讀音是？", opts: ["ㄅㄟ", "ㄅㄟˋ", "ㄅㄛ", "ㄆㄟ"], a: 0, ex: "用背部扛東西（背書包、背包）讀作 ㄅㄟ。" },
+      { l: 7, cat: "字形", q: "過馬路時要走在「□馬線」上，□要填哪一個字？", opts: ["班", "斑", "搬", "般"], a: 1, ex: "「斑」中間是「文」，表示條紋或點點。" },
+      { l: 7, cat: "字形", q: "叔叔不小心把皮「□」弄丟了，□要填哪一個字？", opts: ["來", "夾", "米", "求"], a: 1, ex: "皮「夾」、髮「夾」的夾，中間是兩個人。" },
+      { l: 7, cat: "成語", q: "形容離開故鄉，在外地生活，應該用哪一個成語？", opts: ["離鄉背井", "自命不凡", "笑裡藏刀", "不學無術"], a: 0, ex: "「離鄉背井」：離開故鄉，在外地生活。" },
+      { l: 7, cat: "語文知識", q: "哪一個形容詞最適合用來描寫充滿活力的奶奶？", opts: ["豐收", "涼爽", "生龍活虎", "五顏六色"], a: 2, ex: "「生龍活虎」形容很有精神與活力。" },
+      // Lesson 8
+      { l: 8, cat: "課文閱讀", q: "文中的主角「我」叫做什麼名字？", opts: ["小安", "小飛", "小明", "小傑"], a: 1, ex: "理髮師哥哥叫他：「小飛，你來了！」" },
+      { l: 8, cat: "課文閱讀", q: "哥哥幽默地說，打籃球輸了，一定是那顆球有什麼問題？", opts: ["太重了", "沒有氣", "有近視眼", "太圓了"], a: 2, ex: "「一定是那顆球有近視眼，所以總是對不準籃框。」" },
+      { l: 8, cat: "課文閱讀", q: "哥哥告訴小飛的「秘密」是什麼？", opts: ["曾經打球輸過", "頭髮曾經被剪壞", "以前討厭理髮", "怕拿剪刀"], a: 1, ex: "「我的頭髮曾經被剪壞，讓我很難過。」" },
+      { l: 8, cat: "字音", q: "「曾祖父年輕時曾獲得冠軍。」第一個「曾」字怎麼唸？", opts: ["ㄘㄥˊ", "ㄗㄥ", "ㄘㄣˊ", "ㄗㄣ"], a: 1, ex: "姓氏或親屬稱謂（曾祖父）讀作 ㄗㄥ。" },
+      { l: 8, cat: "字音", q: "「把不愉快全□剪掉」的「數」字怎麼唸？", opts: ["ㄕㄨˇ", "ㄕㄨˋ", "ㄙㄨˋ", "ㄕㄨ"], a: 1, ex: "「全數、數學」讀作 ㄕㄨˋ。" },
+      { l: 8, cat: "字形", q: "這把「□子」鈍了，得用很大的「□氣」才剪得斷。", opts: ["刀／力", "力／刀", "刀／刀", "力／力"], a: 0, ex: "剪刀的「刀」；力氣的「力」。" },
+      { l: 8, cat: "字形", q: "剪完頭髮，我看著「□子」裡的自己笑了。", opts: ["境", "鏡", "竟", "競"], a: 1, ex: "「鏡子」是金字旁的鏡。" },
+      { l: 8, cat: "成語", q: "比喻「平等對待人，不分親疏厚薄」的成語是？", opts: ["一視同仁", "牛刀小試", "當機立斷", "參差不齊"], a: 0, ex: "「一視同仁」：對大家都一樣看待，沒有偏心。" },
+      { l: 8, cat: "語文知識", q: "「魔『髮』哥哥」這個名字運用了什麼技巧？", opts: ["諧音", "誇飾", "擬人", "反問"], a: 0, ex: "用發音相近的「髮」代替「法」，稱為諧音。" },
+      // Lesson 9
+      { l: 9, cat: "課文閱讀", q: "詩中，醫生伯伯穿著白袍，像什麼一樣白？", opts: ["棉花", "白雲", "白雪", "牛奶"], a: 1, ex: "「醫生伯伯，穿著白袍，像雲一樣白。」" },
+      { l: 9, cat: "課文閱讀", q: "詩中，醫生伯伯戴上聽筒，像什麼鳥兒？", opts: ["小麻雀", "啄木鳥", "白鷺鷥", "貓頭鷹"], a: 1, ex: "「戴上聽筒，像啄木鳥，準備抓蟲。」" },
+      { l: 9, cat: "課文閱讀", q: "下列哪一項「不是」醫生伯伯交代作者做的三件事？", opts: ["多喝水", "多休息", "乖乖的吃藥", "快去打籃球"], a: 3, ex: "三件事是：多喝水、多休息、乖乖的吃藥。" },
+      { l: 9, cat: "字音", q: "「媽媽騎車載我去上學。」的「載」注音是？", opts: ["ㄗㄞˋ", "ㄗㄞˇ", "ㄉㄞˋ", "ㄘㄞˊ"], a: 0, ex: "用車船裝載人或物讀作 ㄗㄞˋ。" },
+      { l: 9, cat: "字形", q: "媽媽「□」公事包，騎車「□」我上學，提醒我「□」好安全帽。", opts: ["帶／載／戴", "載／帶／戴", "戴／帶／載", "帶／戴／載"], a: 0, ex: "隨身攜帶(帶)、車子裝載(載)、穿戴身上(戴)。" },
+      { l: 9, cat: "字形", q: "置物櫃上有裝滿筆的筆「□」，供「□」學使用。", opts: ["筒／同", "同／筒", "筒／筒", "同／同"], a: 0, ex: "筆筒是竹字旁的「筒」；同學是「同」。" },
+      { l: 9, cat: "成語", q: "「事先做好準備，即可應付急需時的困難」是哪個成語？", opts: ["披星戴月", "有備無患", "溫故知新", "對症下藥"], a: 1, ex: "「有備無患」：平時做好準備，遇困難才不慌亂。" },
+      { l: 9, cat: "語文知識", q: "句子醫生：「弟弟喜歡玩醫生扮演的遊戲。」應怎麼改？", opts: ["玩扮演醫生的遊戲", "玩遊戲扮演醫生", "不用修改", "玩醫生遊戲的扮演"], a: 0, ex: "原本語序不當，應改為「扮演醫生的遊戲」。" },
+      // Lesson 10
+      { l: 10, cat: "課文閱讀", q: "北極熊的毛「原本」是什麼顏色？", opts: ["白色的", "透明的", "黑色的", "黃色的"], a: 1, ex: "北極熊的毛不是白色，而是透明的！" },
+      { l: 10, cat: "課文閱讀", q: "北極熊脫下那身「白大衣」，皮膚像什麼顏色？", opts: ["粉紅色", "像眼珠子一樣黑", "雪白色", "咖啡色"], a: 1, ex: "「你會發現牠的皮膚就像眼珠子一樣黑呢！」" },
+      { l: 10, cat: "課文閱讀", q: "豬在泥巴裡打滾，其實是為了什麼？", opts: ["不愛乾淨", "防止被蟲子咬", "找食物", "學游泳"], a: 1, ex: "「不是牠不愛乾淨，而是要防止被蟲子咬啊！」" },
+      { l: 10, cat: "字音", q: "「呆頭呆腦」的「腦」注音是什麼？", opts: ["ㄋㄠˇ", "ㄌㄠˇ", "ㄋㄠ", "ㄋㄨˇ"], a: 0, ex: "「腦」讀作 ㄋㄠˇ，肉部。" },
+      { l: 10, cat: "字形", q: "關於「總」和「腦」右上角，哪個說法正確？", opts: ["都是兩撇", "總是一撇(凶)，腦是兩撇(囟)", "總有兩撇，腦有一撇", "都是一撇"], a: 1, ex: "口訣：一撇是凶（總），兩撇是囟（腦）。" },
+      { l: 10, cat: "字形", q: "寫「友」和「反」的第一、二筆有什麼差別？", opts: ["「友」交錯，「反」相接", "「友」相接，「反」交錯", "完全一樣", "都是平行的"], a: 0, ex: "「友」第一、二筆交錯；「反」第一、二筆相接。" },
+      { l: 10, cat: "成語", q: "比喻「在別人危急時，給予適時援助」的成語是？", opts: ["雪中送炭", "腳踏實地", "舉一反三", "目瞪口呆"], a: 0, ex: "「雪中送炭」：及時幫助困難中的人。" },
+      { l: 10, cat: "語文知識", q: "「北極熊的毛不是白色的，而是透明的！」使用了哪組句型？", opts: ["雖然……但是……", "不是……，而是……", "因為……所以……", "如果……就……"], a: 1, ex: "「不是……，而是……」用來澄清誤會。" },
+      // Lesson 11
+      { l: 11, cat: "課文閱讀", q: "石虎的額頭畫著什麼特徵？", opts: ["一個「王」字", "兩條白紋", "黑色圓點", "紅色星星"], a: 1, ex: "「額頭畫著兩條白紋，眼睛下方有白色眼線。」" },
+      { l: 11, cat: "課文閱讀", q: "石虎是現今臺灣什麼樣的動物？", opts: ["獨一無二的原生貓科動物", "從國外進口的狗", "住在深海的動物", "會冬眠的熊"], a: 0, ex: "石虎是臺灣獨一無二的原生貓科動物。" },
+      { l: 11, cat: "字音", q: "「霸占、占上風」的「占」讀音是什麼？", opts: ["ㄓㄢ", "ㄓㄢˋ", "ㄉㄧㄢˋ", "ㄓㄤˋ"], a: 1, ex: "表示擁有並隱含強勢時讀作 ㄓㄢˋ。" },
+      { l: 11, cat: "字音", q: "「占卜、占星」的「占」讀音是什麼？", opts: ["ㄓㄢ", "ㄓㄢˋ", "ㄗㄢ", "ㄉㄢ"], a: 0, ex: "表示預知未來好壞時讀作 ㄓㄢ。" },
+      { l: 11, cat: "字形", q: "石虎常常獨來獨往，在夜晚「□」到小鳥。", opts: ["足", "捉", "是", "促"], a: 1, ex: "「捉到」是提手旁的捉。" },
+      { l: 11, cat: "成語", q: "形容「做事十分困苦又勞累的樣子」的成語是？", opts: ["焦頭爛額", "萬紫千紅", "觸類旁通", "威風凜凜"], a: 0, ex: "「焦頭爛額」形容困窘勞累。" },
+      { l: 11, cat: "語文知識", q: "「獨一無二」和「無獨有偶」是什麼關係的語詞？", opts: ["近義詞", "反義詞", "諧音詞", "同音詞"], a: 1, ex: "只有一個 VS 不止一個，是反義詞。" },
+      { l: 11, cat: "語文知識", q: "「請守護臺灣的原生貓科動物──石虎！」是什麼句型？", opts: ["陳述句", "疑問句", "祈使句", "感嘆句"], a: 2, ex: "提出請求、希望別人這麼做是「祈使句」。" },
+      // Lesson 12
+      { l: 12, cat: "課文閱讀", q: "小灰蝶後翅上有像什麼一樣的斑點，可以欺敵？", opts: ["嘴巴", "眼睛", "耳朵", "葉子"], a: 1, ex: "像「眼睛」的斑點，讓敵人誤以為是頭部。" },
+      { l: 12, cat: "課文閱讀", q: "誰常常假裝自己是樹枝，是玩捉迷藏的高手？", opts: ["小灰蝶", "竹節蟲", "椿象", "獨角仙"], a: 1, ex: "竹節蟲擅長偽裝成樹枝躲避天敵。" },
+      { l: 12, cat: "課文閱讀", q: "椿象在敵人接近時會怎麼保命？", opts: ["裝死向下掉落", "假裝樹枝", "放出難聞的氣體", "跳進水裡"], a: 2, ex: "椿象會放臭氣讓敵人聞風而逃。" },
+      { l: 12, cat: "字音", q: "「後翅」的「翅」注音是什麼？", opts: ["ㄔˋ", "ㄘˋ", "ㄓˋ", "ㄔ"], a: 0, ex: "「翅膀、後翅」讀作 ㄔˋ。" },
+      { l: 12, cat: "字形", q: "畫樹「□」的「□」巧非常高明。", opts: ["枝／技", "技／枝", "枝／枝", "技／技"], a: 0, ex: "樹枝是木字旁「枝」；技巧是提手旁「技」。" },
+      { l: 12, cat: "字形", q: "讓自己和景物相像，以「□」被天敵發現。", opts: ["兔", "免", "晚", "喚"], a: 1, ex: "「以免」少一點，不是兔子。" },
+      { l: 12, cat: "成語", q: "比喻「計畫周詳，有成功的把握」的成語是？", opts: ["無懈可擊", "勢均力敵", "胸有成竹", "打退堂鼓"], a: 2, ex: "「胸有成竹」：做事之前已有周詳計畫。" },
+      { l: 12, cat: "語文知識", q: "「運動前要先暖身，以免拉傷肌肉。」句中的「以免」後面通常接什麼？", opts: ["希望的好事", "不希望發生的事", "人物名稱", "地點名稱"], a: 1, ex: "「以免」後面表達不希望發生的事。" },
+      // 語文天地三
+      { l: "lang3", cat: "語文天地三", q: "單引號「 」裡面還要再引用時（如「魔『髮』哥哥」），要用什麼符號？", opts: ["雙引號『 』", "間隔號 ・", "夾注號（ ）", "書名號 《 》"], a: 0, ex: "單引號「 」裡面的引用使用雙引號『 』。" },
+      { l: "lang3", cat: "語文天地三", q: "外國人名（珍□古德）或原住民族名之間，要加上什麼標點符號？", opts: ["頓號 、", "間隔號 ・", "逗號 ，", "分號 ；"], a: 1, ex: "「・」是間隔號，用於人名與書名篇名之間。" },
+      { l: "lang3", cat: "語文天地三", q: "《語文天地三》的「聯想寫作」，作者看到「斑點」聯想到什麼？", opts: ["星星", "落葉", "雨滴", "石頭"], a: 0, ex: "圓點狀的斑點讓人聯想到星星，連成星座。" },
+      { l: "lang3", cat: "語文天地三", q: "哪一項「不是」《語文天地三》介紹的「如何寫人」三大法寶？", opts: ["外表與個性", "動作細節", "給人的感受", "重複抄寫整篇文章"], a: 3, ex: "寫人三大法寶：外表與個性、動作細節、給人的感受。" },
+      { l: "lang3", cat: "語文天地三", q: "媽媽說：「老師今天稱讚你寫的□最年輕的奶奶□很有創意！」□裡應該填什麼符號？", opts: ["單引號「 」", "雙引號『 』", "間隔號 ・", "夾注號（ ）"], a: 1, ex: "引號裡面還要再引用語詞或篇名時，要使用雙引號『 』。" },
+      { l: "lang3", cat: "語文天地三", q: "下列哪一個句子的「雙引號『 』」使用完全正確？", opts: ["『今天天氣真好！』", "大家都叫他「魔『髮』哥哥」。", "我的名字叫『小飛』。", "奶奶說：「你才是我『最珍貴的寶貝』呀！」"], a: 1, ex: "雙引號『 』必須包在單引號「 」裡面，不能單獨在最外層使用。" },
+      { l: "lang3", cat: "語文天地三", q: "寫出原住民族的名字「古歷來□阿密特」時，□中應該填哪一個符號？", opts: ["頓號 、", "間隔號 ・", "逗號 ，", "句號 。"], a: 1, ex: "原住民族姓名之間要使用間隔號「・」來區隔。" },
+      { l: "lang3", cat: "語文天地三", q: "要標示一本書的書名與裡面的篇名（如：西貢小子□上學），□中要用什麼符號？", opts: ["頓號 、", "間隔號 ・", "書名號 《 》", "問號 ？"], a: 1, ex: "間隔號「・」可以用來分出書名和篇名，如：西貢小子・上學。" },
+      { l: "lang3", cat: "語文天地三", q: "關於「間隔號 ・」的作用，下列哪一個說法「錯誤」？", opts: ["可以區隔外國人的名和姓", "可以區隔原住民族的名字", "可以分出書名和篇名", "可以用在句子結束的地方"], a: 3, ex: "句子結束要用句號「。」，間隔號「・」是用來區隔姓名或書名與篇名。" },
+      { l: "lang3", cat: "語文天地三", q: "在《穿白袍的醫生伯伯》中，作者看到醫生戴上「聽筒」，聯想到什麼？", opts: ["啄木鳥", "白雲", "蘋果", "太陽"], a: 0, ex: "從醫生治病的動作，聯想到為樹木治病的「啄木鳥」。" },
+      { l: "lang3", cat: "語文天地三", q: "「我是風，最喜歡四處旅行。」這句話是從風的哪一個特點聯想到「旅行」？", opts: ["顏色", "流動", "重量", "味道"], a: 1, ex: "從風到處「流動」的特點，可以聯想到四處「旅行」。" },
+      { l: "lang3", cat: "語文天地三", q: "下列哪一個句子運用了「聯想寫作」的技巧？", opts: ["我每天早上七點起床吃早餐。", "奶奶手背上的斑點，像天上一顆顆閃亮的星星。", "今天是星期五，明天放假。", "我的鉛筆盒裡有三枝鉛筆。"], a: 1, ex: "把「斑點」聯想成「星星」，能讓平凡的事物變得更生動有趣。" },
+      { l: "lang3", cat: "語文天地三", q: "「理髮師的笑聲好響亮，是一位十分開朗的哥哥。」這句話運用了「如何寫人」的哪一個技巧？", opts: ["外表與個性", "動作細節", "天氣變化", "時間順序"], a: 0, ex: "描寫聲音響亮與個性開朗，屬於「外表與個性」的描寫。" },
+      { l: "lang3", cat: "語文天地三", q: "「奶奶幫花除完蟲，轉身忙洗衣，做得快又好。」這句話屬於「如何寫人」的哪一個技巧？", opts: ["外表與個性", "動作細節", "給人的感受", "環境描寫"], a: 1, ex: "寫出除蟲、轉身、洗衣等一連串動作，屬於「動作細節」。" },
+      { l: "lang3", cat: "語文天地三", q: "「醫生伯伯抬起頭，從白雲裡露出陽光般溫暖的微笑。」這句話主要是在描寫什麼？", opts: ["動作細節", "身高體重", "家裡地址", "考試成績"], a: 0, ex: "「抬起頭、露出微笑」都是細膩的動作與神情細節。" },
+      { l: "lang3", cat: "語文天地三", q: "「在我心中，她充滿活力和創意，是全世界最年輕的奶奶！」這句話運用了「如何寫人」的哪一個技巧？", opts: ["外表與個性", "動作細節", "給人的感受", "標點符號"], a: 2, ex: "寫出作者對奶奶的看法與評價，屬於「給人的感受」。" },
+      { l: "lang3", cat: "語文天地三", q: "「每一次讓他剪完頭髮，心情一定會很好，所以大家都叫他『魔髮哥哥』。」這句話是透過什麼來讓讀者更認識哥哥？", opts: ["大家對他的評價與感受", "他的年齡", "他的衣服顏色", "理髮店的價格"], a: 0, ex: "加上自己或大家對他的感受與評價，能更清楚表達寫人的主要想法。" },
+      { l: "lang3", cat: "語文天地三", q: "在《語文天地三》中，雙引號『 』的形狀被比喻成什麼？", opts: ["兩塊積木上下夾", "兩顆圓圓的豆子", "兩隻小雨傘", "兩條長長的蛇"], a: 0, ex: "課本口訣：「話中有話還要說，兩塊積木上下夾」。" },
+      { l: "lang3", cat: "語文天地三", q: "寫出一個人的「興趣、專長」，屬於「如何寫人」三大法寶中的哪一項？", opts: ["外表與個性", "動作細節", "給人的感受", "背景故事"], a: 0, ex: "「外表與個性」包含外在特徵，以及內在的個性、興趣與專長。" },
+      { l: "lang3", cat: "語文天地三", q: "小華想在作文裡寫「媽媽」，下列哪一句最符合「動作細節」的描寫？", opts: ["媽媽是世界上最棒的人。", "媽媽有著長長的頭髮和溫柔的個性。", "媽媽低著頭，仔細地把破掉的衣服一針一線縫好。", "我覺得媽媽非常辛苦。"], a: 2, ex: "「低著頭、仔細地一針一線縫好」具體描寫了動作細節。" },
+      // 語文天地四
+      { l: "lang4", cat: "語文天地四", q: "《語文天地四》標點符號王國中，「（　）」和「——」都是哪一種符號？", opts: ["句號", "夾注號", "間隔號", "頓號"], a: 1, ex: "（　）與 —— 都是用來解釋或補充說明的夾注號。" },
+      { l: "lang4", cat: "語文天地四", q: "想要「解釋前面的話」，大多使用哪一種夾注號？", opts: ["（　）", "——", "『 』", "・"], a: 0, ex: "解釋前面的話大多使用圓括號（　）。" },
+      { l: "lang4", cat: "語文天地四", q: "想要「補充說明，且句子的意思不中斷」，大多使用哪一種夾注號？", opts: ["（　）", "——", "？", "！"], a: 1, ex: "補充說明且句意不中斷時大多使用破折號「——」。" },
+      { l: "lang4", cat: "語文天地四", q: "《語文天地四》把「用句子組成段落」比喻成玩什麼遊戲？", opts: ["積木堆高", "跳房子", "大富翁", "剪刀石頭布"], a: 0, ex: "先把語意完整的句子「積木」寫好，就能疊出精彩段落。" },
+      { l: "lang4", cat: "語文天地四", q: "閱讀時遇到不懂的語詞，六大閱讀策略不包含哪一項？", opts: ["部件、拆詞", "上下文推論、擴展語詞", "查資料、問他人", "全部跳過不看"], a: 3, ex: "六大策略：部件、拆詞、上下文推論、擴展語詞、查資料、問他人。" },
+      { l: "lang4", cat: "語文天地四", q: "在稿紙上書寫夾注號「——」（破折號）時，一共要占幾格？", opts: ["1 格", "2 格", "3 格", "4 格"], a: 1, ex: "破折號夾注號「——」在稿紙上要占兩格喔！" },
+      { l: "lang4", cat: "語文天地四", q: "句子「我是在田野和山林間神出鬼沒的石虎（雖然叫『虎』，但其實長得像貓）。」使用圓括號夾注號的目的是？", opts: ["解釋前面的話", "表示驚訝", "提出問題", "結束句子"], a: 0, ex: "圓括號（　）是用來「解釋前面的話」，讓讀者更清楚。" },
+      { l: "lang4", cat: "語文天地四", q: "句子「那個古董花瓶——一千年前的瓷器——是博物館的鎮館之寶。」使用破折號夾注號的目的是？", opts: ["補充說明且句意不中斷", "詢問別人", "分隔人名", "引用對話"], a: 0, ex: "破折號「——」用於補充說明，而且讓句子的意思不會中斷。" },
+      { l: "lang4", cat: "語文天地四", q: "把「我們昨天去玩。」擴寫成「我們昨天去海洋廣場玩，看到海，覺得很放鬆。」是增加了什麼細節？", opts: ["去哪裡玩與感受", "明天要吃什麼", "老師的名字", "功課有幾頁"], a: 0, ex: "加上地點（海洋廣場）、看到的景象（海）與感受（放鬆），句子就更豐富了。" },
+      { l: "lang4", cat: "語文天地四", q: "句子「海風吹拂臉龐，清涼又柔和，讓人感到十分放鬆。」主要讓讀者感受到什麼？", opts: ["「放鬆」的感受", "時間的長短", "海水的深度", "魚的數量"], a: 0, ex: "透過描寫海風的清涼柔和，帶出「讓人感到十分放鬆」的感受。" },
+      { l: "lang4", cat: "語文天地四", q: "《語文天地四》中，寫好一個完整的段落，應該像疊積木一樣，包含哪三個部分？", opts: ["地點、細節描述、感受", "開頭、中間亂寫、結束", "標題、頁碼、作者", "字數、筆畫、部首"], a: 0, ex: "先把「去哪裡」、「怎麼樣（細節）」和「感受」寫完整，就能疊出精彩的段落。" },
+      { l: "lang4", cat: "語文天地四", q: "「遇到不懂的語詞」六大閱讀策略中，第 1 步是先觀察什麼？", opts: ["部件", "查資料", "問他人", "擴展語詞"], a: 0, ex: "六大閱讀策略順序：1.部件 → 2.拆詞 → 3.上下文推論 → 4.擴展語詞 → 5.查資料 → 6.問他人。" },
+      { l: "lang4", cat: "語文天地四", q: "六大閱讀策略中，第 2 步「拆詞」的做法是什麼？", opts: ["把語詞拆成單字分別推測意思", "直接問旁邊的同學", "去圖書館借書", "把語詞擦掉"], a: 0, ex: "把不認識的語詞拆開成單字（例如「失誤」拆成過失＋錯誤），就能猜出詞義。" },
+      { l: "lang4", cat: "語文天地四", q: "六大閱讀策略中，第 3 步「上下文推論」是什麼意思？", opts: ["看句子前後的線索來猜詞義", "看插圖的顏色", "數一數總共有幾個字", "只看第一個字"], a: 0, ex: "從語詞前後的句子找線索，能幫助我們合理推測不懂的詞義。" },
+      { l: "lang4", cat: "語文天地四", q: "六大閱讀策略中，如果前 4 步（部件、拆詞、上下文推論、擴展語詞）都試過還是不懂，第 5 步可以怎麼做？", opts: ["查資料", "放棄不讀", "亂猜一個答案", "直接睡覺"], a: 0, ex: "自己推論不出來時，第 5 步是「查資料」（例如查字典或上網查），第 6 步是「問他人」。" },
+      { l: "lang4", cat: "語文天地四", q: "六大閱讀策略的最後一步（第 6 步）是什麼？", opts: ["問他人", "部件", "拆詞", "上下文推論"], a: 0, ex: "最後一步（第 6 步）是「問他人」，例如請教老師或家人。" },
+      { l: "lang4", cat: "語文天地四", q: "用六大閱讀策略推測出語詞的意思後，應該要怎麼做來確認對不對？", opts: ["放回句子中檢視是否通順", "不用檢查直接背起來", "抄寫十遍", "換成另一個完全不同的字"], a: 0, ex: "推測出意思後，要「放回句子中檢視」語意是否合理通順！" },
+      { l: "lang4", cat: "語文天地四", q: "下列哪一個是「六大閱讀策略」正確的順序？", opts: ["部件→拆詞→上下文推論→擴展語詞→查資料→問他人", "問他人→查資料→部件→拆詞→擴展語詞→上下文推論", "拆詞→查資料→問他人→部件→上下文推論→擴展語詞", "查資料→上下文推論→問他人→拆詞→部件→擴展語詞"], a: 0, ex: "正確順序是：1.部件 2.拆詞 3.上下文推論 4.擴展語詞 5.查資料 6.問他人。" },
+      { l: "lang4", cat: "語文天地四", q: "閱讀時，看到「擴展語詞」這個策略，它指的是什麼？", opts: ["找與這個字有關的其他已知語詞來推測", "把字寫得很大", "用橡皮擦把字擦掉", "把句子唸得很大聲"], a: 0, ex: "例如「擊退」不懂，可以擴展想到「後退、倒退」，找出共同意思「向後移動」。" },
+      { l: "lang4", cat: "語文天地四", q: "在《語文天地四》的範例中，「（　）」和「——」這兩種符號的作用，哪一句話形容得最貼切？", opts: ["都是用來把話說清楚的小幫手", "都是用來問問題的符號", "都是用來表示非常生氣", "都是用來寫出對話"], a: 0, ex: "夾注號（　）與 —— 就像兩根夾子，把補充解釋的內容打包起來，讓事情說明得更清楚！" }
+    ];
+
+    // ========== STATE ==========
+    let selected = new Set([7, 8, 9, 10, 11, 12, 'lang3', 'lang4']);
+    let curReading = 7, showHL = true;
+    let vocabPool = [], fcIndex = 0, reviewedCards = new Set();
+    let globalHints = true, itemHints = {}, sentDone = new Set();
+    let typoGlobalHints = true, typoItemHints = {}, typoFound = new Set(), typoDone = new Set();
+    let typoMisses = {}, typoMsg = {}, typoShake = {}, typoVal = {};
+    let punctAns = {};
+    let activeQuiz = [], qIdx = 0, qScore = 0, qLocked = false, bestScore = 0;
+
+    function getLessonNums() {
+      return [7, 8, 9, 10, 11, 12].filter(n => selected.has(n));
+    }
+
+    // ========== GLOBAL SELECTOR ==========
+    function toggleUnit(u) {
+      if (selected.has(u)) {
+        if (selected.size === 1) {
+          showToast('至少要保留一課或一篇語文天地喔！', false);
+          sfxBad();
+          return;
+        }
+        selected.delete(u);
+      } else {
+        selected.add(u);
+      }
+      sfxFlip();
+      syncAll();
+    }
+    function selectAllUnits() {
+      selected = new Set([7, 8, 9, 10, 11, 12, 'lang3', 'lang4']);
+      sfxOk();
+      syncAll();
+    }
+    function updateScopeUI() {
+      [7, 8, 9, 10, 11, 12].forEach(n => {
+        const b = document.getElementById('scope-' + n);
+        b.className = 'scope-btn' + (selected.has(n) ? ` active-${n}` : '');
+        b.textContent = (selected.has(n) ? '✓ ' : '') + `第${n}課`;
+      });
+      ['lang3', 'lang4'].forEach((k, i) => {
+        const b = document.getElementById('scope-' + k);
+        b.className = 'scope-btn' + (selected.has(k) ? ` active-${k}` : '');
+        b.textContent = (selected.has(k) ? '✓ ' : '') + (i === 0 ? '語文天地三' : '語文天地四');
+      });
+      document.getElementById('scope-all').className = 'scope-btn' + (selected.size === 8 ? ' active-all' : '');
+
+      const lc = getLessonNums().length;
+      const wc = (selected.has('lang3') ? 1 : 0) + (selected.has('lang4') ? 1 : 0);
+      const vc = VOCAB.filter(v => selected.has(v.l)).length;
+      const parts = [];
+      if (lc > 0) parts.push(`${lc} 課`);
+      if (wc > 0) parts.push(`語文天地 ${wc} 篇`);
+      document.getElementById('scope-summary').textContent = `已選 ${parts.join(' + ')} ｜ ${vc} 字`;
+    }
+
+    function syncAll() {
+      updateScopeUI();
+      renderHome();
+      renderReading();
+      refreshVocab();
+      renderSentences();
+      renderNotes();
+      renderLangWorld();
+      renderTypo();
+      startQuiz();
+      updateStats();
+    }
+
+    function updateStats() {
+      const sv = VOCAB.filter(v => selected.has(v.l));
+      const rev = sv.filter(v => reviewedCards.has(`${v.l}-${v.c}`)).length;
+      const sp = PATTERNS.filter(p => selected.has(p.l));
+      const sm = MAKE_SENTS.filter(m => selected.has(m.l));
+      const totalSent = sp.length + sm.length;
+      const doneSent = sp.filter(p => sentDone.has(p.id)).length + sm.filter(m => sentDone.has(m.id)).length;
+      const st = TYPO_ITEMS.filter(t => selected.has(t.l));
+      const doneTypo = st.filter(t => typoFound.has(t.id) || typoDone.has(t.id)).length;
+
+      document.getElementById('st-cards').textContent = rev;
+      document.getElementById('st-cards-total').textContent = sv.length;
+      document.getElementById('st-sent').textContent = doneSent;
+      document.getElementById('st-sent-total').textContent = totalSent;
+      document.getElementById('st-typo').textContent = doneTypo;
+      document.getElementById('st-typo-total').textContent = st.length;
+      document.getElementById('st-best').textContent = bestScore;
+
+      const pct = sv.length ? Math.round((rev / sv.length) * 100) : 0;
+      document.getElementById('st-pct').textContent = pct + '%';
+      document.getElementById('st-bar').style.width = pct + '%';
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========== 1. HOME ==========
+    function renderHome() {
+      const ls = getLessonNums();
+      const wrap = document.getElementById('home-cards');
+      if (!ls.length) {
+        wrap.innerHTML = `<div class="card card-teal" style="grid-column:1/-1;text-align:center;font-weight:800;color:var(--teal-dark);">目前僅選取語文天地，請點「🌏 語文天地」或「📝 小測驗」複習喔！</div>`;
+        return;
+      }
+      wrap.innerHTML = ls.map(n => {
+        const m = LESSONS[n];
+        return `
+          <div class="card card-${n}" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="badge badge-${n}">第 ${n} 課</span>
+                <span style="font-size:28px;">${m.emoji}</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">${m.short}</h3>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">${m.desc}</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn btn-${n}" onclick="curReading=${n};renderReading();switchTab('reading');">📖 讀課文</button>
+              <button class="btn btn-outline" onclick="switchTab('flash')">🃏 練閃卡</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ========== 2. READING ==========
+    function renderReading() {
+      const ls = getLessonNums();
+      if (!ls.length) {
+        document.getElementById('reading-subtabs').innerHTML = '';
+        document.getElementById('reading-body').innerHTML = `<div class="card card-teal" style="text-align:center;font-weight:800;color:var(--teal-dark);">請在上方加選第 7～12 課以閱讀課文喔！</div>`;
+        return;
+      }
+      if (!ls.includes(curReading)) curReading = ls[0];
+      document.getElementById('reading-subtabs').innerHTML = ls.map(n =>
+        `<button class="btn ${n === curReading ? 'btn-' + n : 'btn-outline'}" style="padding:6px 12px;font-size:12px;" onclick="curReading=${n};renderReading();">第 ${n} 課</button>`
+      ).join('');
+      const d = READING[curReading];
+      document.getElementById('reading-body').innerHTML = `
+        <div class="card card-${curReading}">
+          <h2 style="font-size:20px;font-weight:900;margin-bottom:12px;">${d.title}</h2>
+          <div id="rd-ps" class="${showHL ? '' : 'hide-hl'}">${d.ps.map(p => `<div class="reading-p">${p}</div>`).join('')}</div>
+          <div style="background:var(--blue-soft);border:2px solid #93C5FD;border-radius:14px;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:900;color:var(--blue-dark);margin-bottom:2px;">🎯 課文大意</div>
+            <div style="font-size:14px;font-weight:700;">${d.summary}</div>
+          </div>
+        </div>
+        <div class="card card-emerald">
+          <h3 style="font-size:17px;font-weight:900;margin-bottom:10px;">❓ 預習單問答（點擊看答案）</h3>
+          ${d.qa.map((item, i) => `
+            <div class="qa-item">
+              <button class="qa-q" onclick="document.getElementById('qa-a-${i}').classList.toggle('open');sfxFlip();">
+                <span>${item[0]}</span>
+                <span style="font-size:11px;color:var(--amber-dark);flex-shrink:0;">▼ 答案</span>
+              </button>
+              <div id="qa-a-${i}" class="qa-a">💡 ${item[1]}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+    function toggleHighlight() {
+      showHL = !showHL;
+      const el = document.getElementById('rd-ps');
+      if (el) el.classList.toggle('hide-hl', !showHL);
+      document.getElementById('hl-toggle').textContent = showHL ? '✨ 標記重點：開' : '✨ 標記重點：關';
+    }
+
+    // ========== 3. FLASHCARDS ==========
+    function refreshVocab() {
+      vocabPool = VOCAB.filter(v => selected.has(v.l));
+      fcIndex = 0;
+      document.getElementById('flash-count-label').textContent = `目前範圍共 ${vocabPool.length} 字`;
+      const empty = vocabPool.length === 0;
+      document.getElementById('vocab-empty').style.display = empty ? 'block' : 'none';
+      document.getElementById('vocab-card-view').style.display = empty ? 'none' : (document.getElementById('mode-card').classList.contains('active') ? 'block' : 'none');
+      document.getElementById('vocab-list-view').style.display = empty ? 'none' : (document.getElementById('mode-list').classList.contains('active') ? 'block' : 'none');
+      if (!empty) {
+        renderCharGrid();
+        renderVocabTable();
+        renderFlashcard();
+      }
+    }
+    function setVocabMode(mode) {
+      document.getElementById('mode-card').classList.toggle('active', mode === 'card');
+      document.getElementById('mode-list').classList.toggle('active', mode === 'list');
+      if (vocabPool.length > 0) {
+        document.getElementById('vocab-card-view').style.display = mode === 'card' ? 'block' : 'none';
+        document.getElementById('vocab-list-view').style.display = mode === 'list' ? 'block' : 'none';
+      }
+    }
+    function renderFlashcard() {
+      if (!vocabPool.length) return;
+      document.getElementById('flashcard').classList.remove('flipped');
+      const v = vocabPool[fcIndex];
+      const b = document.getElementById('fc-badge');
+      b.textContent = `第 ${v.l} 課`; b.className = `badge badge-${v.l}`;
+      document.getElementById('fc-idx').textContent = `${fcIndex + 1} / ${vocabPool.length}`;
+      document.getElementById('fc-char').textContent = v.c;
+      document.getElementById('fc-b-char').textContent = v.c;
+      document.getElementById('fc-zy').textContent = v.z;
+      document.getElementById('fc-rad').textContent = v.r;
+      document.getElementById('fc-str').textContent = v.s;
+      document.getElementById('fc-word').textContent = v.w;
+      document.getElementById('fc-ext').textContent = v.e;
+      document.querySelectorAll('.mini-char').forEach((el, i) => el.classList.toggle('active', i === fcIndex));
+    }
+    function renderCharGrid() {
+      document.getElementById('fc-grid').innerHTML = vocabPool.map((v, i) =>
+        `<button class="mini-char ${i === fcIndex ? 'active' : ''}" onclick="fcIndex=${i};renderFlashcard();sfxFlip();">${v.c}</button>`
+      ).join('');
+    }
+    function renderVocabTable() {
+      document.getElementById('vocab-tbody').innerHTML = vocabPool.map(v => `
+        <tr>
+          <td><span class="badge badge-${v.l}">L${v.l}</span></td>
+          <td class="td-char">${v.c}</td>
+          <td style="font-weight:800;color:var(--blue-dark);">${v.z}</td>
+          <td style="font-size:13px;font-weight:700;color:var(--muted);">${v.r}部 / ${v.s}畫</td>
+          <td style="font-weight:900;">${v.w}</td>
+          <td style="font-size:13px;color:#475569;">${v.e}</td>
+        </tr>`).join('');
+    }
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+      sfxFlip();
+      const v = vocabPool[fcIndex];
+      reviewedCards.add(`${v.l}-${v.c}`);
+      updateStats();
+    }
+    function nextCard() { fcIndex = (fcIndex + 1) % vocabPool.length; renderFlashcard(); sfxFlip(); }
+    function prevCard() { fcIndex = (fcIndex - 1 + vocabPool.length) % vocabPool.length; renderFlashcard(); sfxFlip(); }
+    function shuffleCards() { vocabPool.sort(() => Math.random() - 0.5); fcIndex = 0; renderCharGrid(); renderFlashcard(); showToast('已洗牌！', true); }
+
+    // ========== 4. SENTENCES ==========
+    function isHintOn(id) { return id in itemHints ? itemHints[id] : globalHints; }
+    function toggleGlobalHints() {
+      globalHints = !globalHints; itemHints = {};
+      document.getElementById('global-hint-btn').textContent = globalHints ? '💡 顯示提示：開' : '💡 顯示提示：關';
+      renderSentences();
+    }
+    function toggleItemHint(id) { itemHints[id] = !isHintOn(id); renderSentences(); }
+    function toggleSentDone(id) { if (sentDone.has(id)) sentDone.delete(id); else { sentDone.add(id); sfxOk(); } updateStats(); renderSentences(); }
+    function fillSent(id, txt) { const el = document.getElementById('inp-' + id); if (el) { el.value = txt; sfxFlip(); showToast('已填入備選答案！', true); } }
+    function clearAllSentences() {
+      document.querySelectorAll('.sent-input, .pattern-slot').forEach(el => el.value = '');
+      sentDone.clear(); updateStats(); showToast('已清空全部輸入框！', true);
+    }
+    function renderSentences() {
+      const ps = PATTERNS.filter(p => selected.has(p.l));
+      const ms = MAKE_SENTS.filter(m => selected.has(m.l));
+      const wrap = document.getElementById('sent-wrap');
+      if (!ps.length && !ms.length) {
+        wrap.innerHTML = `<div class="card card-teal" style="text-align:center;font-weight:800;color:var(--teal-dark);">請在上方加選第 7～12 課以練習造句喔！</div>`;
+        return;
+      }
+      let html = `<h3 style="font-size:16px;font-weight:900;margin:8px 0;">📌 照樣造句</h3>`;
+      html += ps.map(p => {
+        const hOn = isHintOn(p.id), done = sentDone.has(p.id);
+        const slots = p.parts.map((pt, i) => `<span>${pt}</span>` + (i < p.parts.length - 1 ? `<input class="pattern-slot" type="text" placeholder="自己想..." />` : '')).join('');
+        return `
+          <div class="card card-${p.l}">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="badge badge-${p.l}">第 ${p.l} 課</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="toggleItemHint('${p.id}')">${hOn ? '🙈 隱藏提示' : '💡 顯示提示'}</button>
+                <button class="btn ${done ? 'btn-emerald' : 'btn-outline'}" style="padding:4px 10px;font-size:12px;" onclick="toggleSentDone('${p.id}')">${done ? '✅ 已完成' : '☐ 我完成造句了'}</button>
+              </div>
+            </div>
+            ${hOn ? `<div class="hint-box" style="margin-bottom:8px;">句型：${p.title}<br>${p.hint}</div>` : ''}
+            <div class="pattern-row" style="margin-bottom:8px;">${slots}</div>
+            <input id="inp-${p.id}" class="sent-input" type="text" placeholder="保留空白，先自己想答案喔！" />
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline" style="padding:5px 12px;font-size:12px;" onclick="document.getElementById('bk-${p.id}').classList.toggle('open');sfxFlip();">👀 查看備選答案（2組）</button>
+              <div id="bk-${p.id}" class="backup-box">
+                ${p.backups.map((b, i) => `<div class="backup-row"><span><strong>${i + 1}.</strong> ${b}</span><button class="btn btn-emerald" style="padding:4px 10px;font-size:11px;flex-shrink:0;" onclick="fillSent('${p.id}','${b}')">填入</button></div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      html += `<h3 style="font-size:16px;font-weight:900;margin:16px 0 8px;">📝 語詞造句</h3>`;
+      html += ms.map(m => {
+        const hOn = isHintOn(m.id), done = sentDone.has(m.id);
+        return `
+          <div class="card card-${m.l}">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;"><span class="badge badge-${m.l}">第 ${m.l} 課</span><strong style="font-size:20px;font-weight:900;">${m.word}</strong></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="toggleItemHint('${m.id}')">${hOn ? '🙈 隱藏提示' : '💡 顯示提示'}</button>
+                <button class="btn ${done ? 'btn-emerald' : 'btn-outline'}" style="padding:4px 10px;font-size:12px;" onclick="toggleSentDone('${m.id}')">${done ? '✅ 已完成' : '☐ 我完成造句了'}</button>
+              </div>
+            </div>
+            ${hOn ? `<div class="hint-box" style="margin-bottom:8px;">💡 解釋：${m.hint}</div>` : ''}
+            <input id="inp-${m.id}" class="sent-input" type="text" placeholder="用「${m.word}」造一個完整的句子..." />
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline" style="padding:5px 12px;font-size:12px;" onclick="document.getElementById('bk-${m.id}').classList.toggle('open');sfxFlip();">👀 查看備選答案（2組）</button>
+              <div id="bk-${m.id}" class="backup-box">
+                ${m.backups.map((b, i) => `<div class="backup-row"><span><strong>${i + 1}.</strong> ${b}</span><button class="btn btn-emerald" style="padding:4px 10px;font-size:11px;flex-shrink:0;" onclick="fillSent('${m.id}','${b}')">填入</button></div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      wrap.innerHTML = html;
+    }
+
+    // ========== 5. 加油站 ==========
+    function simPair(c1, z1, w1, c2, z2, w2, tip1, tip2) {
+      return `
+        <div class="sim-grid">
+          <div class="sim-tile"><div class="sim-char">${c1}</div><div class="sim-zy">${z1}</div><div class="sim-word">${w1}</div>${tip1 ? `<div class="sim-tip">${tip1}</div>` : ''}</div>
+          <div class="sim-vs">VS</div>
+          <div class="sim-tile"><div class="sim-char">${c2}</div><div class="sim-zy">${z2}</div><div class="sim-word">${w2}</div>${tip2 ? `<div class="sim-tip">${tip2}</div>` : ''}</div>
+        </div>`;
+    }
+    function polyCard(c, rows) {
+      return `
+        <div class="poly-card">
+          <div class="poly-char">${c}</div>
+          <div class="poly-rows">${rows.map(r => `<div class="poly-row"><span class="zy-pill">${r[0]}</span><span class="poly-word">${r[1]}</span></div>`).join('')}</div>
+        </div>`;
+    }
+    function renderNotes() {
+      const wrap = document.getElementById('notes-wrap');
+      const ls = getLessonNums();
+      if (!ls.length) {
+        wrap.innerHTML = `<div class="card card-teal" style="text-align:center;font-weight:800;color:var(--teal-dark);">請在上方加選第 7～12 課以查看加油站重點喔！</div>`;
+        return;
+      }
+      let html = '';
+      if (selected.has(7)) {
+        html += `<div class="card card-7"><h2 style="font-size:19px;font-weight:900;color:var(--amber-dark);margin-bottom:12px;">第 7 課｜最年輕的奶奶</h2>
+          <div class="note-title">🔍 形近字</div>
+          ${simPair("斑","ㄅㄢ","斑馬線・斑點","班","ㄅㄢ","班長・班級")}
+          ${simPair("夾","ㄐㄧㄚˊ","皮夾・髮夾","來","ㄌㄞˊ","來我家・後來")}
+          <div class="note-title">🎵 一字多音</div>
+          ${polyCard("藏",[["ㄘㄤˊ","收藏・躲藏"],["ㄗㄤˋ","寶藏・藏族"]])}
+          ${polyCard("背",[["ㄅㄟˋ","背後・手背"],["ㄅㄟ","背包・背書包"]])}
+          <div class="note-title">✨ 認識形容詞</div>
+          <div class="pill-wrap" style="margin-bottom:8px;"><span class="badge badge-7">奶奶</span><span class="pill">時尚</span><span class="pill">靈活</span><span class="pill">生龍活虎</span><span class="pill">慈祥</span></div>
+          <div class="pill-wrap"><span class="badge badge-7">秋天</span><span class="pill">美好</span><span class="pill">涼爽</span><span class="pill">五顏六色</span><span class="pill">豐收</span></div>
+          <div class="note-title">✂️ 句子瘦身術</div>
+          <div class="ba-card"><span class="ba-tag">刪除動作細節</span><div class="ba-before">奶奶低著頭，瞇著眼，仔細剪出花樣，就像一位大藝術家。</div><div class="ba-after">→ 奶奶就像一位大藝術家。</div></div>
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">離鄉背井</div><div class="idiom-desc">離開故鄉，在外地生活。</div></div>
+            <div class="idiom-card"><div class="idiom-name">自命不凡</div><div class="idiom-desc">自以為聰明高傲，自以為是。</div></div>
+            <div class="idiom-card"><div class="idiom-name">笑裡藏刀</div><div class="idiom-desc">外貌和善，內心陰險狠毒。</div></div>
+            <div class="idiom-card"><div class="idiom-name">不學無術</div><div class="idiom-desc">沒有學問，也沒有才能技術。</div></div>
+          </div>
+        </div>`;
+      }
+      if (selected.has(8)) {
+        html += `<div class="card card-8"><h2 style="font-size:19px;font-weight:900;color:var(--blue-dark);margin-bottom:12px;">第 8 課｜魔「髮」哥哥</h2>
+          <div class="note-title">🔍 形近字</div>
+          ${simPair("魔","ㄇㄛˊ","魔法・魔力","麼","˙ㄇㄜ","怎麼・什麼")}
+          ${simPair("圍","ㄨㄟˊ","圍裙・圍巾","園","ㄩㄢˊ","花園・園丁")}
+          ${simPair("巾","ㄐㄧㄣ","紙巾・毛巾","布","ㄅㄨˋ","布偶・抹布")}
+          ${simPair("刀","ㄉㄠ","菜刀・剪刀","力","ㄌㄧˋ","力氣・用力")}
+          <div class="note-title">🎵 一字多音</div>
+          ${polyCard("曾",[["ㄘㄥˊ","曾經・未曾"],["ㄗㄥ","曾祖父（姓氏）"]])}
+          ${polyCard("數",[["ㄕㄨˇ","數數・數不清"],["ㄕㄨˋ","數學・全數"]])}
+          <div class="note-title">🏥 句子醫生</div>
+          <div class="ba-card"><span class="ba-tag">意思重複</span><div class="ba-before">下次再盡力努力就行了。</div><div class="ba-after">→ 留一個（盡力 或 努力）。</div></div>
+          <div class="ba-card"><span class="ba-tag">用錯語詞</span><div class="ba-before">哥哥的個性開心，總是笑容滿面。</div><div class="ba-after">→ 改成「開朗」。</div></div>
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">一視同仁</div><div class="idiom-desc">平等對待人，不分親疏厚薄。</div></div>
+            <div class="idiom-card"><div class="idiom-name">牛刀小試</div><div class="idiom-desc">先在小事上施展一下才能。</div></div>
+            <div class="idiom-card"><div class="idiom-name">當機立斷</div><div class="idiom-desc">掌握時機，立刻決斷。</div></div>
+            <div class="idiom-card"><div class="idiom-name">破鏡重圓</div><div class="idiom-desc">決裂後重新團圓和好。</div></div>
+          </div>
+        </div>`;
+      }
+      if (selected.has(9)) {
+        html += `<div class="card card-9"><h2 style="font-size:19px;font-weight:900;color:var(--pink-dark);margin-bottom:12px;">第 9 課｜穿白袍的醫生伯伯</h2>
+          <div class="note-title">🔍 載／戴／帶 三欄對齊</div>
+          <div class="tri-grid">
+            <div class="sim-tile"><div class="sim-char">載</div><div class="sim-zy">ㄗㄞˋ</div><div class="sim-word">載我去上學</div></div>
+            <div class="sim-tile"><div class="sim-char">戴</div><div class="sim-zy">ㄉㄞˋ</div><div class="sim-word">戴上安全帽</div></div>
+            <div class="sim-tile"><div class="sim-char">帶</div><div class="sim-zy">ㄉㄞˋ</div><div class="sim-word">帶著公事包</div></div>
+          </div>
+          ${simPair("袍","ㄆㄠˊ","白袍・睡袍","跑","ㄆㄠˇ","跑步・逃跑")}
+          <div class="note-title">🏥 句子醫生</div>
+          <div class="ba-card"><span class="ba-tag">語序不當</span><div class="ba-before">弟弟喜歡玩醫生扮演的遊戲。</div><div class="ba-after">→ 玩「扮演醫生」的遊戲。</div></div>
+          <div class="ba-card"><span class="ba-tag">不合情理</span><div class="ba-before">妹妹像蘋果那麼紅。</div><div class="ba-after">→ 妹妹「的臉」像蘋果那麼紅。</div></div>
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">披星戴月</div><div class="idiom-desc">早出晚歸，連夜辛勤工作。</div></div>
+            <div class="idiom-card"><div class="idiom-name">有備無患</div><div class="idiom-desc">事先準備，應付急需困難。</div></div>
+            <div class="idiom-card"><div class="idiom-name">溫故知新</div><div class="idiom-desc">複習舊知，領悟新的道理。</div></div>
+            <div class="idiom-card"><div class="idiom-name">對症下藥</div><div class="idiom-desc">針對問題做有效的處理。</div></div>
+          </div>
+        </div>`;
+      }
+      if (selected.has(10)) {
+        html += `<div class="card card-10"><h2 style="font-size:19px;font-weight:900;color:var(--purple-dark);margin-bottom:12px;">第 10 課｜唉呀！誤會大了</h2>
+          <div class="note-title">🔍 形近字</div>
+          ${simPair("總","ㄗㄨㄥˇ","總共・總是","腦","ㄋㄠˇ","腦袋・腦海","一撇是凶","兩撇是囟")}
+          ${simPair("友","ㄧㄡˇ","好友・友情","反","ㄈㄢˇ","相反・反對","一二筆交錯","一二筆相接")}
+          ${simPair("雪","ㄒㄩㄝˇ","雪人・下雪","電","ㄉㄧㄢˋ","充電・電視")}
+          ${simPair("根","ㄍㄣ","樹根・根本","跟","ㄍㄣ","跟隨・腳跟")}
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">雪中送炭</div><div class="idiom-desc">在別人危急時給予適時援助。</div></div>
+            <div class="idiom-card"><div class="idiom-name">腳踏實地</div><div class="idiom-desc">比喻做事踏實穩健。</div></div>
+            <div class="idiom-card"><div class="idiom-name">舉一反三</div><div class="idiom-desc">推知其他同類事情的道理。</div></div>
+            <div class="idiom-card"><div class="idiom-name">目瞪口呆</div><div class="idiom-desc">驚嚇或錯愕而神情呆滯。</div></div>
+          </div>
+        </div>`;
+      }
+      if (selected.has(11)) {
+        html += `<div class="card card-11"><h2 style="font-size:19px;font-weight:900;color:var(--teal-dark);margin-bottom:12px;">第 11 課｜石虎的告白</h2>
+          <div class="note-title">🔍 形近字</div>
+          ${simPair("虎","ㄏㄨˇ","老虎・石虎","處","ㄔㄨˇ","相處・處置")}
+          ${simPair("灣","ㄨㄢ","臺灣・港灣","彎","ㄨㄢ","轉彎・彎曲")}
+          ${simPair("祖","ㄗㄨˇ","祖先・祖父","租","ㄗㄨ","租金・房租")}
+          <div class="note-title">🎵 一字多音</div>
+          ${polyCard("占",[["ㄓㄢˋ","霸占・占上風"],["ㄓㄢ","占卜・占星"]])}
+          <div class="note-title">⚖️ 語詞比一比</div>
+          <div class="compare-grid">
+            <div class="compare-box"><strong>獨一無二 VS 無獨有偶</strong><div class="sim-tip">只有一個 VS 不止一個</div></div>
+            <div class="compare-box"><strong>獨來獨往 VS 三五成群</strong><div class="sim-tip">獨自行動 VS 聚集一群</div></div>
+          </div>
+          <div class="note-title">💬 四種句型</div>
+          <div class="ba-card">
+            <div style="font-size:13px;font-weight:800;margin-bottom:3px;"><span class="badge badge-11">陳述句</span> 說明事情（石虎是臺灣的原生貓科動物。）</div>
+            <div style="font-size:13px;font-weight:800;margin-bottom:3px;"><span class="badge badge-8">疑問句</span> 提出問題（……嗎？）</div>
+            <div style="font-size:13px;font-weight:800;margin-bottom:3px;"><span class="badge badge-7">祈使句</span> 提出請求（請守護……！）</div>
+            <div style="font-size:13px;font-weight:800;"><span class="badge badge-9">感嘆句</span> 表達強烈情感（哇！原來……）</div>
+          </div>
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">焦頭爛額</div><div class="idiom-desc">形容十分困苦又勞累。</div></div>
+            <div class="idiom-card"><div class="idiom-name">萬紫千紅</div><div class="idiom-desc">形容百花盛開、色彩絢麗。</div></div>
+            <div class="idiom-card"><div class="idiom-name">威風凜凜</div><div class="idiom-desc">氣勢很強，令人敬畏。</div></div>
+            <div class="idiom-card"><div class="idiom-name">觸類旁通</div><div class="idiom-desc">理解某事理而推知同類事理。</div></div>
+          </div>
+        </div>`;
+      }
+      if (selected.has(12)) {
+        html += `<div class="card card-12"><h2 style="font-size:19px;font-weight:900;color:#4338CA;margin-bottom:12px;">第 12 課｜昆蟲的保命妙招</h2>
+          <div class="note-title">🔍 形近字</div>
+          ${simPair("攻","ㄍㄨㄥ","進攻・攻擊","收","ㄕㄡ","收費・收留")}
+          ${simPair("敵","ㄉㄧˊ","仇敵・敵方","滴","ㄉㄧ","水滴・滴下")}
+          ${simPair("技","ㄐㄧˋ","技巧・演技","枝","ㄓ","樹枝・枝葉")}
+          <div class="note-title">📊 昆蟲保命妙招對照表</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>保命妙招</th><th>代表昆蟲</th><th>做法說明</th></tr></thead>
+              <tbody>
+                <tr><td style="font-weight:900;">在身上「作假」</td><td>小灰蝶</td><td>後翅斑點像眼睛，欺敵逃走</td></tr>
+                <tr><td style="font-weight:900;">隱身四周景物</td><td>竹節蟲</td><td>假裝成樹枝，捉迷藏高手</td></tr>
+                <tr><td style="font-weight:900;">用演技騙敵人</td><td>甲蟲、毛毛蟲</td><td>一動不動或裝死向下掉落</td></tr>
+                <tr><td style="font-weight:900;">擊退敵人</td><td>椿象</td><td>放難聞氣體，聞風而逃</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-title">📜 重點成語</div>
+          <div class="idiom-list">
+            <div class="idiom-card"><div class="idiom-name">無懈可擊</div><div class="idiom-desc">非常嚴密，沒有缺點可挑剔。</div></div>
+            <div class="idiom-card"><div class="idiom-name">勢均力敵</div><div class="idiom-desc">雙方力量相當，不分上下。</div></div>
+            <div class="idiom-card"><div class="idiom-name">胸有成竹</div><div class="idiom-desc">計畫周詳，有成功的把握。</div></div>
+            <div class="idiom-card"><div class="idiom-name">打退堂鼓</div><div class="idiom-desc">比喻做事中途退縮、放棄。</div></div>
+          </div>
+        </div>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    // ========== 6. 語文天地 ==========
+    function pickPunct(id, val) {
+      punctAns[id] = val;
+      const item = PUNCT_CHECKS.find(x => x.id === id);
+      if (item && val === item.ans) sfxOk(); else sfxBad();
+      renderLangWorld();
+    }
+    function renderLangWorld() {
+      const wrap = document.getElementById('lang-wrap');
+      const s3 = selected.has('lang3'), s4 = selected.has('lang4');
+      let html = '';
+      if (!s3 && !s4) {
+        wrap.innerHTML = `<div class="card card-amber" style="text-align:center;font-weight:800;color:var(--amber-dark);">請在上方勾選「語文天地三」或「語文天地四」即可顯示重點與標點挑戰！</div>`;
+        return;
+      }
+      if (s3) {
+        html += `<div class="card" style="border-color:#FDBA74;">
+          <h2 style="font-size:20px;font-weight:900;color:var(--orange);margin-bottom:12px;">📙 語文天地三（搭配第 7～9 課）</h2>
+          <div class="note-title">📌 標點符號王國</div>
+          <div class="punct-grid"><div class="punct-sym">『 』</div><div><div style="font-size:16px;font-weight:900;color:var(--teal-dark);">雙引號</div><div style="font-size:13px;font-weight:700;">用在單引號「 」裡面的引用。<br>例：大家都叫他「魔『髮』哥哥」。</div></div></div>
+          <div class="punct-grid"><div class="punct-sym">・</div><div><div style="font-size:16px;font-weight:900;color:var(--teal-dark);">間隔號</div><div style="font-size:13px;font-weight:700;">區隔外國人名、原住民族名、書名與篇名。<br>例：珍・古德、古歷來・阿密特。</div></div></div>
+          <div class="note-title">💭 聯想寫作</div>
+          <div class="compare-grid">
+            <div class="compare-box"><strong>斑點 → 星星</strong><div class="sim-tip">連出奇特星座</div></div>
+            <div class="compare-box"><strong>聽筒 → 啄木鳥</strong><div class="sim-tip">準備為樹抓蟲</div></div>
+          </div>
+          <div class="note-title">🧑 如何寫人（三大法寶）</div>
+          <div class="pill-wrap"><span class="pill">1. 外表與個性</span><span class="pill">2. 動作細節</span><span class="pill">3. 給人的感受</span></div>
+        </div>`;
+      }
+      if (s4) {
+        html += `<div class="card card-11">
+          <h2 style="font-size:20px;font-weight:900;color:var(--teal-dark);margin-bottom:12px;">📗 語文天地四（搭配第 10～12 課）</h2>
+          <div class="note-title">📌 標點符號王國──夾注號</div>
+          <div class="punct-grid"><div class="punct-sym" style="font-size:26px;">（　）</div><div><div style="font-size:16px;font-weight:900;color:var(--teal-dark);">解釋前面的話</div><div style="font-size:13px;font-weight:700;">例：石虎（雖然叫「虎」，但長得像貓）。</div></div></div>
+          <div class="punct-grid"><div class="punct-sym" style="font-size:26px;">——</div><div><div style="font-size:16px;font-weight:900;color:var(--teal-dark);">補充說明・句意不中斷</div><div style="font-size:13px;font-weight:700;">例：古董花瓶——一千年前的瓷器——是鎮館之寶。</div></div></div>
+          <div class="note-title">🧱 用句子組段落</div>
+          <div class="ba-card" style="background:#EEF2FF;border-color:#C7D2FE;"><div style="font-size:14px;font-weight:800;color:#3730A3;">像玩「積木堆高」一樣，先寫好語意完整的句子，再加入細節與感受，疊出精彩豐富的段落。</div></div>
+          <div class="note-title">🧭 六大閱讀策略</div>
+          <div class="strategy-grid">
+            <div class="strategy-tile"><div class="strategy-num">1</div><div style="font-weight:900;">部件</div></div>
+            <div class="strategy-tile"><div class="strategy-num">2</div><div style="font-weight:900;">拆詞</div></div>
+            <div class="strategy-tile"><div class="strategy-num">3</div><div style="font-weight:900;">上下文推論</div></div>
+            <div class="strategy-tile"><div class="strategy-num">4</div><div style="font-weight:900;">擴展語詞</div></div>
+            <div class="strategy-tile"><div class="strategy-num">5</div><div style="font-weight:900;">查資料</div></div>
+            <div class="strategy-tile"><div class="strategy-num">6</div><div style="font-weight:900;">問他人</div></div>
+          </div>
+        </div>`;
+      }
+      const checks = PUNCT_CHECKS.filter(c => selected.has(c.u));
+      html += `<div class="card card-emerald"><h3 style="font-size:18px;font-weight:900;color:var(--emerald-dark);margin-bottom:10px;">🎯 標點符號小挑戰</h3>
+        ${checks.map((c, i) => {
+          const picked = punctAns[c.id], ok = picked === c.ans;
+          return `<div class="ba-card" style="background:#F8FAFC;">
+            <div style="font-size:15px;font-weight:800;">${i + 1}. ${c.q}</div>
+            <div class="punct-choice-row">${c.opts.map(o => `<button class="punct-choice-btn ${picked === o ? (o === c.ans ? 'ok' : 'no') : ''}" onclick="pickPunct('${c.id}','${o}')">${o}</button>`).join('')}</div>
+            ${picked ? `<div style="margin-top:8px;font-size:13px;font-weight:800;color:${ok ? 'var(--emerald-dark)' : 'var(--pink-dark)'};">${ok ? '⭕ 答對了！' : '❌ 再試試看！'} ${c.ex}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+      wrap.innerHTML = html;
+    }
+
+    // ========== 7. 改錯字 ==========
+    const PUNCT_SET = new Set(['，','。','、','？','！','；','：','「','」','『','』','（','）',' ']);
+    function typoTarget(t) { return typeof t.pos === 'number' ? t.pos : t.sent.indexOf(t.wrong); }
+    function isTypoHint(id) { return id in typoItemHints ? typoItemHints[id] : typoGlobalHints; }
+    function toggleTypoGlobalHints() {
+      typoGlobalHints = !typoGlobalHints; typoItemHints = {};
+      document.getElementById('typo-hint-btn').textContent = typoGlobalHints ? '💡 提示：開' : '💡 提示：關';
+      renderTypo();
+    }
+    function toggleTypoHint(id) { typoItemHints[id] = !isTypoHint(id); renderTypo(); }
+    function clearAllTypos() {
+      typoFound.clear(); typoDone.clear(); typoMisses = {}; typoMsg = {}; typoVal = {}; typoShake = {};
+      renderTypo(); updateStats(); showToast('已全部重玩！', true);
+    }
+    function clickTypo(id, pos) {
+      const t = TYPO_ITEMS.find(x => x.id === id);
+      if (!t || typoFound.has(id)) return;
+      if (pos === typoTarget(t)) {
+        typoFound.add(id); typoMsg[id] = ''; sfxOk();
+        showToast(`找到了！「${t.wrong}」→「${t.right}」`, true);
+      } else {
+        if (!typoMisses[id]) typoMisses[id] = [];
+        if (!typoMisses[id].includes(pos)) typoMisses[id].push(pos);
+        typoMsg[id] = `「${t.sent[pos]}」沒有錯喔，再讀一遍找找看！`;
+        typoShake[id] = pos; tone(290, 'sine', 0.08);
+        setTimeout(() => { delete typoShake[id]; }, 320);
+      }
+      renderTypo(); updateStats();
+    }
+    function revealTypo(id) { typoFound.add(id); typoMsg[id] = ''; sfxFlip(); renderTypo(); updateStats(); }
+    function toggleTypoDone(id) { if (typoDone.has(id)) typoDone.delete(id); else { typoDone.add(id); sfxOk(); } renderTypo(); updateStats(); }
+    function renderTypo() {
+      const list = TYPO_ITEMS.filter(t => selected.has(t.l));
+      const foundCnt = list.filter(t => typoFound.has(t.id) || typoDone.has(t.id)).length;
+      document.getElementById('typo-badge').textContent = `已找到：${foundCnt} / ${list.length}`;
+      const wrap = document.getElementById('typo-wrap');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card card-teal" style="text-align:center;font-weight:800;color:var(--teal-dark);">請在上方加選第 7～12 課以練習改錯字喔！</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((t, idx) => {
+        const found = typoFound.has(t.id), done = typoDone.has(t.id), hOn = isTypoHint(t.id);
+        const misses = typoMisses[t.id] || [], target = typoTarget(t);
+        const tiles = Array.from(t.sent).map((ch, pos) => {
+          if (PUNCT_SET.has(ch)) return `<span class="typo-punct">${ch}</span>`;
+          let cls = 'typo-tile';
+          if (found && pos === target) cls += ' is-found';
+          else if (misses.includes(pos)) cls += ' is-miss';
+          if (typoShake[t.id] === pos) cls += ' shake';
+          return `<button type="button" class="${cls}" ${found ? 'disabled' : ''} onclick="clickTypo('${t.id}',${pos})">${ch}</button>`;
+        }).join('');
+        return `<div class="card card-${t.l}">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:6px;"><span class="badge badge-${t.l}">第 ${t.l} 課</span><span style="font-size:12px;font-weight:900;color:var(--muted);">第 ${idx + 1} 題</span></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="toggleTypoHint('${t.id}')">${hOn ? '🙈 隱提示' : '💡 提示'}</button>
+              <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="revealTypo('${t.id}')">👀 看答案</button>
+            </div>
+          </div>
+          <div class="typo-sent">${tiles}</div>
+          ${hOn && !found ? `<div class="hint-box">💡 ${t.hint}</div>` : ''}
+          ${!found && typoMsg[t.id] ? `<div class="typo-fb">🟠 ${typoMsg[t.id]}</div>` : ''}
+          ${found ? `<div class="typo-correct">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:900;color:#065F46;">
+              <span>✅ 錯字</span><span class="typo-pill-w">${t.wrong}</span><span>→ 正確字</span><span class="typo-pill-r">${t.right}</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--emerald-dark);margin-top:4px;">💡 說明：${t.hint}</div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <span style="font-size:13px;font-weight:800;color:#065F46;">練習寫：</span>
+              <input class="typo-inp" type="text" maxlength="2" value="${typoVal[t.id] || ''}" oninput="typoVal['${t.id}']=this.value" placeholder="${t.right}" />
+              <button class="btn ${done ? 'btn-emerald' : 'btn-outline'}" style="padding:5px 12px;font-size:12px;" onclick="toggleTypoDone('${t.id}')">${done ? '✅ 已完成' : '☐ 記起來了'}</button>
+            </div>
+          </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // ========== 8. QUIZ ==========
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function startQuiz() {
+      const pool = QUIZ_BANK.filter(q => selected.has(q.l));
+      activeQuiz = shuffleArr(pool).slice(0, 10).map(item => {
+        const opts = shuffleArr(item.opts.map((t, i) => ({ t, ok: i === item.a })));
+        return { l: item.l, cat: item.cat, q: item.q, opts: opts.map(x => x.t), a: opts.findIndex(x => x.ok), ex: item.ex };
+      });
+      qIdx = 0; qScore = 0; qLocked = false;
+      document.getElementById('quiz-pool-badge').textContent = `題庫：${pool.length} 題 ｜ 隨機抽 ${activeQuiz.length} 題`;
+      document.getElementById('quiz-active').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      renderQuiz();
+    }
+    function renderQuiz() {
+      qLocked = false;
+      const item = activeQuiz[qIdx];
+      document.getElementById('quiz-badge').textContent = `第 ${qIdx + 1} / ${activeQuiz.length} 題`;
+      document.getElementById('quiz-score').textContent = qScore;
+      document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / activeQuiz.length) * 100}%`;
+      const pill = document.getElementById('quiz-unit-pill');
+      if (item.l === 'lang3') { pill.textContent = '語文天地三'; pill.className = 'badge badge-lang3'; }
+      else if (item.l === 'lang4') { pill.textContent = '語文天地四'; pill.className = 'badge badge-lang4'; }
+      else { pill.textContent = `第 ${item.l} 課`; pill.className = `badge badge-${item.l}`; }
+      document.getElementById('quiz-cat-pill').textContent = item.cat;
+      document.getElementById('quiz-q').textContent = item.q;
+      document.getElementById('quiz-fb').style.display = 'none';
+      document.getElementById('quiz-next').style.display = 'none';
+      document.getElementById('quiz-opts').innerHTML = item.opts.map((o, i) =>
+        `<button class="quiz-opt" id="qo-${i}" onclick="pickOpt(${i})"><span class="opt-letter">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`
+      ).join('');
+    }
+    function pickOpt(i) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = activeQuiz[qIdx];
+      document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+      const fb = document.getElementById('quiz-fb');
+      if (i === item.a) {
+        sfxOk();
+        qScore += Math.round(100 / activeQuiz.length);
+        if (qIdx === activeQuiz.length - 1 && qScore >= 96) qScore = 100;
+        document.getElementById('quiz-score').textContent = qScore;
+        document.getElementById('qo-' + i).classList.add('correct');
+        fb.style.background = 'var(--emerald-soft)'; fb.style.borderColor = 'var(--emerald)'; fb.style.color = 'var(--emerald-dark)';
+        document.getElementById('quiz-fb-title').textContent = '⭕ 答對了！你真棒！';
+      } else {
+        sfxBad();
+        document.getElementById('qo-' + i).classList.add('wrong', 'shake');
+        document.getElementById('qo-' + item.a).classList.add('correct');
+        fb.style.background = 'var(--pink-soft)'; fb.style.borderColor = 'var(--pink)'; fb.style.color = 'var(--pink-dark)';
+        document.getElementById('quiz-fb-title').textContent = '❌ 再加油喔！';
+      }
+      document.getElementById('quiz-fb-desc').textContent = '💡 解析：' + item.ex;
+      fb.style.display = 'block';
+      const nxt = document.getElementById('quiz-next');
+      nxt.textContent = qIdx === activeQuiz.length - 1 ? '查看總分 🏆' : '下一題 →';
+      nxt.style.display = 'block';
+    }
+    function nextQuestion() {
+      if (qIdx < activeQuiz.length - 1) { qIdx++; renderQuiz(); }
+      else {
+        document.getElementById('quiz-active').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        document.getElementById('res-score').textContent = qScore;
+        if (qScore > bestScore) { bestScore = qScore; updateStats(); }
+        document.getElementById('res-emoji').textContent = qScore === 100 ? '🏆' : (qScore >= 80 ? '🎉' : '💪');
+        document.getElementById('res-msg').textContent = qScore === 100 ? '滿分太強啦！你是國語小達人！' : (qScore >= 80 ? '很棒喔！幾乎都答對了！' : '再翻翻課文與加油站，下次一定更高分！');
+        sfxOk();
+      }
+    }
+
+    window.onload = function () {
+      syncAll();
+    };
+  </script>
+</body>
+</html>
