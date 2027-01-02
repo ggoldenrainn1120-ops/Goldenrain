@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南一版・三年級上學期 國語科 字音字形與多音字測驗</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 載入 html2pdf.js 用於一鍵產生 PDF 檔案 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        /* 護眼淡綠色系背景與易讀字體 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f4f9f4;
+            color: #2d3748;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 填空槽樣式 */
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 3.1rem;
+            height: 2.5rem;
+            padding: 0 0.45rem;
+            margin: 0 0.15rem;
+            border-bottom: 3px solid #38a169;
+            background-color: #ffffff;
+            border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .blank-slot.active-slot {
+            background-color: #ebf8ff;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.28);
+        }
+
+        .blank-slot.correct {
+            background-color: #f0fff4;
+            border-color: #38a169;
+            color: #22543d;
+        }
+
+        .blank-slot.incorrect {
+            background-color: #fff5f5;
+            border-color: #e53e3e;
+            color: #9b2c2c;
+            text-decoration: line-through;
+        }
+
+        /* 選項按鈕點擊回饋 */
+        .choice-btn {
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+        .choice-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 列印樣式優化：三欄式 A4 考卷排版 */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 12pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #quizContainer {
+                display: block !important;
+                column-count: 3 !important;
+                column-gap: 0.75rem !important;
+                column-rule: 1px solid #000000 !important;
+            }
+            .question-card {
+                display: inline-block !important;
+                width: 100% !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+                border: 1px solid #000000 !important;
+                border-radius: 0 !important;
+                padding: 0.45rem !important;
+                margin-bottom: 0.6rem !important;
+                background-color: #ffffff !important;
+            }
+            .question-card .choice-btn {
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding: 0 0.15rem !important;
+                font-size: 11.5pt !important;
+                color: #000000 !important;
+            }
+            .blank-slot {
+                border-bottom: 1.5px solid #000000 !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
+                min-width: 2.2rem !important;
+                height: 1.4rem !important;
+                color: #000000 !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部標題區 -->
+    <header class="bg-emerald-600 text-white shadow-md no-print">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+                <span class="inline-block bg-emerald-800 text-emerald-100 text-xs font-bold px-2.5 py-1 rounded-full mb-1">南一版・三年級上學期</span>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-wide">國語科 字音字形與多音字測驗</h1>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <!-- 一鍵下載 PDF (紅色) -->
+                <button id="downloadPdfBtn" type="button" class="bg-rose-500 hover:bg-rose-400 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 text-sm sm:text-base transition cursor-pointer shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>一鍵下載 PDF</span>
+                </button>
+                <!-- 下載考卷 HTML (黃色) -->
+                <button id="downloadHtmlBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 text-sm sm:text-base transition cursor-pointer shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    下載考卷 (HTML)
+                </button>
+                <!-- 列印 / 存PDF (綠色) -->
+                <button id="printBtn" type="button" class="bg-emerald-500 hover:bg-emerald-400 border border-emerald-300 text-white font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 text-sm sm:text-base transition cursor-pointer shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    列印 / 存PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- 控制面板 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 sm:p-5 mb-6 no-print">
+            <div class="flex flex-col gap-4">
+                <!-- 課次篩選按鈕 -->
+                <div class="flex flex-col gap-2">
+                    <span class="text-sm font-bold text-emerald-800 flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                        </svg>
+                        選擇測驗範圍：
+                    </span>
+                    <div id="lessonFilters" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- 題組數量與功能按鈕 -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-emerald-50">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="flex items-center gap-1.5 text-sm font-bold text-emerald-800">
+                            測驗組數：
+                            <select id="groupCountSelect" class="bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+                                <option value="all">全部題組</option>
+                                <option value="5">5 組</option>
+                                <option value="10">10 組</option>
+                                <option value="15">15 組</option>
+                                <option value="20">20 組</option>
+                            </select>
+                        </label>
+                        <label class="flex items-center gap-1.5 text-sm font-bold text-emerald-800">
+                            每組題數：
+                            <select id="itemsPerGroupSelect" class="bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+                                <option value="all">全部題目</option>
+                                <option value="1">1 題</option>
+                                <option value="2">2 題</option>
+                                <option value="3">3 題</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="shuffleBtn" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 text-sm sm:text-base transition cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            隨機打亂順序
+                        </button>
+                        <button id="resetBtn" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 text-sm sm:text-base transition cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            重寫本頁
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作說明與即時進度 -->
+            <div class="mt-4 pt-3 border-t border-emerald-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-600">
+                <p>💡 <strong>作答方式：</strong>點擊下方的字群按鈕【 】即可填入目前選取的空格（再次點擊已填空格可清除）。</p>
+                <div class="font-bold text-emerald-700 whitespace-nowrap" id="progressText">已完成：0 / 0 題</div>
+            </div>
+        </section>
+
+        <!-- 列印專用考卷抬頭 -->
+        <div class="hidden print:block mb-5 text-center border-b-2 border-black pb-3">
+            <h1 class="text-2xl font-bold mb-2">南一版・三年級上學期 國語科【字音字形與多音字複習測驗】</h1>
+            <div class="flex justify-center gap-8 text-base mt-2">
+                <span>____ 年 ____ 班 ____ 號</span>
+                <span>姓名：______________</span>
+                <span>得分：________</span>
+            </div>
+        </div>
+
+        <!-- 成績結算橫幅 -->
+        <section id="resultBanner" class="hidden mb-6 rounded-2xl p-6 text-center shadow-md border-2 transition-all">
+            <div class="text-5xl mb-2" id="resultEmoji">🎉</div>
+            <h2 class="text-2xl sm:text-3xl font-black mb-1" id="resultTitle">測驗完成！</h2>
+            <p class="text-lg sm:text-xl font-bold mb-4" id="resultScore">得分：100 分（答對 0 / 0 題）</p>
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+                <button id="retryWrongBtn" type="button" class="hidden bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer">
+                    只練習答錯的題目
+                </button>
+                <button id="retryAllBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer">
+                    再測驗一次
+                </button>
+            </div>
+        </section>
+
+        <!-- 題目卡片容器 -->
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+
+        <!-- 底部提交按鈕 -->
+        <div class="mt-8 mb-12 flex flex-col items-center justify-center no-print">
+            <button id="submitBtn" type="button" class="w-full sm:w-auto min-w-[260px] bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-black py-4 px-10 rounded-2xl shadow-lg hover:shadow-xl transition transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                提交批改看成績
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-emerald-900 text-emerald-100 py-4 text-center text-sm no-print">
+        <p>南一版・三年級上學期 國語科 字音字形與多音字測驗 • 護眼互動學習版</p>
+    </footer>
+
+    <!-- 自訂提示訊息框 (取代 alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-lg font-bold text-sm sm:text-base opacity-0 pointer-events-none transition-opacity duration-300 z-50 no-print">
+        提示訊息
+    </div>
+
+    <!-- 列印提示彈窗 -->
+    <div id="printModal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 hidden no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-100">
+            <div class="flex items-center gap-2 text-emerald-700 mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="text-xl font-black">列印 / 另存 PDF 提示</h3>
+            </div>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                若預覽視窗阻擋了直接列印，您可以選擇以下方式：
+            </p>
+            <ul class="text-sm sm:text-base text-slate-700 space-y-2 mb-5 bg-emerald-50 p-3.5 rounded-xl border border-emerald-100">
+                <li><strong>方法 1：</strong>按下鍵盤 <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">Ctrl + P</kbd>（Mac 為 <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">Cmd + P</kbd>）。</li>
+                <li><strong>方法 2：</strong>點擊<strong>「一鍵下載 PDF」</strong>直接存檔。</li>
+                <li><strong>方法 3：</strong>點擊<strong>「下載考卷 (HTML)」</strong>用手機／電腦瀏覽器打開後列印，內含獨立解答頁。</li>
+            </ul>
+            <div class="flex flex-wrap justify-end gap-2">
+                <button id="modalDownloadBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+                    下載考卷 (HTML)
+                </button>
+                <button id="closePrintModalBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+                    我知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 完整題庫：南一版三上 第 7 課至第 12 課（形近字與多音字）
+         */
+        const QUESTION_BANK = [
+            // ===== 第7課〈最年輕的奶奶〉 =====
+            {
+                id: 'l7-1', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'shape',
+                groupTitle: '班、斑', options: ['班', '斑'],
+                items: [
+                    { text: '{0}級', answers: ['班'], hint: '學校的教學團體稱為「班級」。' },
+                    { text: '{0}白', answers: ['斑'], hint: '花白雜色，如「斑白」。' },
+                    { text: '{0}點', answers: ['斑'], hint: '物體表面的雜色小點。' },
+                    { text: '{0}長', answers: ['班'], hint: '班級的領導人稱為「班長」。' }
+                ]
+            },
+            {
+                id: 'l7-2', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'shape',
+                groupTitle: '來、夾', options: ['來', '夾'],
+                items: [
+                    { text: '{0}日方長', answers: ['來'], hint: '比喻未來的日子還很長。' },
+                    { text: '皮{0}', answers: ['夾'], hint: '裝鈔票與證件的小袋子。' },
+                    { text: '進{0}', answers: ['來'], hint: '由外向內移動。' },
+                    { text: '原{0}', answers: ['來'], hint: '原本、起初的意思。' }
+                ]
+            },
+            {
+                id: 'l7-3', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'shape',
+                groupTitle: '陶、淘', options: ['陶', '淘'],
+                items: [
+                    { text: '{0}俑', answers: ['陶'], hint: '用陶土製成的偶人。' },
+                    { text: '{0}氣', answers: ['淘'], hint: '頑皮、愛搗蛋。' },
+                    { text: '{0}金', answers: ['淘'], hint: '沖洗砂礫篩選金子。' },
+                    { text: '{0}醉', answers: ['陶'], hint: '沉浸在美好的感受中。' }
+                ]
+            },
+            {
+                id: 'l7-4', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'shape',
+                groupTitle: '摺、習', options: ['摺', '習'],
+                items: [
+                    { text: '{0}紙', answers: ['摺'], hint: '「手」部，用手把紙折起來。' },
+                    { text: '複{0}', answers: ['習'], hint: '重複練習學過的內容。' },
+                    { text: '{0}疊', answers: ['摺'], hint: '將物體彎折重疊。' },
+                    { text: '{0}俗', answers: ['習'], hint: '長期形成的風俗習慣。' }
+                ]
+            },
+            {
+                id: 'l7-5', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'sound',
+                groupTitle: '創（ㄔㄨㄤˋ）、創（ㄔㄨㄤ）', options: ['ㄔㄨㄤˋ', 'ㄔㄨㄤ'],
+                items: [
+                    { text: '{0}意', answers: ['ㄔㄨㄤˋ'], hint: '獨創的想法，讀「ㄔㄨㄤˋ」。' },
+                    { text: '{0}傷', answers: ['ㄔㄨㄤ'], hint: '傷口、傷痕，讀「ㄔㄨㄤ」。' },
+                    { text: '首{0}', answers: ['ㄔㄨㄤˋ'], hint: '首先開創，讀「ㄔㄨㄤˋ」。' }
+                ]
+            },
+            {
+                id: 'l7-6', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'sound',
+                groupTitle: '背（ㄅㄟˋ）、背（ㄅㄟ）', options: ['ㄅㄟˋ', 'ㄅㄟ'],
+                items: [
+                    { text: '{0}叛', answers: ['ㄅㄟˋ'], hint: '違背、叛離，讀「ㄅㄟˋ」。' },
+                    { text: '{0}負', answers: ['ㄅㄟ'], hint: '用背部承擔負荷，讀「ㄅㄟ」。' },
+                    { text: '{0}包', answers: ['ㄅㄟ'], hint: '背在背上的袋子，讀「ㄅㄟ」。' },
+                    { text: '刀{0}', answers: ['ㄅㄟˋ'], hint: '物體的反面，讀「ㄅㄟˋ」。' }
+                ]
+            },
+            {
+                id: 'l7-7', lesson: '第7課', lessonTitle: '第7課〈最年輕的奶奶〉', type: 'sound',
+                groupTitle: '藏（ㄘㄤˊ）、藏（ㄗㄤˋ）', options: ['ㄘㄤˊ', 'ㄗㄤˋ'],
+                items: [
+                    { text: '{0}私', answers: ['ㄘㄤˊ'], hint: '隱藏起來留給自己，讀「ㄘㄤˊ」。' },
+                    { text: '寶{0}', answers: ['ㄗㄤˋ'], hint: '珍藏的貴重物品，讀「ㄗㄤˋ」。' },
+                    { text: '躲{0}', answers: ['ㄘㄤˊ'], hint: '躲起來不被發現，讀「ㄘㄤˊ」。' }
+                ]
+            },
+
+            // ===== 第8課〈魔「髮」哥哥〉 =====
+            {
+                id: 'l8-1', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'shape',
+                groupTitle: '通、痛、桶、勇、俑、蛹', options: ['通', '痛', '桶', '勇', '俑', '蛹'],
+                items: [
+                    { text: '{0}行', answers: ['通'], hint: '往來無阻礙。' },
+                    { text: '{0}快', answers: ['痛'], hint: '舒暢、高興。' },
+                    { text: '木{0}', answers: ['桶'], hint: '「木」部，木頭製成的桶子。' },
+                    { text: '{0}敢', answers: ['勇'], hint: '不怕困難與危險。' },
+                    { text: '陶{0}', answers: ['俑'], hint: '「人」部，陶土做的人偶。' },
+                    { text: '蟲{0}', answers: ['蛹'], hint: '「虫」部，昆蟲變態前的時期。' },
+                    { text: '蝶{0}', answers: ['蛹'], hint: '蝴蝶幼蟲化成的蛹。' },
+                    { text: '{0}順', answers: ['通'], hint: '順暢不阻塞。' },
+                    { text: '病{0}', answers: ['痛'], hint: '「疒」部，生病疼痛。' },
+                    { text: '水{0}', answers: ['桶'], hint: '用來裝水的桶子。' }
+                ]
+            },
+            {
+                id: 'l8-2', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'shape',
+                groupTitle: '魔、麼', options: ['魔', '麼'],
+                items: [
+                    { text: '{0}法', answers: ['魔'], hint: '神祕奇幻的法術。' },
+                    { text: '什{0}', answers: ['麼'], hint: '疑問詞「什麼」。' },
+                    { text: '{0}力', answers: ['魔'], hint: '強大的吸引力或神祕力量。' },
+                    { text: '怎{0}', answers: ['麼'], hint: '疑問詞「怎麼」。' }
+                ]
+            },
+            {
+                id: 'l8-3', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'shape',
+                groupTitle: '園、圍', options: ['園', '圍'],
+                items: [
+                    { text: '{0}裙', answers: ['圍'], hint: '圍在腰前的布裙。' },
+                    { text: '花{0}', answers: ['園'], hint: '種植花草的園地。' },
+                    { text: '{0}繞', answers: ['圍'], hint: '環繞在四周。' },
+                    { text: '{0}丁', answers: ['園'], hint: '整理花園的工作人員。' }
+                ]
+            },
+            {
+                id: 'l8-4', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'shape',
+                groupTitle: '巾、布', options: ['巾', '布'],
+                items: [
+                    { text: '紙{0}', answers: ['巾'], hint: '用來擦拭的紙。' },
+                    { text: '抹{0}', answers: ['布'], hint: '擦桌子、家具用的布。' },
+                    { text: '毛{0}', answers: ['巾'], hint: '擦臉、擦手的棉織品。' },
+                    { text: '{0}偶', answers: ['布'], hint: '用布縫製的玩偶。' }
+                ]
+            },
+            {
+                id: 'l8-5', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'shape',
+                groupTitle: '刀、力', options: ['刀', '力'],
+                items: [
+                    { text: '菜{0}', answers: ['刀'], hint: '切菜的刀具。' },
+                    { text: '{0}氣', answers: ['力'], hint: '肌肉展現的力量。' },
+                    { text: '{0}叉', answers: ['刀'], hint: '餐具中的刀子和叉子。' },
+                    { text: '用{0}', answers: ['力'], hint: '使出力氣。' }
+                ]
+            },
+            {
+                id: 'l8-6', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'sound',
+                groupTitle: '曾（ㄘㄥˊ）、曾（ㄗㄥ）', options: ['ㄘㄥˊ', 'ㄗㄥ'],
+                items: [
+                    { text: '不{0}', answers: ['ㄘㄥˊ'], hint: '過去未發生過，讀「ㄘㄥˊ」。' },
+                    { text: '{0}祖母', answers: ['ㄗㄥ'], hint: '隔兩代的親屬，讀「ㄗㄥ」。' },
+                    { text: '{0}先生', answers: ['ㄗㄥ'], hint: '姓氏讀「ㄗㄥ」。' },
+                    { text: '未{0}', answers: ['ㄘㄥˊ'], hint: '沒有經歷過，讀「ㄘㄥˊ」。' }
+                ]
+            },
+            {
+                id: 'l8-7', lesson: '第8課', lessonTitle: '第8課〈魔「髮」哥哥〉', type: 'sound',
+                groupTitle: '數（ㄕㄨˋ）、數（ㄕㄨˇ）', options: ['ㄕㄨˋ', 'ㄕㄨˇ'],
+                items: [
+                    { text: '{0}字', answers: ['ㄕㄨˋ'], hint: '表示數量的符號，讀「ㄕㄨˋ」。' },
+                    { text: '{0}學', answers: ['ㄕㄨˋ'], hint: '學科名稱，讀「ㄕㄨˋ」。' },
+                    { text: '{0}錢', answers: ['ㄕㄨˇ'], hint: '計算金錢，讀「ㄕㄨˇ」。' },
+                    { text: '{0}一{1}', answers: ['ㄕㄨˇ', 'ㄕㄨˇ'], hint: '計算數量，讀「ㄕㄨˇ」。' }
+                ]
+            },
+
+            // ===== 第9課〈穿白袍的醫生伯伯〉 =====
+            {
+                id: 'l9-1', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '伯、怕、泊', options: ['伯', '怕', '泊'],
+                items: [
+                    { text: '{0}母', answers: ['伯'], hint: '「人」部，伯父的妻子。' },
+                    { text: '害{0}', answers: ['怕'], hint: '「心」部，內心恐懼。' },
+                    { text: '接{0}車', answers: ['泊'], hint: '「水」部，停靠接送的車輛。' },
+                    { text: '停{0}', answers: ['泊'], hint: '船隻或車輛停放。' }
+                ]
+            },
+            {
+                id: 'l9-2', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '袍、跑、泡', options: ['袍', '跑', '泡'],
+                items: [
+                    { text: '睡{0}', answers: ['袍'], hint: '「衣」部，睡覺時穿的長衣。' },
+                    { text: '{0}步', answers: ['跑'], hint: '「足」部，快速移動雙腳。' },
+                    { text: '{0}沫', answers: ['泡'], hint: '「水」部，液體表面的小氣泡。' },
+                    { text: '{0}茶', answers: ['泡'], hint: '用熱水沖泡茶葉。' },
+                    { text: '旗{0}', answers: ['袍'], hint: '傳統長衫服飾。' },
+                    { text: '逃{0}', answers: ['跑'], hint: '快速跑離現場。' }
+                ]
+            },
+            {
+                id: 'l9-3', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '帶、戴、載', options: ['帶', '戴', '載'],
+                items: [
+                    { text: '穿{0}', answers: ['戴'], hint: '把物品掛套在身上。' },
+                    { text: '搭{0}', answers: ['載'], hint: '運送人或貨物。' },
+                    { text: '攜{0}', answers: ['帶'], hint: '隨身拿著物品。' },
+                    { text: '愛{0}', answers: ['戴'], hint: '敬愛擁護。' },
+                    { text: '{0}貨', answers: ['載'], hint: '裝運貨物。' }
+                ]
+            },
+            {
+                id: 'l9-4', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '乾、幹', options: ['乾', '幹'],
+                items: [
+                    { text: '{0}淨', answers: ['乾'], hint: '清潔沒有髒汙。' },
+                    { text: '{0}部', answers: ['幹'], hint: '負責重要事務的成員。' },
+                    { text: '樹{0}', answers: ['幹'], hint: '樹木的主莖。' },
+                    { text: '能{0}', answers: ['幹'], hint: '有能力、很會做事。' },
+                    { text: '{0}脆', answers: ['乾'], hint: '爽快不猶豫。' },
+                    { text: '晾{0}', answers: ['乾'], hint: '放在通風處吹乾。' }
+                ]
+            },
+            {
+                id: 'l9-5', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '乖、乘', options: ['乖', '乘'],
+                items: [
+                    { text: '{0}巧', answers: ['乖'], hint: '聽話、懂事。' },
+                    { text: '{0}客', answers: ['乘'], hint: '搭乘交通工具的人。' },
+                    { text: '不{0}', answers: ['乖'], hint: '調皮、不聽話。' },
+                    { text: '騎{0}', answers: ['乘'], hint: '騎坐或搭乘。' }
+                ]
+            },
+            {
+                id: 'l9-6', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'sound',
+                groupTitle: '樂（ㄌㄜˋ）、樂（ㄩㄝˋ）、藥', options: ['ㄌㄜˋ', 'ㄩㄝˋ', '藥'],
+                items: [
+                    { text: '{0}觀', answers: ['ㄌㄜˋ'], hint: '對事物抱持快樂積極態度，讀「ㄌㄜˋ」。' },
+                    { text: '{0}趣', answers: ['ㄌㄜˋ'], hint: '快樂與趣味，讀「ㄌㄜˋ」。' },
+                    { text: '{0}粉', answers: ['藥'], hint: '粉末狀的藥物。' },
+                    { text: '{0}局', answers: ['藥'], hint: '販售藥品的商店。' }
+                ]
+            },
+            {
+                id: 'l9-7', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'sound',
+                groupTitle: '載（ㄗㄞˋ）、載（ㄗㄞˇ）', options: ['ㄗㄞˋ', 'ㄗㄞˇ'],
+                items: [
+                    { text: '{0}歌{1}舞', answers: ['ㄗㄞˋ', 'ㄗㄞˋ'], hint: '「又、且」的意思，讀「ㄗㄞˋ」。' },
+                    { text: '一年半{0}', answers: ['ㄗㄞˇ'], hint: '「年」的意思，讀「ㄗㄞˇ」。' },
+                    { text: '下{0}', answers: ['ㄗㄞˋ'], hint: '從網路抓取資料，讀「ㄗㄞˋ」。' }
+                ]
+            },
+            {
+                id: 'l9-8', lesson: '第9課', lessonTitle: '第9課〈穿白袍的醫生伯伯〉', type: 'shape',
+                groupTitle: '同、筒', options: ['同', '筒'],
+                items: [
+                    { text: '{0}班', answers: ['同'], hint: '在同一個班級。' },
+                    { text: '{0}類', answers: ['同'], hint: '相同的種類。' },
+                    { text: '滾{0}', answers: ['筒'], hint: '「竹」部，圓筒狀的器具。' },
+                    { text: '筆{0}', answers: ['筒'], hint: '插放筆的圓筒。' }
+                ]
+            },
+
+            // ===== 第10課〈唉呀！誤會大了〉 =====
+            {
+                id: 'l10-1', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '根、跟', options: ['根', '跟'],
+                items: [
+                    { text: '牙{0}', answers: ['根'], hint: '「木」部，牙齒底部的根。' },
+                    { text: '{0}從', answers: ['跟'], hint: '「足」部，跟隨服從。' },
+                    { text: '樹{0}', answers: ['根'], hint: '樹木地下吸收水分的部位。' },
+                    { text: '{0}蹤', answers: ['跟'], hint: '跟在後面追蹤。' }
+                ]
+            },
+            {
+                id: 'l10-2', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '意、憶、億', options: ['意', '憶', '億'],
+                items: [
+                    { text: '心{0}', answers: ['意'], hint: '心裡的想法與願望。' },
+                    { text: '回{0}', answers: ['憶'], hint: '「心」部，回想過去。' },
+                    { text: '十{0}人口', answers: ['億'], hint: '「人」部，數字單位。' },
+                    { text: '記{0}', answers: ['憶'], hint: '記住往事的能力。' },
+                    { text: '滿{0}', answers: ['意'], hint: '覺得稱心、符合心意。' },
+                    { text: '願{0}', answers: ['意'], hint: '心裡樂意、贊同。' }
+                ]
+            },
+            {
+                id: 'l10-3', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '腦、總、惱', options: ['腦', '總', '惱'],
+                items: [
+                    { text: '{0}袋', answers: ['腦'], hint: '「肉」部，頭部的俗稱。' },
+                    { text: '林林{0}{1}', answers: ['總', '總'], hint: '形容種類繁多、齊全。' },
+                    { text: '煩{0}', answers: ['惱'], hint: '「心」部，煩悶苦惱。' },
+                    { text: '{0}共', answers: ['總'], hint: '合計、一共。' },
+                    { text: '頭{0}', answers: ['腦'], hint: '思考與記憶的器官。' }
+                ]
+            },
+            {
+                id: 'l10-4', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '反、友', options: ['反', '友'],
+                items: [
+                    { text: '{0}目成仇', answers: ['反'], hint: '翻臉成為仇人。' },
+                    { text: '化敵為{0}', answers: ['友'], hint: '把敵人變成朋友。' },
+                    { text: '{0}正', answers: ['反'], hint: '反面與正面；無論如何。' },
+                    { text: '{0}情', answers: ['友'], hint: '朋友之間的情誼。' }
+                ]
+            },
+            {
+                id: 'l10-5', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '雪、電、雲', options: ['雪', '電', '雲'],
+                items: [
+                    { text: '下{0}', answers: ['雪'], hint: '天空飄落雪花。' },
+                    { text: '{0}朵', answers: ['雲'], hint: '天空中聚集的水氣。' },
+                    { text: '充{0}', answers: ['電'], hint: '補充電力。' },
+                    { text: '{0}人', answers: ['雪'], hint: '用雪堆成的人形。' },
+                    { text: '{0}燈', answers: ['電'], hint: '利用電力發光的燈。' },
+                    { text: '白{0}', answers: ['雲'], hint: '白色的雲朵。' }
+                ]
+            },
+            {
+                id: 'l10-6', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '實、賽', options: ['實', '賽'],
+                items: [
+                    { text: '{0}力', answers: ['實'], hint: '實際的能力。' },
+                    { text: '參{0}', answers: ['賽'], hint: '參加比賽。' },
+                    { text: '{0}踐', answers: ['實'], hint: '實際去執行。' },
+                    { text: '競{0}', answers: ['賽'], hint: '互相競爭比賽。' }
+                ]
+            },
+            {
+                id: 'l10-7', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '射、謝', options: ['射', '謝'],
+                items: [
+                    { text: '{0}箭', answers: ['射'], hint: '把箭射出去。' },
+                    { text: '凋{0}', answers: ['謝'], hint: '花草枯萎掉落。' },
+                    { text: '發{0}', answers: ['射'], hint: '向外送出或擊發。' },
+                    { text: '感{0}', answers: ['謝'], hint: '向別人表達謝意。' }
+                ]
+            },
+            {
+                id: 'l10-8', lesson: '第10課', lessonTitle: '第10課〈唉呀！誤會大了〉', type: 'shape',
+                groupTitle: '呆、只', options: ['呆', '只'],
+                items: [
+                    { text: '{0}板', answers: ['呆'], hint: '死板、不靈活。' },
+                    { text: '{0}滯', answers: ['呆'], hint: '遲鈍、停滯不動。' },
+                    { text: '{0}好', answers: ['只'], hint: '沒別的辦法，只能如此。' },
+                    { text: '{0}會', answers: ['只'], hint: '僅僅懂得或會做。' }
+                ]
+            },
+
+            // ===== 第11課〈石虎的告白〉 =====
+            {
+                id: 'l11-1', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '紋、蚊', options: ['紋', '蚊'],
+                items: [
+                    { text: '斑{0}', answers: ['紋'], hint: '「糸」部，條紋。' },
+                    { text: '{0}子', answers: ['蚊'], hint: '「虫」部，會吸血的昆蟲。' }
+                ]
+            },
+            {
+                id: 'l11-2', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '祖、阻', options: ['祖', '阻'],
+                items: [
+                    { text: '{0}先', answers: ['祖'], hint: '「示」部，上代的親人。' },
+                    { text: '{0}止', answers: ['阻'], hint: '「阜」部，攔阻使停下。' }
+                ]
+            },
+            {
+                id: 'l11-3', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '捉、抓', options: ['捉', '抓'],
+                items: [
+                    { text: '{0}弄', answers: ['捉'], hint: '戲弄、作弄別人。' },
+                    { text: '鬼{0}人', answers: ['抓'], hint: '一種追逐遊戲。' },
+                    { text: '{0}迷藏', answers: ['捉'], hint: '躲藏與尋找的遊戲。' }
+                ]
+            },
+            {
+                id: 'l11-4', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '虎、處', options: ['虎', '處'],
+                items: [
+                    { text: '老{0}', answers: ['虎'], hint: '大型貓科猛獸。' },
+                    { text: '壁{0}', answers: ['虎'], hint: '會在牆壁爬行的小爬蟲類。' },
+                    { text: '相{0}', answers: ['處'], hint: '人與人互相交往。' },
+                    { text: '{0}置', answers: ['處'], hint: '處理、安排。' }
+                ]
+            },
+            {
+                id: 'l11-5', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '灣、彎', options: ['灣', '彎'],
+                items: [
+                    { text: '港{0}', answers: ['灣'], hint: '「水」部，船隻停泊的海灣。' },
+                    { text: '臺{0}', answers: ['灣'], hint: '我們居住的寶島。' },
+                    { text: '轉{0}', answers: ['彎'], hint: '「弓」部，改變方向。' },
+                    { text: '{0}曲', answers: ['彎'], hint: '不直、有弧度的樣子。' }
+                ]
+            },
+            {
+                id: 'l11-6', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '祖、租', options: ['祖', '租'],
+                items: [
+                    { text: '{0}父', answers: ['祖'], hint: '爸爸的爸爸。' },
+                    { text: '始{0}', answers: ['祖'], hint: '最早的祖先或創始者。' },
+                    { text: '{0}金', answers: ['租'], hint: '「禾」部，租借物品的費用。' },
+                    { text: '房{0}', answers: ['租'], hint: '租房屋要付的錢。' }
+                ]
+            },
+            {
+                id: 'l11-7', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '捉、提', options: ['捉', '提'],
+                items: [
+                    { text: '{0}弄', answers: ['捉'], hint: '戲弄、作弄別人。' },
+                    { text: '{0}早', answers: ['提'], hint: '比預定時間更早。' },
+                    { text: '小{0}琴', answers: ['提'], hint: '一種弦樂器。' }
+                ]
+            },
+            {
+                id: 'l11-8', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '雞、難', options: ['雞', '難'],
+                items: [
+                    { text: '蛋{0}', answers: ['雞'], hint: '生蛋的母雞。' },
+                    { text: '土{0}', answers: ['雞'], hint: '本地飼養的雞種。' },
+                    { text: '困{0}', answers: ['難'], hint: '事情不容易做到。' },
+                    { text: '{0}過', answers: ['難'], hint: '心裡傷心難受。' }
+                ]
+            },
+            {
+                id: 'l11-9', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'shape',
+                groupTitle: '威、成', options: ['威', '成'],
+                items: [
+                    { text: '{0}力', answers: ['威'], hint: '強大的力量與氣勢。' },
+                    { text: '{0}嚴', answers: ['威'], hint: '威風而莊嚴。' },
+                    { text: '{0}功', answers: ['成'], hint: '達成目標。' },
+                    { text: '完{0}', answers: ['成'], hint: '把事情做好。' }
+                ]
+            },
+            {
+                id: 'l11-10', lesson: '第11課', lessonTitle: '第11課〈石虎的告白〉', type: 'sound',
+                groupTitle: '占（ㄓㄢˋ）、占（ㄓㄢ）', options: ['ㄓㄢˋ', 'ㄓㄢ'],
+                items: [
+                    { text: '{0}為己有', answers: ['ㄓㄢˋ'], hint: '據有、擁有，讀「ㄓㄢˋ」。' },
+                    { text: '{0}卜', answers: ['ㄓㄢ'], hint: '推測吉凶，讀「ㄓㄢ」。' },
+                    { text: '{0}領', answers: ['ㄓㄢˋ'], hint: '奪取並控制，讀「ㄓㄢˋ」。' }
+                ]
+            },
+
+            // ===== 第12課〈昆蟲的保命妙招〉 =====
+            {
+                id: 'l12-1', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '攻、放、功', options: ['攻', '放', '功'],
+                items: [
+                    { text: '{0}擊', answers: ['攻'], hint: '主動攻擊對手。' },
+                    { text: '{0}蕩不羈', answers: ['放'], hint: '隨心所欲，不受拘束。' },
+                    { text: '{0}敗垂成', answers: ['功'], hint: '快成功時卻失敗了。' },
+                    { text: '進{0}', answers: ['攻'], hint: '向前攻擊。' },
+                    { text: '{0}打', answers: ['攻'], hint: '攻擊敵方。' }
+                ]
+            },
+            {
+                id: 'l12-2', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '技、枝', options: ['技', '枝'],
+                items: [
+                    { text: '{0}術', answers: ['技'], hint: '「手」部，專門技能。' },
+                    { text: '{0}節', answers: ['枝'], hint: '「木」部，樹木的枝與節。' },
+                    { text: '{0}巧', answers: ['技'], hint: '靈巧的本領。' },
+                    { text: '樹{0}', answers: ['枝'], hint: '樹木的分支。' },
+                    { text: '{0}葉', answers: ['枝'], hint: '樹枝與樹葉。' }
+                ]
+            },
+            {
+                id: 'l12-3', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '翅、翔', options: ['翅', '翔'],
+                items: [
+                    { text: '雙{0}', answers: ['翅'], hint: '左右兩邊的翅膀。' },
+                    { text: '飛{0}', answers: ['翔'], hint: '在天空中自由飛翔。' }
+                ]
+            },
+            {
+                id: 'l12-4', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'sound',
+                groupTitle: '假（ㄐㄧㄚˇ）、假（ㄐㄧㄚˋ）', options: ['ㄐㄧㄚˇ', 'ㄐㄧㄚˋ'],
+                items: [
+                    { text: '{0}仁{1}義', answers: ['ㄐㄧㄚˇ', 'ㄐㄧㄚˇ'], hint: '不真實、偽裝的，讀「ㄐㄧㄚˇ」。' },
+                    { text: '{0}日', answers: ['ㄐㄧㄚˋ'], hint: '放假的休息日，讀「ㄐㄧㄚˋ」。' }
+                ]
+            },
+            {
+                id: 'l12-5', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '攻、功、收', options: ['攻', '功', '收'],
+                items: [
+                    { text: '進{0}', answers: ['攻'], hint: '主動攻擊敵人。' },
+                    { text: '{0}課', answers: ['功'], hint: '學習的作業。' },
+                    { text: '成{0}', answers: ['功'], hint: '達成目標、獲得好結果。' },
+                    { text: '{0}費', answers: ['收'], hint: '收取費用。' },
+                    { text: '{0}留', answers: ['收'], hint: '收容留置。' }
+                ]
+            },
+            {
+                id: 'l12-6', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '敵、滴', options: ['敵', '滴'],
+                items: [
+                    { text: '仇{0}', answers: ['敵'], hint: '有深仇的敵人。' },
+                    { text: '{0}方', answers: ['敵'], hint: '敵對的一方。' },
+                    { text: '水{0}', answers: ['滴'], hint: '「水」部，一小點水。' },
+                    { text: '{0}下', answers: ['滴'], hint: '液體往下落。' }
+                ]
+            },
+            {
+                id: 'l12-7', lesson: '第12課', lessonTitle: '第12課〈昆蟲的保命妙招〉', type: 'shape',
+                groupTitle: '免、兔', options: ['免', '兔'],
+                items: [
+                    { text: '難{0}', answers: ['免'], hint: '難以避免。' },
+                    { text: '減{0}', answers: ['免'], hint: '減少或免除。' },
+                    { text: '{0}子', answers: ['兔'], hint: '長耳朵的小動物。' },
+                    { text: '{0}唇', answers: ['兔'], hint: '像兔子般分裂的上唇。' }
+                ]
+            }
+        ];
+
+        // 應用程式狀態
+        const LESSONS_LIST = ['全部', '第7課', '第8課', '第9課', '第10課', '第11課', '第12課'];
+        let currentLesson = '全部';
+        let activeQuestions = [];
+        let userAnswers = {};
+        let activeSlotKey = null;
+        let isSubmitted = false;
+        let practiceWrongOnly = false;
+
+        // DOM 參照（於 init 內取得，確保載入完成）
+        let lessonFiltersEl, groupCountSelect, itemsPerGroupSelect, quizContainerEl,
+            progressTextEl, submitBtn, shuffleBtn, resetBtn, printBtn,
+            downloadPdfBtn, downloadHtmlBtn, printModal, closePrintModalBtn,
+            modalDownloadBtn, resultBanner, resultEmoji, resultTitle,
+            resultScore, retryWrongBtn, retryAllBtn, toastEl;
+
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.remove('opacity-0');
+            setTimeout(() => toastEl.classList.add('opacity-0'), 2400);
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function renderLessonFilters() {
+            lessonFiltersEl.innerHTML = '';
+            LESSONS_LIST.forEach(lesson => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = currentLesson === lesson && !practiceWrongOnly;
+                btn.className = `px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer ${
+                    isActive
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                }`;
+                btn.textContent = lesson;
+                btn.addEventListener('click', () => {
+                    currentLesson = lesson;
+                    practiceWrongOnly = false;
+                    loadQuestions();
+                    renderLessonFilters();
+                });
+                lessonFiltersEl.appendChild(btn);
+            });
+        }
+
+        function loadQuestions(customList = null) {
+            isSubmitted = false;
+            userAnswers = {};
+            activeSlotKey = null;
+            resultBanner.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+
+            if (customList) {
+                activeQuestions = customList;
+            } else {
+                const filtered = currentLesson === '全部'
+                    ? QUESTION_BANK
+                    : QUESTION_BANK.filter(q => q.lesson === currentLesson);
+                let pool = JSON.parse(JSON.stringify(filtered));
+
+                const groupLimit = groupCountSelect.value;
+                if (groupLimit !== 'all') {
+                    const maxGroups = parseInt(groupLimit, 10);
+                    shuffleArray(pool);
+                    if (pool.length > maxGroups) pool = pool.slice(0, maxGroups);
+                }
+
+                const itemLimit = itemsPerGroupSelect.value;
+                if (itemLimit !== 'all') {
+                    const maxItems = parseInt(itemLimit, 10);
+                    pool.forEach(group => {
+                        shuffleArray(group.items);
+                        if (group.items.length > maxItems) group.items = group.items.slice(0, maxItems);
+                    });
+                }
+
+                activeQuestions = pool;
+            }
+
+            renderQuiz();
+            updateProgress();
+            focusFirstEmptySlot();
+        }
+
+        function getSlotStats() {
+            let totalSlots = 0;
+            let filledSlots = 0;
+            activeQuestions.forEach(group => {
+                group.items.forEach((item, iIdx) => {
+                    item.answers.forEach((_, sIdx) => {
+                        totalSlots++;
+                        if (userAnswers[`${group.id}-${iIdx}-${sIdx}`]) filledSlots++;
+                    });
+                });
+            });
+            return { totalSlots, filledSlots };
+        }
+
+        function updateProgress() {
+            const { totalSlots, filledSlots } = getSlotStats();
+            progressTextEl.textContent = `已完成：${filledSlots} / ${totalSlots} 題`;
+        }
+
+        function setActiveSlot(key) {
+            if (isSubmitted) return;
+            activeSlotKey = key;
+            document.querySelectorAll('.blank-slot').forEach(el => {
+                el.classList.toggle('active-slot', el.dataset.key === key);
+            });
+        }
+
+        function focusFirstEmptySlot(withinGroupId = null) {
+            for (const group of activeQuestions) {
+                if (withinGroupId && group.id !== withinGroupId) continue;
+                for (let i = 0; i < group.items.length; i++) {
+                    for (let s = 0; s < group.items[i].answers.length; s++) {
+                        const key = `${group.id}-${i}-${s}`;
+                        if (!userAnswers[key]) {
+                            setActiveSlot(key);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (withinGroupId) return focusFirstEmptySlot(null);
+            return false;
+        }
+
+        function renderQuiz() {
+            quizContainerEl.innerHTML = '';
+
+            if (activeQuestions.length === 0) {
+                quizContainerEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 font-bold">目前沒有符合條件的題目。</div>`;
+                return;
+            }
+
+            activeQuestions.forEach((group, gIndex) => {
+                const card = document.createElement('div');
+                card.className = 'question-card bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 sm:p-5 flex flex-col justify-between';
+
+                const typeBadge = group.type === 'sound'
+                    ? '<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">多音字</span>'
+                    : '<span class="bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded-full">形近字</span>';
+
+                const optionsHtml = group.options.map(opt => `
+                    <button type="button"
+                        class="choice-btn bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-emerald-900 font-black text-lg sm:text-xl px-3.5 py-1.5 rounded-xl cursor-pointer select-none shadow-sm"
+                        data-group-id="${group.id}"
+                        data-value="${opt}">
+                        ${opt}
+                    </button>
+                `).join('');
+
+                let itemsHtml = '';
+                group.items.forEach((item, iIdx) => {
+                    let displayHtml = item.text;
+                    let isItemCorrect = true;
+
+                    item.answers.forEach((ans, sIdx) => {
+                        const key = `${group.id}-${iIdx}-${sIdx}`;
+                        const val = userAnswers[key] || '';
+                        let slotClass = 'blank-slot';
+                        if (activeSlotKey === key && !isSubmitted) slotClass += ' active-slot';
+
+                        if (isSubmitted) {
+                            if (val === ans) slotClass += ' correct';
+                            else {
+                                slotClass += ' incorrect';
+                                isItemCorrect = false;
+                            }
+                        }
+
+                        const slotEl = `<span class="${slotClass}" data-key="${key}" data-group-id="${group.id}">${val || '&nbsp;'}</span>`;
+                        displayHtml = displayHtml.replace(`{${sIdx}}`, slotEl);
+                    });
+
+                    let feedbackHtml = '';
+                    if (isSubmitted) {
+                        feedbackHtml = isItemCorrect
+                            ? `<span class="ml-2 text-emerald-600 font-bold text-base">✓</span>`
+                            : `<div class="mt-1.5 text-sm bg-rose-50 text-rose-800 px-3 py-1.5 rounded-lg border border-rose-200">
+                                   <strong>正解：${item.answers.join('、')}</strong> — ${item.hint}
+                               </div>`;
+                    }
+
+                    itemsHtml += `
+                        <div class="py-2.5 border-b border-dashed border-slate-200 last:border-b-0 text-xl sm:text-2xl font-medium text-slate-800 leading-relaxed">
+                            <div class="flex flex-wrap items-center">
+                                <span class="text-slate-400 text-sm font-bold mr-2 w-5">${iIdx + 1}.</span>
+                                <div class="flex-grow">${displayHtml}${isSubmitted && isItemCorrect ? feedbackHtml : ''}</div>
+                            </div>
+                            ${isSubmitted && !isItemCorrect ? feedbackHtml : ''}
+                        </div>`;
+                });
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">${group.lesson}</span>
+                                ${typeBadge}
+                            </div>
+                            <span class="text-xs font-bold text-slate-400">#${gIndex + 1}</span>
+                        </div>
+                        <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3 mb-3">
+                            <div class="text-xs font-bold text-emerald-700 mb-2">【 ${group.options.join('、')} 】點擊填入選取的空格：</div>
+                            <div class="flex flex-wrap gap-2">${optionsHtml}</div>
+                        </div>
+                        <div class="px-1">${itemsHtml}</div>
+                    </div>`;
+
+                quizContainerEl.appendChild(card);
+            });
+
+            // 綁定空格點擊（選取或清除）
+            document.querySelectorAll('.blank-slot').forEach(slot => {
+                slot.addEventListener('click', () => {
+                    if (isSubmitted) return;
+                    const key = slot.dataset.key;
+                    if (userAnswers[key]) {
+                        delete userAnswers[key];
+                        slot.innerHTML = '&nbsp;';
+                        setActiveSlot(key);
+                        updateProgress();
+                    } else {
+                        setActiveSlot(key);
+                    }
+                });
+            });
+
+            // 綁定字群選項按鈕點擊（填入）
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (isSubmitted) return;
+                    const groupId = btn.dataset.groupId;
+                    const value = btn.dataset.value;
+
+                    if (!activeSlotKey || !activeSlotKey.startsWith(groupId + '-')) {
+                        const group = activeQuestions.find(g => g.id === groupId);
+                        if (group) {
+                            let foundKey = null;
+                            for (let i = 0; i < group.items.length; i++) {
+                                for (let s = 0; s < group.items[i].answers.length; s++) {
+                                    const k = `${group.id}-${i}-${s}`;
+                                    if (!userAnswers[k]) {
+                                        foundKey = k;
+                                        break;
+                                    }
+                                }
+                                if (foundKey) break;
+                            }
+                            activeSlotKey = foundKey || `${group.id}-0-0`;
+                        }
+                    }
+
+                    if (activeSlotKey) {
+                        userAnswers[activeSlotKey] = value;
+                        const targetSlot = document.querySelector(`.blank-slot[data-key="${activeSlotKey}"]`);
+                        if (targetSlot) targetSlot.textContent = value;
+                        updateProgress();
+                        focusFirstEmptySlot(groupId);
+                    }
+                });
+            });
+        }
+
+        /**
+         * 產生獨立可列印的 HTML 考卷並觸發下載
+         */
+        function downloadPrintableExam() {
+            if (!activeQuestions.length) {
+                showToast('目前沒有可下載的題目！');
+                return;
+            }
+
+            const cardsHtml = activeQuestions.map((group, gIndex) => {
+                const itemsHtml = group.items.map((item, iIdx) => {
+                    let qText = item.text;
+                    item.answers.forEach((_, sIdx) => {
+                        qText = qText.replace(`{${sIdx}}`, '<span class="blank"></span>');
+                    });
+                    return `<div class="item">${iIdx + 1}. ${qText}</div>`;
+                }).join('');
+                return `
+                    <div class="card">
+                        <div class="card-head">#${gIndex + 1}【${group.options.join('、')}】</div>
+                        <div class="card-body">${itemsHtml}</div>
+                    </div>`;
+            }).join('');
+
+            const answersHtml = activeQuestions.map((group, gIndex) => {
+                const ansList = group.items.map((item, iIdx) => `${iIdx + 1}. ${item.answers.join('、')}`).join('　');
+                return `<div class="ans-item"><strong>#${gIndex + 1}【${group.groupTitle}】</strong>：${ansList}</div>`;
+            }).join('');
+
+            const htmlContent = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國語科三上字音字形測驗卷 - ${currentLesson}</title>
+<style>
+  body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #000; margin: 16px; }
+  .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+  .header h1 { font-size: 20px; margin: 0 0 6px; }
+  .meta { font-size: 14px; display: flex; justify-content: center; gap: 24px; }
+  .note { font-size: 13px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: start; }
+  .card { border: 1px solid #000; break-inside: avoid; page-break-inside: avoid; }
+  .card-head { background: #f1f5f9; border-bottom: 1px solid #000; padding: 5px 8px; font-weight: bold; font-size: 13px; }
+  .card-body { padding: 6px 8px; }
+  .item { border-bottom: 1px dashed #cbd5e1; padding: 4px 0; font-size: 14px; line-height: 1.8; }
+  .item:last-child { border-bottom: none; }
+  .blank { display: inline-block; min-width: 2.2em; border-bottom: 1.5px solid #000; height: 1.1em; vertical-align: bottom; margin: 0 2px; }
+  .ans-page { page-break-before: always; break-before: page; padding-top: 10px; }
+  .ans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .ans-item { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 13px; line-height: 1.6; break-inside: avoid; }
+  .no-print { text-align: center; margin-bottom: 16px; }
+  .no-print button { padding: 8px 18px; font-size: 15px; font-weight: bold; background: #059669; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  @media print { .no-print { display: none; } body { margin: 0; } }
+</style>
+</head>
+<body>
+  <div class="no-print"><button onclick="window.print()">列印 / 另存 PDF</button></div>
+  <div class="header">
+    <h1>南一版・三年級上學期 國語科【字音字形與多音字複習測驗】</h1>
+    <div class="meta"><span>____ 年 ____ 班 ____ 號</span><span>姓名：______________</span><span>得分：________</span></div>
+  </div>
+  <p class="note"><strong>作答說明：</strong>請從每組【　】中的字群或注音，選出正確的答案填入括號底線上。</p>
+  <div class="grid">${cardsHtml}</div>
+  <div class="ans-page">
+    <div class="header"><h1>【解答卷】${currentLesson} 參考答案</h1></div>
+    <div class="ans-grid">${answersHtml}</div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `國語科字音字形測驗卷_${currentLesson}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('已下載獨立考卷 HTML 檔！');
+        }
+
+        /**
+         * 使用 html2pdf.js 一鍵下載三欄式 A4 PDF 考卷＋獨立解答頁
+         */
+        async function downloadPdfExam() {
+            if (!activeQuestions.length) {
+                showToast('目前沒有可下載的題目！');
+                return;
+            }
+            if (typeof html2pdf === 'undefined') {
+                showToast('PDF 元件載入中，請稍後再試或改用「下載考卷 (HTML)」。');
+                return;
+            }
+
+            const originalHtml = downloadPdfBtn.innerHTML;
+            downloadPdfBtn.disabled = true;
+            downloadPdfBtn.classList.add('opacity-75', 'cursor-wait');
+            downloadPdfBtn.innerHTML = '<span>正在產生 PDF...</span>';
+            showToast('正在產生 PDF 考卷，請稍候...');
+
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'fixed';
+            wrapper.style.left = '-9999px';
+            wrapper.style.top = '0';
+            wrapper.style.width = '794px';
+            wrapper.style.background = '#ffffff';
+            wrapper.style.color = '#000000';
+            wrapper.style.fontFamily = '"Noto Sans TC", "Microsoft JhengHei", sans-serif';
+            wrapper.style.padding = '22px';
+            wrapper.style.boxSizing = 'border-box';
+
+            const cardsHtml = activeQuestions.map((group, gIndex) => {
+                const itemsHtml = group.items.map((item, iIdx) => {
+                    let qText = item.text;
+                    item.answers.forEach((_, sIdx) => {
+                        qText = qText.replace(
+                            `{${sIdx}}`,
+                            '<span style="display:inline-block;min-width:2.2em;border-bottom:1.5px solid #000;height:1.1em;vertical-align:bottom;margin:0 2px;"></span>'
+                        );
+                    });
+                    return `<div style="border-bottom:1px dashed #cbd5e1;padding:3px 0;font-size:13px;line-height:1.8;">${iIdx + 1}. ${qText}</div>`;
+                }).join('');
+
+                return `
+                    <div style="border:1px solid #000;border-radius:3px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;background:#fff;">
+                        <div style="background:#f1f5f9;border-bottom:1px solid #000;padding:5px 8px;font-weight:700;font-size:12.5px;">
+                            <span style="font-size:11px;color:#475569;margin-right:4px;">#${gIndex + 1}</span>【${group.options.join('、')}】
+                        </div>
+                        <div style="padding:6px 8px;">${itemsHtml}</div>
+                    </div>`;
+            }).join('');
+
+            const answersHtml = activeQuestions.map((group, gIndex) => {
+                const ansList = group.items.map((item, iIdx) => `${iIdx + 1}. ${item.answers.join('、')}`).join('　');
+                return `
+                    <div style="break-inside:avoid;page-break-inside:avoid;padding:6px 8px;border:1px solid #cbd5e1;border-radius:3px;font-size:12.5px;line-height:1.7;">
+                        <strong>#${gIndex + 1}【${group.groupTitle}】</strong>：${ansList}
+                    </div>`;
+            }).join('');
+
+            wrapper.innerHTML = `
+                <div>
+                    <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:10px;">
+                        <h1 style="font-size:19px;font-weight:900;margin:0 0 6px 0;">南一版・三年級上學期 國語科【字音字形與多音字複習測驗】</h1>
+                        <div style="font-size:13px;display:flex;justify-content:center;gap:26px;margin-top:6px;">
+                            <span>____ 年 ____ 班 ____ 號</span>
+                            <span>姓名：______________</span>
+                            <span>得分：________</span>
+                        </div>
+                    </div>
+                    <p style="font-size:12.5px;margin:0 0 12px 0;color:#1e293b;">
+                        <strong>作答說明：</strong>請從每組【　】中的字群或注音，選出正確的答案填入底線上。
+                    </p>
+                    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;align-items:start;">
+                        ${cardsHtml}
+                    </div>
+                </div>
+                <div style="page-break-before:always;break-before:page;padding-top:10px;">
+                    <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;">
+                        <h2 style="font-size:18px;font-weight:900;margin:0;">【解答卷】${currentLesson} 參考答案</h2>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;">
+                        ${answersHtml}
+                    </div>
+                </div>`;
+
+            document.body.appendChild(wrapper);
+
+            try {
+                await html2pdf().set({
+                    margin: [10, 8, 10, 8],
+                    filename: `國語科字音字形測驗卷_${currentLesson}.pdf`,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                }).from(wrapper).save();
+                showToast('PDF 考卷已下載完成！');
+            } catch (err) {
+                console.error('產生 PDF 失敗：', err);
+                showToast('產生 PDF 失敗，請改用「下載考卷 (HTML)」。');
+            } finally {
+                document.body.removeChild(wrapper);
+                downloadPdfBtn.disabled = false;
+                downloadPdfBtn.classList.remove('opacity-75', 'cursor-wait');
+                downloadPdfBtn.innerHTML = originalHtml;
+            }
+        }
+
+        /**
+         * 初始化應用程式（確保 DOMContentLoaded 後立即渲染）
+         */
+        function initApp() {
+            lessonFiltersEl = document.getElementById('lessonFilters');
+            groupCountSelect = document.getElementById('groupCountSelect');
+            itemsPerGroupSelect = document.getElementById('itemsPerGroupSelect');
+            quizContainerEl = document.getElementById('quizContainer');
+            progressTextEl = document.getElementById('progressText');
+            submitBtn = document.getElementById('submitBtn');
+            shuffleBtn = document.getElementById('shuffleBtn');
+            resetBtn = document.getElementById('resetBtn');
+            printBtn = document.getElementById('printBtn');
+            downloadPdfBtn = document.getElementById('downloadPdfBtn');
+            downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+            printModal = document.getElementById('printModal');
+            closePrintModalBtn = document.getElementById('closePrintModalBtn');
+            modalDownloadBtn = document.getElementById('modalDownloadBtn');
+            resultBanner = document.getElementById('resultBanner');
+            resultEmoji = document.getElementById('resultEmoji');
+            resultTitle = document.getElementById('resultTitle');
+            resultScore = document.getElementById('resultScore');
+            retryWrongBtn = document.getElementById('retryWrongBtn');
+            retryAllBtn = document.getElementById('retryAllBtn');
+            toastEl = document.getElementById('toast');
+
+            // 提交批改
+            submitBtn.addEventListener('click', () => {
+                const { totalSlots, filledSlots } = getSlotStats();
+                if (filledSlots === 0) {
+                    showToast('請先作答再提交批改喔！');
+                    return;
+                }
+                isSubmitted = true;
+                activeSlotKey = null;
+
+                let correctCount = 0;
+                const wrongGroups = [];
+                activeQuestions.forEach(group => {
+                    let hasWrong = false;
+                    group.items.forEach((item, iIdx) => {
+                        item.answers.forEach((ans, sIdx) => {
+                            if (userAnswers[`${group.id}-${iIdx}-${sIdx}`] === ans) correctCount++;
+                            else hasWrong = true;
+                        });
+                    });
+                    if (hasWrong) wrongGroups.push(group);
+                });
+
+                const score = Math.round((correctCount / totalSlots) * 100);
+                resultBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-amber-50', 'border-amber-300', 'bg-rose-50', 'border-rose-300');
+
+                if (score === 100) {
+                    resultEmoji.textContent = '🏆';
+                    resultTitle.textContent = '太厲害了！滿分全對！';
+                    resultBanner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                    retryWrongBtn.classList.add('hidden');
+                } else if (score >= 80) {
+                    resultEmoji.textContent = '🎉';
+                    resultTitle.textContent = '表現很棒喔！繼續加油！';
+                    resultBanner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                    retryWrongBtn.classList.remove('hidden');
+                } else if (score >= 60) {
+                    resultEmoji.textContent = '👍';
+                    resultTitle.textContent = '不錯喔！再把錯的看熟吧！';
+                    resultBanner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                    retryWrongBtn.classList.remove('hidden');
+                } else {
+                    resultEmoji.textContent = '💪';
+                    resultTitle.textContent = '再多練習一次會更進步！';
+                    resultBanner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                    retryWrongBtn.classList.remove('hidden');
+                }
+
+                resultScore.textContent = `得分：${score} 分（答對 ${correctCount} / ${totalSlots} 題）`;
+                submitBtn.classList.add('hidden');
+
+                retryWrongBtn.onclick = () => {
+                    practiceWrongOnly = true;
+                    loadQuestions(JSON.parse(JSON.stringify(wrongGroups)));
+                    renderLessonFilters();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                renderQuiz();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            shuffleBtn.addEventListener('click', () => {
+                shuffleArray(activeQuestions);
+                activeQuestions.forEach(group => shuffleArray(group.items));
+                isSubmitted = false;
+                userAnswers = {};
+                resultBanner.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                renderQuiz();
+                updateProgress();
+                focusFirstEmptySlot();
+                showToast('已隨機打亂順序！');
+            });
+
+            resetBtn.addEventListener('click', () => {
+                isSubmitted = false;
+                userAnswers = {};
+                resultBanner.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                renderQuiz();
+                updateProgress();
+                focusFirstEmptySlot();
+                showToast('已清除作答紀錄！');
+            });
+
+            retryAllBtn.addEventListener('click', () => {
+                practiceWrongOnly = false;
+                loadQuestions();
+                renderLessonFilters();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            groupCountSelect.addEventListener('change', () => {
+                practiceWrongOnly = false;
+                loadQuestions();
+                showToast(`已切換為：${groupCountSelect.options[groupCountSelect.selectedIndex].text}`);
+            });
+
+            itemsPerGroupSelect.addEventListener('change', () => {
+                practiceWrongOnly = false;
+                loadQuestions();
+                showToast(`已切換為每組：${itemsPerGroupSelect.options[itemsPerGroupSelect.selectedIndex].text}`);
+            });
+
+            downloadPdfBtn.addEventListener('click', downloadPdfExam);
+            downloadHtmlBtn.addEventListener('click', downloadPrintableExam);
+            printBtn.addEventListener('click', () => {
+                try {
+                    window.print();
+                } catch (e) {
+                    console.warn('列印呼叫受限：', e);
+                }
+                printModal.classList.remove('hidden');
+            });
+
+            closePrintModalBtn.addEventListener('click', () => printModal.classList.add('hidden'));
+            printModal.addEventListener('click', (e) => {
+                if (e.target === printModal) printModal.classList.add('hidden');
+            });
+            modalDownloadBtn.addEventListener('click', () => {
+                printModal.classList.add('hidden');
+                downloadPrintableExam();
+            });
+
+            // 立即渲染課次按鈕與題目
+            renderLessonFilters();
+            loadQuestions();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
