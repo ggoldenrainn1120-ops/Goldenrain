@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>三上數學 5–9 單元互動複習與 200 題大題庫樂園</title>
+  <style>
+    /* =====================================================================
+       1. 設計變數與超緊湊手機優先排版（零外部 CDN 依賴）
+       ===================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --stage-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --rose: #ef4444;
+      --rose-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.numpad-open .app-container {
+      padding-bottom: max(320px, var(--numpad-space, 320px));
+    }
+
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 10px 28px;
+      transition: padding-bottom 0.2s ease;
+    }
+
+    /* =====================================================================
+       2. 極簡超薄單行頂部列 & 9 大分頁導覽列
+       ===================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .topbar h1 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .star-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .nav-list {
+      display: flex;
+      gap: 4px;
+      min-width: max-content;
+    }
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: #f1f5f9;
+      color: var(--muted);
+      border-radius: 8px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* =====================================================================
+       3. 統一三段式互動實驗室（固定高度比例，切換不跳動）
+       ===================================================================== */
+    .lab-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 492px;
+    }
+    .lab-header {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .lab-header h2 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .lab-unit-pill {
+      appearance: none;
+      border: 1px solid #bfdbfe;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 0 11px;
+      height: 28px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lab-stage {
+      height: 250px;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .lab-stage-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .lab-stage-top > * { pointer-events: auto; }
+    .lab-stage svg.diagram {
+      max-height: 214px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .lab-stage svg.diagram-angle {
+      max-height: 226px;
+      width: auto;
+      max-width: 100%;
+    }
+    .lab-toolbar {
+      height: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-toggle, .btn-next {
+      appearance: none;
+      border-radius: 10px;
+      height: 40px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+    .btn-toggle:active, .btn-next:active { transform: scale(0.97); }
+    .btn-toggle {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-toggle.showing {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: #fecaca;
+    }
+    .btn-next {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+    }
+    .lab-answer-box {
+      min-height: 118px;
+      background: var(--stage-bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .lab-answer-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* 唯讀數字作答框（不觸發系統軟鍵盤，點擊呼叫內建 NumPad） */
+    .num-field {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      height: 40px;
+      min-width: 66px;
+      padding: 0 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      caret-color: transparent;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .num-field.sm {
+      width: 62px;
+      height: 38px;
+      min-width: 58px;
+      font-size: 0.96rem;
+    }
+    .num-field.frac {
+      width: 68px;
+      height: 34px;
+      min-width: 62px;
+      font-size: 0.96rem;
+    }
+    .num-field.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .lab-check-btn {
+      appearance: none;
+      border: none;
+      background: var(--emerald);
+      color: #fff;
+      border-radius: 10px;
+      height: 40px;
+      padding: 0 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lab-choice-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      height: 40px;
+      padding: 0 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+    .lab-choice-btn.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* 第六單元：精準 1×1 正方形容器（固定 aspect-ratio: 1/1，零白縫） */
+    .area-svg-wrap {
+      width: 230px;
+      height: 230px;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+    .area-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       4. 內建底部迷你數字鍵盤（NumPad，高度極精簡 ~190px）
+       ===================================================================== */
+    .numpad {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(110%);
+      width: 100%;
+      max-width: 720px;
+      background: #f8fafc;
+      border-top: 2px solid #cbd5e1;
+      border-radius: 14px 14px 0 0;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.14);
+      padding: 5px 8px 8px;
+      z-index: 900;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .numpad.open {
+      transform: translateX(-50%) translateY(0);
+    }
+    .numpad-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      padding: 0 2px;
+      height: 24px;
+    }
+    .numpad-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .numpad-close {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .np-key {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 9px;
+      height: 33px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .np-key:active {
+      background: #e2e8f0;
+      transform: scale(0.96);
+    }
+    .np-key.np-del {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+      font-size: 0.9rem;
+    }
+    .np-key.np-clr {
+      background: var(--rose-soft);
+      border-color: #fca5a5;
+      color: #991b1b;
+      font-size: 0.9rem;
+    }
+    .np-key.np-ok {
+      background: var(--emerald);
+      border-color: #059669;
+      color: #fff;
+      font-size: 0.9rem;
+      grid-column: span 2;
+    }
+
+    /* =====================================================================
+       5. 通用卡片、按鈕、篩選、總覽教學卡、測驗、錯題與 A4 列印
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .unit-header h2 {
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-xs { padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-soft { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn-row-equal { display: flex; gap: 6px; width: 100%; }
+    .btn-row-equal .btn, .btn-row-equal .lab-choice-btn { flex: 1; min-width: 0; }
+
+    .mini-pill-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-pill.active { background: var(--blue); color: #fff; }
+
+    .feedback {
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .fb-ok { background: var(--emerald-soft); color: #065f46; border: 1px solid #6ee7b7; }
+    .fb-err { background: var(--rose-soft); color: #991b1b; border: 1px solid #fca5a5; }
+    .fb-hint { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+
+    input[type="range"] { width: 100%; accent-color: var(--blue); margin: 2px 0; }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+    .chip {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .teach-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .teach-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .teach-list {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .teach-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #065f46; }
+    .quiz-option.wrong { background: var(--rose-soft); border-color: var(--rose); color: #991b1b; }
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .exam-sheet {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .exam-item { border-bottom: 1px dashed #cbd5e1; padding: 8px 0; }
+    .exam-item:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #0f172a;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body { background: #fff !important; }
+      .topbar, .nav-wrap, .no-print, .toast, .numpad { display: none !important; }
+      .app-container { max-width: 100%; padding: 0 !important; margin: 0; }
+      .tab-panel { display: none !important; }
+      #panel-exam { display: block !important; }
+      .exam-sheet { border: none; box-shadow: none; padding: 0; }
+      .exam-item { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 超薄單行頂部標題列 -->
+    <header class="topbar">
+      <h1>三上數學 5–9 單元</h1>
+      <div class="star-badge">⭐ <span id="starCount">0</span></div>
+    </header>
+
+    <!-- 9 大分頁橫向導覽列 -->
+    <nav class="nav-wrap" aria-label="主導覽">
+      <div class="nav-list">
+        <button class="nav-btn active" data-tab="overview">總覽</button>
+        <button class="nav-btn" data-tab="u5">5 角</button>
+        <button class="nav-btn" data-tab="u6">6 面積</button>
+        <button class="nav-btn" data-tab="u7">7 除法</button>
+        <button class="nav-btn" data-tab="u8">8 公升和毫升</button>
+        <button class="nav-btn" data-tab="u9">9 分數</button>
+        <button class="nav-btn" data-tab="quiz">200題題庫</button>
+        <button class="nav-btn" data-tab="wrong">錯題本</button>
+        <button class="nav-btn" data-tab="exam">A4模擬考卷</button>
+      </div>
+    </nav>
+
+    <!-- 主內容區 -->
+    <main>
+      <section id="panel-overview" class="tab-panel active"></section>
+      <section id="panel-u5" class="tab-panel"></section>
+      <section id="panel-u6" class="tab-panel"></section>
+      <section id="panel-u7" class="tab-panel"></section>
+      <section id="panel-u8" class="tab-panel"></section>
+      <section id="panel-u9" class="tab-panel"></section>
+      <section id="panel-quiz" class="tab-panel"></section>
+      <section id="panel-wrong" class="tab-panel"></section>
+      <section id="panel-exam" class="tab-panel"></section>
+    </main>
+  </div>
+
+  <!-- 內建底部迷你數字鍵盤（完全不呼叫手機系統鍵盤） -->
+  <div id="numpad" class="numpad" role="group" aria-label="迷你數字鍵盤">
+    <div class="numpad-bar">
+      <span class="numpad-label" id="numpadLabel">⌨️ 正在輸入數字</span>
+      <button type="button" class="numpad-close" onclick="closeNumPad()">收合 ✕</button>
+    </div>
+    <div class="numpad-grid">
+      <button type="button" class="np-key" onclick="npPress('7')">7</button>
+      <button type="button" class="np-key" onclick="npPress('8')">8</button>
+      <button type="button" class="np-key" onclick="npPress('9')">9</button>
+      <button type="button" class="np-key np-del" onclick="npBackspace()">⌫ 倒退</button>
+
+      <button type="button" class="np-key" onclick="npPress('4')">4</button>
+      <button type="button" class="np-key" onclick="npPress('5')">5</button>
+      <button type="button" class="np-key" onclick="npPress('6')">6</button>
+      <button type="button" class="np-key np-clr" onclick="npClear()">C 清除</button>
+
+      <button type="button" class="np-key" onclick="npPress('1')">1</button>
+      <button type="button" class="np-key" onclick="npPress('2')">2</button>
+      <button type="button" class="np-key" onclick="npPress('3')">3</button>
+      <button type="button" class="np-key" onclick="npPress('0')">0</button>
+
+      <button type="button" class="np-key" onclick="closeNumPad()" style="font-size:0.86rem;grid-column:span 2;color:var(--muted);">收合鍵盤</button>
+      <button type="button" class="np-key np-ok" onclick="npConfirm()">✅ 確認</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 全域狀態管理與 localStorage 持久化
+       ===================================================================== */
+    const STORAGE_KEY = 'g3a_math_5to9_numpad_v1';
+    const state = {
+      tab: 'overview',
+      stars: 0,
+      wrongIds: [],
+
+      // 內建數字鍵盤焦點：{ field: 'u6Input' | 'u7AnsQ' | 'u7AnsR' | 'u8InL' | 'u8InMl' | 'u9InNum' | 'u9InDen', label: string }
+      activeField: null,
+      activeLabel: '',
+
+      // 總覽內嵌：除法直式步驟演示狀態
+      ovDivDividend: 47,
+      ovDivDivisor: 6,
+      ovDivStep: 0,
+
+      // 第五單元：角（無「把邊變長」）
+      u5Deg: 60,
+      u5Rot: 0,
+      u5ShowSetSquare: true,
+      u5Hide: true,
+      u5Fb: '',
+      u5FbOk: null,
+
+      // 第六單元：面積（純看圖算面積，6×6 連通單一 SVG）
+      u6Grid: Array(36).fill(''),
+      u6ShowHint: false,
+      u6Input: '',
+      u6Fb: '',
+      u6FbOk: null,
+
+      // 第七單元：除法（純粹商餘與 +1 判斷互動）
+      u7Scenario: { text: '23 位小朋友吃披薩，每 4 人分 1 個，最少要買幾個？', dividend: 23, divisor: 4, needPlus1: true, unit: '個' },
+      u7ShowAns: false,
+      u7AnsQ: '',
+      u7AnsR: '',
+      u7AnsNeedPlus: null,
+      u7Fb: '',
+      u7FbOk: null,
+
+      // 第八單元：公升和毫升（小量杯 + 公升大水壺雙模式）
+      u8Mode: 'jug', // 'cup' | 'jug'
+      u8CupStep: 50,
+      u8CupVal: 250,
+      u8JugMaxL: 5,
+      u8JugL: 2,
+      u8JugMl: 400,
+      u8Hide: true,
+      u8InL: '',
+      u8InMl: '',
+      u8Fb: '',
+      u8FbOk: null,
+
+      // 第九單元：分數
+      u9Shape: 'pizza', // 'pizza' | 'bar'
+      u9Den: 6,
+      u9Num: 4,
+      u9Hide: true,
+      u9InNum: '',
+      u9InDen: '',
+      u9Fb: '',
+      u9FbOk: null,
+
+      // 200 題大題庫測驗狀態
+      quizUnits: ['u5', 'u6', 'u7', 'u8', 'u9'],
+      quizDiff: 'all',
+      quizCount: 10,
+      quizActive: false,
+      quizList: [],
+      quizIdx: 0,
+      quizPicked: null,
+      quizScore: 0,
+
+      // A4 模擬考卷
+      examList: [],
+      examShowAns: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (typeof saved.stars === 'number') state.stars = saved.stars;
+      if (Array.isArray(saved.wrongIds)) state.wrongIds = saved.wrongIds;
+    } catch (e) {}
+
+    function savePersist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stars: state.stars,
+          wrongIds: state.wrongIds
+        }));
+      } catch (e) {}
+      const el = document.getElementById('starCount');
+      if (el) el.textContent = state.stars;
+    }
+
+    function addStar(n = 1) {
+      state.stars += n;
+      savePersist();
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    /* =====================================================================
+       2. 內建底部迷你數字鍵盤（NumPad）控制邏輯
+       ===================================================================== */
+    function openNumPad(field, label) {
+      state.activeField = field;
+      state.activeLabel = label;
+      const pad = document.getElementById('numpad');
+      document.getElementById('numpadLabel').textContent = `⌨️ 輸入：${label}`;
+      pad.classList.add('open');
+
+      // 動態計算 NumPad 實際高度並加上 80px 緩衝（至少 320px），確保能捲動到足夠高度
+      const padHeight = pad.offsetHeight || 195;
+      const extraSpace = Math.max(320, padHeight + 80);
+      document.documentElement.style.setProperty('--numpad-space', `${extraSpace}px`);
+      document.body.classList.add('numpad-open');
+      highlightActiveField();
+
+      // 鍵盤滑出動畫開始後，以整個作答區（含「商要 +1 / 商不加 1」按鈕與檢查答案/回饋區）或整張卡片底部為基準往上捲動
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.querySelector(`.num-field[data-field="${field}"]`);
+          if (!el) return;
+          const answerBox = el.closest('.lab-answer-box') || el;
+          const card = el.closest('.lab-card') || answerBox;
+          const padTop = window.innerHeight - padHeight;
+          const desiredBottom = padTop - 16;
+
+          const cardRect = card.getBoundingClientRect();
+          const ansRect = answerBox.getBoundingClientRect();
+
+          // 若整張實驗室卡片高度放得下鍵盤上方，就讓整張卡片底部都露出來；否則優先保證整個作答區（含「要不要加 1」與「檢查答案」）不被擋住
+          const targetRect = cardRect.height <= desiredBottom - 12 ? cardRect : ansRect;
+          if (targetRect.bottom > desiredBottom) {
+            const delta = targetRect.bottom - desiredBottom;
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + delta),
+              behavior: 'smooth'
+            });
+          } else if (targetRect.top < 12) {
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + targetRect.top - 12),
+              behavior: 'smooth'
+            });
+          }
+        }, 120);
+      });
+    }
+
+    function closeNumPad() {
+      state.activeField = null;
+      state.activeLabel = '';
+      document.getElementById('numpad').classList.remove('open');
+      document.body.classList.remove('numpad-open');
+      document.documentElement.style.removeProperty('--numpad-space');
+      highlightActiveField();
+    }
+
+    function highlightActiveField() {
+      document.querySelectorAll('.num-field').forEach(el => {
+        el.classList.toggle('active', el.dataset.field === state.activeField);
+      });
+    }
+
+    function syncFieldValue() {
+      if (!state.activeField) return;
+      const val = state[state.activeField] || '';
+      const el = document.querySelector(`.num-field[data-field="${state.activeField}"]`);
+      if (el) el.value = val;
+    }
+
+    function npPress(digit) {
+      if (!state.activeField) return;
+      const cur = String(state[state.activeField] || '');
+      if (cur.length >= 4) return;
+      state[state.activeField] = cur === '0' ? digit : cur + digit;
+      syncFieldValue();
+    }
+
+    function npBackspace() {
+      if (!state.activeField) return;
+      const cur = String(state[state.activeField] || '');
+      state[state.activeField] = cur.slice(0, -1);
+      syncFieldValue();
+    }
+
+    function npClear() {
+      if (!state.activeField) return;
+      state[state.activeField] = '';
+      syncFieldValue();
+    }
+
+    function npConfirm() {
+      const f = state.activeField;
+      if (!f) { closeNumPad(); return; }
+      if (f === 'u6Input') { u6Check(); closeNumPad(); }
+      else if (f === 'u7AnsQ') {
+        if (state.u7AnsR === '') { openNumPad('u7AnsR', '餘數'); }
+        else { closeNumPad(); u7CheckScenario(); }
+      }
+      else if (f === 'u7AnsR') { closeNumPad(); }
+      else if (f === 'u8InL') {
+        if (state.u8InMl === '') { openNumPad('u8InMl', '毫升 (mL)'); }
+        else { u8Check(); closeNumPad(); }
+      }
+      else if (f === 'u8InMl') { u8Check(); closeNumPad(); }
+      else if (f === 'u9InNum') {
+        if (state.u9InDen === '') { openNumPad('u9InDen', '分母'); }
+        else { u9Check(); closeNumPad(); }
+      }
+      else if (f === 'u9InDen') { u9Check(); closeNumPad(); }
+    }
+
+    // 電腦實體鍵盤同步支援（0–9、Backspace、Enter）
+    window.addEventListener('keydown', (e) => {
+      if (!state.activeField) return;
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        npPress(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        npBackspace();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        npConfirm();
+      } else if (e.key === 'Escape') {
+        closeNumPad();
+      }
+    });
+
+    function switchTab(tab) {
+      closeNumPad();
+      state.tab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${tab}`);
+      });
+      renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function quickUnitQuiz(unitId) {
+      state.quizUnits = [unitId];
+      state.quizDiff = 'all';
+      state.quizCount = 40;
+      startQuiz();
+      switchTab('quiz');
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    /* =====================================================================
+       3. 內嵌 SVG 繪圖函式庫（零外部圖片）
+       ===================================================================== */
+    function svgAngle(deg, rotDeg = 0, showSetSquare = true) {
+      const cx = 130, cy = 140, len = 88;
+      const rad1 = (rotDeg * Math.PI) / 180;
+      const rad2 = ((rotDeg - deg) * Math.PI) / 180;
+      const x1 = cx + len * Math.cos(rad1), y1 = cy + len * Math.sin(rad1);
+      const x2 = cx + len * Math.cos(rad2), y2 = cy + len * Math.sin(rad2);
+      const arcR = 34;
+      const ax1 = cx + arcR * Math.cos(rad1), ay1 = cy + arcR * Math.sin(rad1);
+      const ax2 = cx + arcR * Math.cos(rad2), ay2 = cy + arcR * Math.sin(rad2);
+      const largeArc = deg > 180 ? 1 : 0;
+
+      let sq = '';
+      if (showSetSquare) {
+        const s = 68;
+        const p1x = cx + s * Math.cos(rad1), p1y = cy + s * Math.sin(rad1);
+        const p2x = cx + s * Math.cos(rad1 - Math.PI / 2), p2y = cy + s * Math.sin(rad1 - Math.PI / 2);
+        const sqS = 14;
+        const c1x = cx + sqS * Math.cos(rad1), c1y = cy + sqS * Math.sin(rad1);
+        const c2x = c1x + sqS * Math.cos(rad1 - Math.PI / 2), c2y = c1y + sqS * Math.sin(rad1 - Math.PI / 2);
+        const c3x = cx + sqS * Math.cos(rad1 - Math.PI / 2), c3y = cy + sqS * Math.sin(rad1 - Math.PI / 2);
+        sq = `
+          <polygon points="${cx},${cy} ${p1x},${p1y} ${p2x},${p2y}" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+          <polyline points="${c1x},${c1y} ${c2x},${c2y} ${c3x},${c3y}" fill="none" stroke="#d97706" stroke-width="2" />
+        `;
+      }
+
+      return `
+        <svg class="diagram" viewBox="0 0 260 200" aria-label="角圖形">
+          ${sq}
+          <path d="M ${ax1} ${ay1} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ax2} ${ay2}" fill="none" stroke="#2563eb" stroke-width="3" />
+          <line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+          <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+          <circle cx="${cx}" cy="${cy}" r="6" fill="#ef4444" />
+        </svg>`;
+    }
+
+    // 第六單元：單一整體正方形 SVG viewBox="0 0 360 360"（固定 6×6 格，每格精準 60×60 像素）
+    function svgAreaBoard(grid) {
+      const cell = 60;
+      const fillColor = '#10b981';
+      let shapes = '';
+      for (let i = 0; i < 36; i++) {
+        const type = grid[i];
+        if (!type) continue;
+        const r = Math.floor(i / 6), c = i % 6;
+        const x = c * cell, y = r * cell;
+        if (type === 'full') {
+          shapes += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fillColor}" />`;
+        } else if (type === 'tri-bl') {
+          shapes += `<polygon points="${x},${y} ${x},${y+cell} ${x+cell},${y+cell}" fill="${fillColor}" />`;
+        } else if (type === 'tri-br') {
+          shapes += `<polygon points="${x+cell},${y} ${x},${y+cell} ${x+cell},${y+cell}" fill="${fillColor}" />`;
+        } else if (type === 'tri-tl') {
+          shapes += `<polygon points="${x},${y} ${x+cell},${y} ${x},${y+cell}" fill="${fillColor}" />`;
+        } else if (type === 'tri-tr') {
+          shapes += `<polygon points="${x},${y} ${x+cell},${y} ${x+cell},${y+cell}" fill="${fillColor}" />`;
+        } else if (type === 'rect-l') {
+          shapes += `<rect x="${x}" y="${y}" width="${cell/2}" height="${cell}" fill="${fillColor}" />`;
+        } else if (type === 'rect-r') {
+          shapes += `<rect x="${x+cell/2}" y="${y}" width="${cell/2}" height="${cell}" fill="${fillColor}" />`;
+        } else if (type === 'rect-t') {
+          shapes += `<rect x="${x}" y="${y}" width="${cell}" height="${cell/2}" fill="${fillColor}" />`;
+        } else if (type === 'rect-b') {
+          shapes += `<rect x="${x}" y="${y+cell/2}" width="${cell}" height="${cell/2}" fill="${fillColor}" />`;
+        }
+      }
+
+      // 最上層繪製統一格線與黑色外框，徹底消除白縫與錯位
+      let lines = '';
+      for (let k = 1; k < 6; k++) {
+        const pos = k * cell;
+        lines += `<line x1="${pos}" y1="0" x2="${pos}" y2="360" stroke="#94a3b8" stroke-width="1.5" />`;
+        lines += `<line x1="0" y1="${pos}" x2="360" y2="${pos}" stroke="#94a3b8" stroke-width="1.5" />`;
+      }
+
+      return `
+        <svg viewBox="0 0 360 360" preserveAspectRatio="xMidYMid meet" aria-label="6x6 平方公分方格紙">
+          <rect x="0" y="0" width="360" height="360" fill="#ffffff" />
+          ${shapes}
+          ${lines}
+          <rect x="0" y="0" width="360" height="360" fill="none" stroke="#0f172a" stroke-width="4" />
+        </svg>`;
+    }
+
+    function svgCup(val, step) {
+      const max = step === 10 ? 200 : step === 50 ? 500 : 1000;
+      const clamped = Math.max(0, Math.min(max, val));
+      const cupTop = 28, cupBottom = 188, cupH = cupBottom - cupTop;
+      const fillH = (clamped / max) * cupH;
+      const fillY = cupBottom - fillH;
+
+      let ticks = '';
+      const count = Math.floor(max / step);
+      for (let i = 1; i <= count; i++) {
+        const y = cupBottom - (i / count) * cupH;
+        const isMajor = (step === 10 && i % 5 === 0) || (step === 50 && i % 2 === 0) || (step === 100 && i % 5 === 0);
+        const tickW = isMajor ? 24 : 13;
+        ticks += `<line x1="88" y1="${y}" x2="${88 + tickW}" y2="${y}" stroke="#0f172a" stroke-width="${isMajor ? 2 : 1.3}" />`;
+        if (isMajor) {
+          ticks += `<text x="${88 + tickW + 4}" y="${y + 4}" font-size="11" font-weight="800" fill="#0f172a">${i * step}</text>`;
+        }
+      }
+
+      return `
+        <svg class="diagram" viewBox="0 0 220 210" aria-label="量杯刻度">
+          <rect x="88" y="${fillY}" width="64" height="${fillH}" fill="#38bdf8" opacity="0.82" />
+          <path d="M 88 ${cupTop} L 88 ${cupBottom} L 152 ${cupBottom} L 152 ${cupTop}" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+          ${ticks}
+          <text x="120" y="18" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">上限 ${max} mL</text>
+        </svg>`;
+    }
+
+    function svgJug(maxL, L, ml) {
+      const totalMl = Math.max(0, Math.min(maxL * 1000, L * 1000 + ml));
+      const top = 26, bottom = 186, h = bottom - top;
+      const fillH = (totalMl / (maxL * 1000)) * h;
+      const fillY = bottom - fillH;
+
+      let ticks = '';
+      for (let i = 1; i <= maxL * 10; i++) {
+        const y = bottom - (i / (maxL * 10)) * h;
+        const isL = i % 10 === 0;
+        const isHalf = i % 5 === 0;
+        const tickW = isL ? 24 : isHalf ? 15 : 8;
+        ticks += `<line x1="78" y1="${y}" x2="${78 + tickW}" y2="${y}" stroke="#0f172a" stroke-width="${isL ? 2.2 : 1}" />`;
+        if (isL) {
+          ticks += `<text x="108" y="${y + 4}" font-size="12" font-weight="900" fill="#0f172a">${i / 10} L</text>`;
+        }
+      }
+
+      return `
+        <svg class="diagram" viewBox="0 0 220 205" aria-label="公升大水壺刻度">
+          <path d="M 152 55 C 180 55, 180 140, 152 140" fill="none" stroke="#0f172a" stroke-width="5" />
+          <rect x="78" y="${fillY}" width="74" height="${fillH}" fill="#2563eb" opacity="0.65" />
+          <path d="M 78 ${top} L 78 ${bottom} L 152 ${bottom} L 152 ${top}" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+          ${ticks}
+          <text x="115" y="16" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e40af">大水壺（上限 ${maxL} L）</text>
+        </svg>`;
+    }
+
+    function svgFractionPizza(num, den) {
+      const cx = 100, cy = 96, r = 74;
+      let slices = '';
+      for (let i = 0; i < den; i++) {
+        const a1 = (i * 2 * Math.PI) / den - Math.PI / 2;
+        const a2 = ((i + 1) * 2 * Math.PI) / den - Math.PI / 2;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const fill = i < num ? '#f59e0b' : '#f1f5f9';
+        slices += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${fill}" stroke="#ffffff" stroke-width="2" />`;
+      }
+      return `
+        <svg class="diagram" viewBox="0 0 200 192" aria-label="披薩分數圖">
+          ${slices}
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#b45309" stroke-width="3" />
+        </svg>`;
+    }
+
+    function svgFractionBar(num, den) {
+      const w = 240, h = 48, startX = 10, startY = 20;
+      const segW = w / den;
+      let rects = '';
+      for (let i = 0; i < den; i++) {
+        rects += `<rect x="${startX + i * segW}" y="${startY}" width="${segW}" height="${h}" fill="${i < num ? '#f59e0b' : '#f1f5f9'}" stroke="#b45309" stroke-width="2" />`;
+      }
+      return `<svg class="diagram" viewBox="0 0 260 88" aria-label="長條分數圖">${rects}</svg>`;
+    }
+
+    /* =====================================================================
+       4. 總覽分頁（5–9 單元重點教學速查卡 ＋ 內嵌除法直式演示）
+       ===================================================================== */
+    function renderOverview() {
+      const dq = Math.floor(state.ovDivDividend / state.ovDivDivisor);
+      const dprod = dq * state.ovDivDivisor;
+      const drem = state.ovDivDividend - dprod;
+      const dStepMsgs = [
+        '準備開始：找出最接近但不超過被除數的乘法。',
+        `步驟 1【商】：${state.ovDivDivisor} × ${dq} ＝ ${dprod}，商寫 ${dq}！`,
+        `步驟 2【乘】：把 ${dprod} 寫在被除數下方。`,
+        `步驟 3【減】：${state.ovDivDividend} － ${dprod} ＝ ${drem}（餘數 ${drem} ＜ 除數 ${state.ovDivDivisor}）`
+      ];
+
+      const teaches = [
+        {
+          tab: 'u5', color: 'var(--blue)', bg: 'var(--blue-soft)', badge: '第五單元', title: '📐 角',
+          points: [
+            '<strong>角的組成：</strong>1 個頂點 ＋ 2 條直直的邊。',
+            '<strong>常見陷阱：</strong>角的大小<strong>只跟張開程度有關</strong>，跟邊的長短完全無關！',
+            '<strong>三種角判別：</strong>以三角板直角為準，比直角小＝<strong>銳角</strong>、一樣大＝<strong>直角</strong>、比直角大＝<strong>鈍角</strong>。'
+          ]
+        },
+        {
+          tab: 'u6', color: 'var(--emerald)', bg: 'var(--emerald-soft)', badge: '第六單元', title: '🟩 面積',
+          points: [
+            '<strong>1 平方公分（1 cm²）：</strong>邊長 1 公分的正方形面積就是 1 cm²。',
+            '<strong>切割與拼湊：</strong>2 個一樣大的半格（三角形或長方形）＝ <strong>1 整格</strong>。',
+            '<strong>觀念提醒：</strong>面積相同的圖形，周長不一定一樣長。'
+          ]
+        },
+        {
+          tab: 'u7', color: 'var(--amber)', bg: 'var(--amber-soft)', badge: '第七單元', title: '➗ 除法',
+          points: [
+            '<strong>直式口訣：</strong><strong>「商 → 乘 → 減」</strong>；驗算：<strong>除數 × 商 ＋ 餘數 ＝ 被除數</strong>。',
+            '<strong>餘數鐵則：</strong>餘數<strong>一定要比除數小</strong>（否則代表還能再分一次）。',
+            '<strong>商要不要 +1：</strong>披薩／坐車／帳篷／裝箱 → <strong>商要 +1</strong>；剪緞帶／裝滿幾袋 → <strong>商不 +1</strong>。'
+          ],
+          extra: `
+            <div style="background:var(--amber-soft);border:1px solid #fde68a;border-radius:10px;padding:8px;margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <div style="font-size:0.78rem;font-weight:900;color:#92400e;">📊 除法直式演示（商 → 乘 → 減）</div>
+              <div style="font-family:monospace;font-size:1.25rem;font-weight:900;line-height:1.35;">
+                <div style="padding-left:40px;color:${state.ovDivStep >= 1 ? '#2563eb' : 'transparent'};">${dq}</div>
+                <div style="border-top:3px solid #0f172a;margin-left:28px;padding-left:6px;position:relative;">
+                  <span style="position:absolute;left:-30px;top:-4px;color:#ef4444;">${state.ovDivDivisor})</span>${state.ovDivDividend}
+                </div>
+                <div style="padding-left:34px;color:${state.ovDivStep >= 2 ? '#10b981' : 'transparent'};border-bottom:${state.ovDivStep >= 3 ? '3px solid #0f172a' : 'none'};">${dprod}</div>
+                <div style="padding-left:40px;color:${state.ovDivStep >= 3 ? '#d97706' : 'transparent'};">${drem}</div>
+              </div>
+              <div style="font-size:0.76rem;font-weight:800;color:#78350f;text-align:center;">${dStepMsgs[state.ovDivStep]}</div>
+              <div class="btn-row" style="justify-content:center;">
+                <button class="btn btn-xs btn-soft" onclick="state.ovDivStep=Math.max(0,state.ovDivStep-1); renderOverview();">◀ 上一步</button>
+                <button class="btn btn-xs btn-amber" onclick="state.ovDivStep=Math.min(3,state.ovDivStep+1); renderOverview();">下一步 ▶</button>
+                <button class="btn btn-xs btn-soft" onclick="state.ovDivDividend=12+Math.floor(Math.random()*65); state.ovDivDivisor=2+Math.floor(Math.random()*8); state.ovDivStep=0; renderOverview();">🎲 換一題</button>
+              </div>
+            </div>`
+        },
+        {
+          tab: 'u8', color: 'var(--blue)', bg: 'var(--blue-soft)', badge: '第八單元', title: '🧪 公升和毫升',
+          points: [
+            '<strong>關鍵換算：</strong><strong>1 公升 (L) ＝ 1000 毫升 (mL)</strong>。',
+            '<strong>量杯報讀：</strong>先看清楚一大格是多少、平分成幾小格，再算出每一小格刻度。',
+            '<strong>加減進借位：</strong>毫升滿 <strong>1000</strong> 進 1 公升；不夠減向公升借 1 當 <strong>1000</strong> 毫升再減。'
+          ]
+        },
+        {
+          tab: 'u9', color: 'var(--amber)', bg: 'var(--amber-soft)', badge: '第九單元', title: '🍕 分數',
+          points: [
+            '<strong>關鍵前提：</strong>一定要<strong>「平分」</strong>（每份一樣大）才能用分數表示。',
+            '<strong>名詞意義：</strong><strong>分子</strong>（取了幾份）／<strong>分母</strong>（平分成幾份）；分子為 1 叫單位分數。',
+            '<strong>重要觀念：</strong>分子＝分母（如 4/4）就等於 <strong>1</strong>；同分母比大小，分子越大就越大。'
+          ]
+        }
+      ];
+
+      document.getElementById('panel-overview').innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg,#eff6ff,#ecfdf5);border-color:#bfdbfe;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="font-weight:900;font-size:0.95rem;">🎯 康軒版三上數學 5–9 單元重點速查</div>
+          <div class="btn-row">
+            <button class="btn btn-xs btn-blue" onclick="switchTab('quiz')">🚀 挑戰 200 題</button>
+            <button class="btn btn-xs btn-emerald" onclick="switchTab('exam')">🖨️ A4 模擬考卷</button>
+          </div>
+        </div>
+        <div class="teach-grid">
+          ${teaches.map(t => `
+            <article class="teach-card" style="border-top:4px solid ${t.color};">
+              <h3>
+                <span style="color:${t.color};">${t.title}</span>
+                <span class="badge" style="background:${t.bg};color:${t.color};">${t.badge}</span>
+              </h3>
+              <ul class="teach-list">
+                ${t.points.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+              ${t.extra || ''}
+              <div class="teach-footer">
+                <button class="btn btn-xs" style="background:${t.color};color:#fff;" onclick="switchTab('${t.tab}')">去練習本單元 →</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>`;
+    }
+
+    /* =====================================================================
+       5. 第五單元：角（無「把邊變長」）
+       ===================================================================== */
+    function angleKind(deg) { return deg < 90 ? '銳角' : deg === 90 ? '直角' : '鈍角'; }
+    function renderU5() {
+      const kind = angleKind(state.u5Deg);
+      document.getElementById('panel-u5').innerHTML = `
+        <div class="lab-card">
+          <div class="lab-header">
+            <h2>📐 5 角・互動練習</h2>
+            <button class="lab-unit-pill" onclick="quickUnitQuiz('u5')">本單元 40 題 →</button>
+          </div>
+          <div class="lab-stage">
+            <div class="lab-stage-top">
+              <button class="mini-pill" style="background:${state.u5ShowSetSquare ? 'var(--blue)' : '#fff'};color:${state.u5ShowSetSquare ? '#fff' : 'var(--text)'};border:1px solid #cbd5e1;" onclick="state.u5ShowSetSquare=!state.u5ShowSetSquare; renderU5();">📐 ${state.u5ShowSetSquare ? '隱藏' : '顯示'}三角板</button>
+              <button class="mini-pill" style="background:#fff;color:var(--text);border:1px solid #cbd5e1;" onclick="state.u5Rot=(state.u5Rot+30)%360; renderU5();">🔄 旋轉</button>
+            </div>
+            ${svgAngle(state.u5Deg, state.u5Rot, state.u5ShowSetSquare).replace('class="diagram"', 'class="diagram diagram-angle"')}
+          </div>
+          <div class="lab-toolbar">
+            <button class="btn-toggle ${!state.u5Hide ? 'showing' : ''}" onclick="state.u5Hide=!state.u5Hide; state.u5Fb=''; renderU5();">
+              ${state.u5Hide ? '👀 顯示答案' : '🙈 隱藏答案'}
+            </button>
+            <button class="btn-next" onclick="u5Random()">🎲 下一題</button>
+          </div>
+          <div class="lab-answer-box">
+            ${state.u5Hide ? `
+              <div style="font-weight:900;font-size:0.88rem;text-align:center;">❓ 請問這個角是什麼角？</div>
+              <div class="btn-row-equal">
+                ${['銳角', '直角', '鈍角'].map(k => `<button class="lab-choice-btn" onclick="u5Guess('${k}')">${k}</button>`).join('')}
+              </div>
+              ${state.u5Fb ? `<div class="feedback ${state.u5FbOk ? 'fb-ok' : 'fb-err'}">${state.u5Fb}</div>` : ''}
+            ` : `
+              <div style="font-size:1.25rem;font-weight:900;color:var(--blue);text-align:center;">${state.u5Deg}°（${kind}）</div>
+              <input type="range" min="10" max="170" step="5" value="${state.u5Deg}" oninput="state.u5Deg=Number(this.value); renderU5();" />
+            `}
+          </div>
+        </div>`;
+    }
+    function u5Random() {
+      const pool = [30, 45, 60, 75, 90, 90, 105, 120, 135, 150];
+      state.u5Deg = pool[Math.floor(Math.random() * pool.length)];
+      state.u5Rot = [0, 20, -25, 45, 180][Math.floor(Math.random() * 5)];
+      state.u5Hide = true; state.u5Fb = '';
+      renderU5();
+    }
+    function u5Guess(k) {
+      const ans = angleKind(state.u5Deg);
+      if (k === ans) {
+        state.u5FbOk = true; state.u5Fb = `✅ 答對了！是 ${ans}（${state.u5Deg}°）！`;
+        addStar(); toast('答對了！⭐ +1');
+      } else {
+        state.u5FbOk = false; state.u5Fb = `❌ 再用三角板比比看，其實是「${ans}」。`;
+      }
+      renderU5();
+    }
+
+    /* =====================================================================
+       6. 第六單元：面積（純看圖算面積，單一 1×1 正方形 SVG + 內建鍵盤）
+       ===================================================================== */
+    function u6Neighbors(idx) {
+      const r = Math.floor(idx / 6), c = idx % 6, out = [];
+      if (r > 0) out.push(idx - 6);
+      if (r < 5) out.push(idx + 6);
+      if (c > 0) out.push(idx - 1);
+      if (c < 5) out.push(idx + 1);
+      return out;
+    }
+    function u6Stats() {
+      let fullCount = 0, halfCount = 0;
+      state.u6Grid.forEach(v => { if (v === 'full') fullCount++; else if (v) halfCount++; });
+      return { fullCount, halfCount, total: fullCount + halfCount * 0.5 };
+    }
+    function u6GenerateShape() {
+      const g = Array(36).fill('');
+      const starts = [14, 15, 20, 21];
+      const start = starts[Math.floor(Math.random() * starts.length)];
+      const fullTarget = 3 + Math.floor(Math.random() * 5);
+      const fullSet = new Set([start]);
+      g[start] = 'full';
+      while (fullSet.size < fullTarget) {
+        const cands = [];
+        fullSet.forEach(i => u6Neighbors(i).forEach(nb => {
+          if (!fullSet.has(nb) && !cands.includes(nb)) cands.push(nb);
+        }));
+        if (!cands.length) break;
+        const pick = cands[Math.floor(Math.random() * cands.length)];
+        fullSet.add(pick); g[pick] = 'full';
+      }
+      const border = [];
+      fullSet.forEach(i => u6Neighbors(i).forEach(nb => {
+        if (!fullSet.has(nb) && !border.includes(nb)) border.push(nb);
+      }));
+      // 確保半格數量永遠是偶數
+      const halfCount = border.length >= 4 && Math.random() > 0.4 ? 4 : (border.length >= 2 ? 2 : 0);
+      border.sort(() => Math.random() - 0.5).slice(0, halfCount).forEach(nb => {
+        const r = Math.floor(nb / 6), c = nb % 6;
+        const adj = u6Neighbors(nb).find(a => fullSet.has(a));
+        const ar = Math.floor(adj / 6), ac = adj % 6;
+        if (Math.random() > 0.5) {
+          g[nb] = ar < r ? 'rect-t' : ar > r ? 'rect-b' : ac < c ? 'rect-l' : 'rect-r';
+        } else {
+          g[nb] = ar < r ? (Math.random() > 0.5 ? 'tri-tl' : 'tri-tr')
+                : ar > r ? (Math.random() > 0.5 ? 'tri-bl' : 'tri-br')
+                : ac < c ? (Math.random() > 0.5 ? 'tri-tl' : 'tri-bl')
+                : (Math.random() > 0.5 ? 'tri-tr' : 'tri-br');
+        }
+      });
+      state.u6Grid = g; state.u6ShowHint = false; state.u6Input = ''; state.u6Fb = ''; state.u6FbOk = null;
+    }
+    function renderU6() {
+      const { fullCount, halfCount, total } = u6Stats();
+      document.getElementById('panel-u6').innerHTML = `
+        <div class="lab-card">
+          <div class="lab-header">
+            <h2>🟩 6 面積・互動練習</h2>
+            <button class="lab-unit-pill" onclick="quickUnitQuiz('u6')">本單元 40 題 →</button>
+          </div>
+          <div class="lab-stage">
+            <div class="area-svg-wrap">${svgAreaBoard(state.u6Grid)}</div>
+          </div>
+          <div class="lab-toolbar">
+            <button class="btn-toggle ${state.u6ShowHint ? 'showing' : ''}" onclick="state.u6ShowHint=!state.u6ShowHint; renderU6();">
+              ${state.u6ShowHint ? '🙈 隱藏答案' : '👀 顯示答案'}
+            </button>
+            <button class="btn-next" onclick="closeNumPad(); u6GenerateShape(); renderU6();">🎲 下一題</button>
+          </div>
+          <div class="lab-answer-box">
+            <div class="lab-answer-row">
+              <strong style="font-size:0.88rem;">每格 1×1 cm²，面積：</strong>
+              <input type="text" readonly inputmode="none" data-field="u6Input" class="num-field ${state.activeField === 'u6Input' ? 'active' : ''}" placeholder="點此輸入" value="${state.u6Input}" onclick="openNumPad('u6Input','面積 (cm²)')" />
+              <strong style="font-size:0.88rem;">cm²</strong>
+              <button class="lab-check-btn" onclick="u6Check()">檢查答案</button>
+            </div>
+            ${state.u6Fb ? `<div class="feedback ${state.u6FbOk ? 'fb-ok' : 'fb-err'}">${state.u6Fb}</div>` : ''}
+            ${state.u6ShowHint ? `
+              <div class="feedback fb-hint">
+                👀 解答：完整格 <strong>${fullCount}</strong> ＋ 半格 <strong>${halfCount}</strong>（＝${halfCount / 2}）＝ <strong>${total} cm²</strong>
+              </div>
+            ` : ''}
+          </div>
+        </div>`;
+    }
+    function u6Check() {
+      if (state.u6Input === '') { toast('請點輸入框用下方鍵盤輸入數字！'); return; }
+      const { fullCount, halfCount, total } = u6Stats();
+      if (Number(state.u6Input) === total) {
+        state.u6FbOk = true; state.u6Fb = `✅ 答對了！完整 ${fullCount} ＋ 半格 ${halfCount}（＝${halfCount/2}）＝ ${total} cm²！`;
+        addStar(); toast('答對了！⭐ +1');
+      } else {
+        state.u6FbOk = false; state.u6Fb = `❌ 再數數看，可點「👀 顯示答案」。`;
+      }
+      renderU6();
+    }
+
+    /* =====================================================================
+       7. 第七單元：除法（純情境商餘與 +1 判斷 + 內建鍵盤）
+       ===================================================================== */
+    const U7_SCENARIOS = [
+      { text: '23 位小朋友吃披薩，每 4 人分 1 個，最少要買幾個？', dividend: 23, divisor: 4, needPlus1: true, unit: '個' },
+      { text: '26 位學生郊遊，每輛車坐 4 人，最少要幾輛車？', dividend: 26, divisor: 4, needPlus1: true, unit: '輛' },
+      { text: '35 顆蘋果，每 6 顆裝滿 1 袋，最多裝滿幾袋？', dividend: 35, divisor: 6, needPlus1: false, unit: '袋' },
+      { text: '彩帶長 31 公分，每 5 公分剪一段，最多剪幾段？', dividend: 31, divisor: 5, needPlus1: false, unit: '段' },
+      { text: '29 位客人，每桌坐 4 人，最少要幾張桌子？', dividend: 29, divisor: 4, needPlus1: true, unit: '張' },
+      { text: '19 位同學露營，每頂帳篷睡 3 人，最少要幾頂？', dividend: 19, divisor: 3, needPlus1: true, unit: '頂' }
+    ];
+    function renderU7() {
+      const s = state.u7Scenario;
+      const sq = Math.floor(s.dividend / s.divisor), sr = s.dividend % s.divisor;
+      document.getElementById('panel-u7').innerHTML = `
+        <div class="lab-card">
+          <div class="lab-header">
+            <h2>➗ 7 除法・互動練習</h2>
+            <button class="lab-unit-pill" onclick="quickUnitQuiz('u7')">本單元 40 題 →</button>
+          </div>
+          <div class="lab-stage" style="padding:18px;">
+            <div style="font-size:2rem;line-height:1;">${s.needPlus1 ? '🍕' : '🛍️'}</div>
+            <p style="font-size:1.06rem;font-weight:900;color:var(--text);text-align:center;line-height:1.55;max-width:460px;">${s.text}</p>
+          </div>
+          <div class="lab-toolbar">
+            <button class="btn-toggle ${state.u7ShowAns ? 'showing' : ''}" onclick="state.u7ShowAns=!state.u7ShowAns; renderU7();">
+              ${state.u7ShowAns ? '🙈 隱藏答案' : '👀 顯示答案'}
+            </button>
+            <button class="btn-next" onclick="closeNumPad(); u7NewScenario();">🎲 下一題</button>
+          </div>
+          <div class="lab-answer-box">
+            <div class="lab-answer-row">
+              <strong>商</strong>
+              <input type="text" readonly inputmode="none" data-field="u7AnsQ" class="num-field sm ${state.activeField === 'u7AnsQ' ? 'active' : ''}" placeholder="?" value="${state.u7AnsQ}" onclick="openNumPad('u7AnsQ','商')" />
+              <strong>餘</strong>
+              <input type="text" readonly inputmode="none" data-field="u7AnsR" class="num-field sm ${state.activeField === 'u7AnsR' ? 'active' : ''}" placeholder="?" value="${state.u7AnsR}" onclick="openNumPad('u7AnsR','餘數')" />
+              <button class="lab-check-btn" onclick="u7CheckScenario()">檢查答案</button>
+            </div>
+            <div class="btn-row-equal" style="max-width:300px;margin:0 auto;">
+              <button class="lab-choice-btn ${state.u7AnsNeedPlus === true ? 'selected' : ''}" onclick="state.u7AnsNeedPlus=true; renderU7();">商要 +1</button>
+              <button class="lab-choice-btn ${state.u7AnsNeedPlus === false ? 'selected' : ''}" onclick="state.u7AnsNeedPlus=false; renderU7();">商不加 1</button>
+            </div>
+            ${state.u7Fb ? `<div class="feedback ${state.u7FbOk ? 'fb-ok' : 'fb-err'}">${state.u7Fb}</div>` : ''}
+            ${state.u7ShowAns ? `
+              <div class="feedback fb-hint">
+                👀 ${s.dividend} ÷ ${s.divisor} ＝ <strong>${sq}</strong> … <strong>${sr}</strong>，${s.needPlus1 ? `<strong>商要 +1</strong> → 共 <strong>${sq + 1} ${s.unit}</strong>` : `<strong>商不加 1</strong> → 共 <strong>${sq} ${s.unit}</strong>`}
+              </div>
+            ` : ''}
+          </div>
+        </div>`;
+    }
+    function u7NewScenario() {
+      state.u7Scenario = U7_SCENARIOS[Math.floor(Math.random() * U7_SCENARIOS.length)];
+      state.u7AnsQ = ''; state.u7AnsR = ''; state.u7AnsNeedPlus = null; state.u7Fb = ''; state.u7ShowAns = false;
+      renderU7();
+    }
+    function u7CheckScenario() {
+      const s = state.u7Scenario;
+      const q = Math.floor(s.dividend / s.divisor), r = s.dividend % s.divisor;
+      if (state.u7AnsQ === '' || state.u7AnsR === '' || state.u7AnsNeedPlus === null) {
+        toast('請填商、餘數並選要不要加1'); return;
+      }
+      if (Number(state.u7AnsQ) === q && Number(state.u7AnsR) === r && state.u7AnsNeedPlus === s.needPlus1) {
+        state.u7FbOk = true; state.u7Fb = `✅ 正確！${s.dividend}÷${s.divisor}=${q}…${r}，答案 ${s.needPlus1 ? q + 1 : q} ${s.unit}！`;
+        addStar(); toast('答對了！⭐ +1');
+      } else {
+        state.u7FbOk = false; state.u7Fb = `❌ 其實是商 ${q} 餘 ${r}，而且「${s.needPlus1 ? '要加1' : '不加1'}」。`;
+      }
+      renderU7();
+    }
+
+    /* =====================================================================
+       8. 第八單元：公升和毫升（小量杯 + 大水壺雙模式 + 內建鍵盤）
+       ===================================================================== */
+    function renderU8() {
+      const isJug = state.u8Mode === 'jug';
+      document.getElementById('panel-u8').innerHTML = `
+        <div class="lab-card">
+          <div class="lab-header">
+            <h2>🧪 8 公升和毫升・互動練習</h2>
+            <button class="lab-unit-pill" onclick="quickUnitQuiz('u8')">本單元 40 題 →</button>
+          </div>
+          <div class="lab-stage">
+            <div class="lab-stage-top">
+              <div class="mini-pill-group">
+                <button class="mini-pill ${!isJug ? 'active' : ''}" onclick="closeNumPad(); state.u8Mode='cup'; state.u8Fb=''; renderU8();">mL</button>
+                <button class="mini-pill ${isJug ? 'active' : ''}" onclick="closeNumPad(); state.u8Mode='jug'; state.u8Fb=''; renderU8();">L+mL</button>
+              </div>
+              <div class="mini-pill-group">
+                ${!isJug
+                  ? [10, 50, 100].map(s => `<button class="mini-pill ${state.u8CupStep === s ? 'active' : ''}" onclick="state.u8CupStep=${s}; state.u8CupVal=Math.min(state.u8CupVal,s===10?200:s===50?500:1000); renderU8();">${s}</button>`).join('')
+                  : [1, 2, 3, 4, 5].map(l => `<button class="mini-pill ${state.u8JugMaxL === l ? 'active' : ''}" onclick="state.u8JugMaxL=${l}; state.u8JugL=Math.min(state.u8JugL,l-1); renderU8();">${l}L</button>`).join('')}
+              </div>
+            </div>
+            ${isJug ? svgJug(state.u8JugMaxL, state.u8JugL, state.u8JugMl) : svgCup(state.u8CupVal, state.u8CupStep)}
+          </div>
+          <div class="lab-toolbar">
+            <button class="btn-toggle ${!state.u8Hide ? 'showing' : ''}" onclick="closeNumPad(); state.u8Hide=!state.u8Hide; state.u8Fb=''; renderU8();">
+              ${state.u8Hide ? '👀 顯示答案' : '🙈 隱藏答案'}
+            </button>
+            <button class="btn-next" onclick="closeNumPad(); u8Random();">🎲 下一題</button>
+          </div>
+          <div class="lab-answer-box">
+            ${state.u8Hide ? `
+              <div class="lab-answer-row">
+                ${isJug ? `<input type="text" readonly inputmode="none" data-field="u8InL" class="num-field sm ${state.activeField === 'u8InL' ? 'active' : ''}" placeholder="?" value="${state.u8InL}" onclick="openNumPad('u8InL','公升 (L)')" /><strong>L</strong>` : ''}
+                <input type="text" readonly inputmode="none" data-field="u8InMl" class="num-field ${state.activeField === 'u8InMl' ? 'active' : ''}" placeholder="?" value="${state.u8InMl}" onclick="openNumPad('u8InMl','毫升 (mL)')" /><strong>mL</strong>
+                <button class="lab-check-btn" onclick="u8Check()">檢查答案</button>
+              </div>
+              ${state.u8Fb ? `<div class="feedback ${state.u8FbOk ? 'fb-ok' : 'fb-err'}">${state.u8Fb}</div>` : ''}
+            ` : `
+              <div style="font-size:1.25rem;font-weight:900;color:var(--blue);text-align:center;">${isJug ? `${state.u8JugL} L ${state.u8JugMl} mL` : `${state.u8CupVal} mL`}</div>
+              ${isJug ? `
+                <input type="range" min="0" max="${state.u8JugMaxL - 1}" step="1" value="${state.u8JugL}" oninput="state.u8JugL=Number(this.value); renderU8();" />
+                <input type="range" min="0" max="900" step="100" value="${state.u8JugMl}" oninput="state.u8JugMl=Number(this.value); renderU8();" />
+              ` : `
+                <input type="range" min="0" max="${state.u8CupStep === 10 ? 200 : state.u8CupStep === 50 ? 500 : 1000}" step="${state.u8CupStep}" value="${state.u8CupVal}" oninput="state.u8CupVal=Number(this.value); renderU8();" />
+              `}
+            `}
+          </div>
+        </div>`;
+    }
+    function u8Random() {
+      if (state.u8Mode === 'jug') {
+        state.u8JugL = Math.floor(Math.random() * state.u8JugMaxL);
+        state.u8JugMl = (1 + Math.floor(Math.random() * 9)) * 100;
+      } else {
+        const max = state.u8CupStep === 10 ? 200 : state.u8CupStep === 50 ? 500 : 1000;
+        const n = Math.floor(max / state.u8CupStep);
+        state.u8CupVal = (1 + Math.floor(Math.random() * (n - 1))) * state.u8CupStep;
+      }
+      state.u8Hide = true; state.u8InL = ''; state.u8InMl = ''; state.u8Fb = '';
+      renderU8();
+    }
+    function u8Check() {
+      if (state.u8Mode === 'jug') {
+        if (state.u8InL === '' || state.u8InMl === '') { toast('請輸入 L 與 mL'); return; }
+        if (Number(state.u8InL) === state.u8JugL && Number(state.u8InMl) === state.u8JugMl) {
+          state.u8FbOk = true; state.u8Fb = `✅ 正確！${state.u8JugL}L ${state.u8JugMl}mL！`;
+          addStar(); toast('答對了！⭐ +1');
+        } else {
+          state.u8FbOk = false; state.u8Fb = `❌ 正確是 ${state.u8JugL}L ${state.u8JugMl}mL。`;
+        }
+      } else {
+        if (state.u8InMl === '') { toast('請輸入 mL'); return; }
+        if (Number(state.u8InMl) === state.u8CupVal) {
+          state.u8FbOk = true; state.u8Fb = `✅ 正確！${state.u8CupVal} mL！`;
+          addStar(); toast('答對了！⭐ +1');
+        } else {
+          state.u8FbOk = false; state.u8Fb = `❌ 正確是 ${state.u8CupVal} mL。`;
+        }
+      }
+      renderU8();
+    }
+
+    /* =====================================================================
+       9. 第九單元：分數（SVG 披薩/長條 + 內建鍵盤）
+       ===================================================================== */
+    function renderU9() {
+      document.getElementById('panel-u9').innerHTML = `
+        <div class="lab-card">
+          <div class="lab-header">
+            <h2>🍕 9 分數・互動練習</h2>
+            <button class="lab-unit-pill" onclick="quickUnitQuiz('u9')">本單元 40 題 →</button>
+          </div>
+          <div class="lab-stage">
+            <div class="lab-stage-top">
+              <div class="mini-pill-group">
+                <button class="mini-pill ${state.u9Shape === 'pizza' ? 'active' : ''}" onclick="state.u9Shape='pizza'; renderU9();">圓形</button>
+                <button class="mini-pill ${state.u9Shape === 'bar' ? 'active' : ''}" onclick="state.u9Shape='bar'; renderU9();">長條</button>
+              </div>
+              <span></span>
+            </div>
+            ${state.u9Shape === 'pizza' ? svgFractionPizza(state.u9Num, state.u9Den) : svgFractionBar(state.u9Num, state.u9Den)}
+          </div>
+          <div class="lab-toolbar">
+            <button class="btn-toggle ${!state.u9Hide ? 'showing' : ''}" onclick="closeNumPad(); state.u9Hide=!state.u9Hide; state.u9Fb=''; renderU9();">
+              ${state.u9Hide ? '👀 顯示答案' : '🙈 隱藏答案'}
+            </button>
+            <button class="btn-next" onclick="closeNumPad(); u9Random();">🎲 下一題</button>
+          </div>
+          <div class="lab-answer-box">
+            ${state.u9Hide ? `
+              <div class="lab-answer-row" style="gap:10px;">
+                <div style="display:inline-flex;flex-direction:column;align-items:center;gap:3px;">
+                  <input type="text" readonly inputmode="none" data-field="u9InNum" class="num-field frac ${state.activeField === 'u9InNum' ? 'active' : ''}" placeholder="分子" value="${state.u9InNum}" onclick="openNumPad('u9InNum','分子')" />
+                  <div style="width:74px;height:2.5px;background:var(--text);"></div>
+                  <input type="text" readonly inputmode="none" data-field="u9InDen" class="num-field frac ${state.activeField === 'u9InDen' ? 'active' : ''}" placeholder="分母" value="${state.u9InDen}" onclick="openNumPad('u9InDen','分母')" />
+                </div>
+                <button class="lab-check-btn" onclick="u9Check()">檢查答案</button>
+              </div>
+              ${state.u9Fb ? `<div class="feedback ${state.u9FbOk ? 'fb-ok' : 'fb-err'}">${state.u9Fb}</div>` : ''}
+            ` : `
+              <div style="font-size:1.25rem;font-weight:900;color:var(--blue);text-align:center;">${state.u9Num} / ${state.u9Den}（${state.u9Den}分之${state.u9Num}）</div>
+              <input type="range" min="2" max="10" step="1" value="${state.u9Den}" oninput="state.u9Den=Number(this.value); state.u9Num=Math.min(state.u9Num,state.u9Den); renderU9();" />
+              <input type="range" min="1" max="${state.u9Den}" step="1" value="${state.u9Num}" oninput="state.u9Num=Number(this.value); renderU9();" />
+            `}
+          </div>
+        </div>`;
+    }
+    function u9Random() {
+      state.u9Den = 2 + Math.floor(Math.random() * 9);
+      state.u9Num = 1 + Math.floor(Math.random() * state.u9Den);
+      state.u9Hide = true; state.u9InNum = ''; state.u9InDen = ''; state.u9Fb = '';
+      renderU9();
+    }
+    function u9Check() {
+      if (state.u9InNum === '' || state.u9InDen === '') { toast('請輸入分子和分母'); return; }
+      if (Number(state.u9InNum) === state.u9Num && Number(state.u9InDen) === state.u9Den) {
+        state.u9FbOk = true; state.u9Fb = `✅ 正確！是 ${state.u9Num}/${state.u9Den}！`;
+        addStar(); toast('答對了！⭐ +1');
+      } else {
+        state.u9FbOk = false; state.u9Fb = `❌ 分母是總份數、分子是塗色份數。`;
+      }
+      renderU9();
+    }
+
+    /* =====================================================================
+       10. 200 題大題庫產生器（每單元精準 40 題 = 200 題）
+       ===================================================================== */
+    function buildQuestionBank() {
+      const bank = [];
+      let id = 1;
+      const push = (unit, diff, q, opts, ans, exp, svg = '') => bank.push({ id: id++, unit, diff, q, opts, ans, exp, svg });
+
+      // U5: 角 (40)
+      [25,30,40,45,50,60,70,75,80,90,90,90,95,100,110,120,130,135,140,150].forEach((d, i) => {
+        const k = angleKind(d);
+        push('u5', d === 80 || d === 95 ? 'hard' : 'basic',
+          `觀察下圖，這個張開 ${d}° 的角是什麼角？`,
+          ['銳角', '直角', '鈍角', '無法判斷'],
+          k === '銳角' ? 0 : k === '直角' ? 1 : 2,
+          `${d}° ${d < 90 ? '小於' : d === 90 ? '等於' : '大於'} 90°，是${k}。`, svgAngle(d, (i % 3) * 15, true));
+      });
+      for (let i = 0; i < 20; i++) {
+        if (i % 2 === 0) {
+          push('u5', 'hard', `把角的兩條邊畫長一點，這個角會怎麼樣？（#${i + 1}）`,
+            ['變大', '變小', '一樣大', '變直角'], 2, '角的大小只看張開程度，跟邊長無關。');
+        } else {
+          const item = ['三角板的直角', '正方形的角', '長方形的角', '時鐘 3 點夾角'][i % 4];
+          push('u5', 'basic', `請問「${item}」是什麼角？（#${i + 1}）`,
+            ['銳角', '直角', '鈍角', '平角'], 1, `${item}等於 90°，是直角。`);
+        }
+      }
+
+      // U6: 面積 (40)
+      for (let i = 0; i < 40; i++) {
+        const full = 3 + (i % 9), halves = (i % 4) * 2, total = full + halves / 2;
+        push('u6', halves > 0 ? 'hard' : 'basic',
+          `由 ${full} 個完整 1cm² 方格和 ${halves} 個半格拼成，面積是多少？`,
+          [`${total} cm²`, `${total + 1} cm²`, `${full + halves} cm²`, `${Math.max(1, total - 1)} cm²`],
+          0, `${full} ＋ ${halves}/2 ＝ ${total} cm²。`);
+      }
+
+      // U7: 除法 (40)
+      for (let i = 0; i < 40; i++) {
+        const div = 3 + (i % 7), q = 3 + (i % 6), r = 1 + (i % (div - 1)), n = div * q + r;
+        if (i < 15) {
+          push('u7', 'hard', `${n} 人吃披薩，每 ${div} 人分 1 個，最少要買幾個？`,
+            [`${q} 個`, `${q + 1} 個`, `${q + 2} 個`, `${Math.max(1, q - 1)} 個`],
+            1, `${n}÷${div}=${q}…${r}，剩下的 ${r} 人也要吃，商要 +1。`);
+        } else if (i < 25) {
+          push('u7', 'hard', `${n} 顆糖果，每 ${div} 顆裝滿 1 袋，最多裝滿幾袋？`,
+            [`${q} 袋`, `${q + 1} 袋`, `${r} 袋`, `${q + 2} 袋`],
+            0, `${n}÷${div}=${q}…${r}，不夠裝滿 1 袋，商不加 1。`);
+        } else {
+          push('u7', 'basic', `計算 ${n} ÷ ${div} ＝ ？`,
+            [`${q} … ${r}`, `${q + 1} … ${r}`, `${q} … ${Math.max(0, r - 1)}`, `${q - 1} … ${r}`],
+            0, `${div}×${q}=${div * q}，${n}-${div * q}=${r}。`);
+        }
+      }
+
+      // U8: 公升和毫升 (40)
+      for (let i = 0; i < 40; i++) {
+        if (i < 15) {
+          const l = 1 + (i % 4), ml = (1 + (i % 9)) * 100;
+          push('u8', 'basic', `這個大水壺裡有多少水？`,
+            [`${l}L ${ml}mL`, `${l}L ${ml + 100}mL`, `${l + 1}L ${ml}mL`, `${ml}mL`],
+            0, `超過 ${l}L 又多了 ${ml}mL。`, svgJug(5, l, ml));
+        } else if (i < 30) {
+          const l = 1 + (i % 5), ml = (i % 9) * 100, total = l * 1000 + ml;
+          push('u8', 'hard', `${l} 公升 ${ml} 毫升 ＝ 多少毫升？`,
+            [`${total} mL`, `${l * 100 + ml} mL`, `${total + 100} mL`, `${l * 10 + ml} mL`],
+            0, `1L = 1000mL，${l}×1000 + ${ml} = ${total}mL。`);
+        } else {
+          const step = [10, 50, 100][i % 3], val = (2 + (i % 6)) * step;
+          push('u8', 'basic', `每小格 ${step} mL，目前有多少水？`,
+            [`${val} mL`, `${val + step} mL`, `${Math.max(0, val - step)} mL`, `${val * 2} mL`],
+            0, `共有 ${val / step} 格，共 ${val} mL。`, svgCup(val, step));
+        }
+      }
+
+      // U9: 分數 (40)
+      for (let i = 0; i < 40; i++) {
+        const den = 2 + (i % 9), num = 1 + (i % den);
+        if (i < 20) {
+          push('u9', 'basic', `披薩平分 ${den} 份，塗色部分是幾分之幾？`,
+            [`${num}/${den}`, `${den}/${num}`, `${Math.min(den, num + 1)}/${den}`, `1/${den}`],
+            0, `分母 ${den}、分子 ${num}。`, svgFractionPizza(num, den));
+        } else {
+          push('u9', i % 3 === 0 ? 'hard' : 'basic', `長條平分 ${den} 份，塗色是幾個 1/${den}？`,
+            [`${num} 個`, `${den} 個`, `${den - num} 個`, `${num + 1} 個`],
+            0, `${num}/${den} 有 ${num} 個 1/${den}。`, svgFractionBar(num, den));
+        }
+      }
+      return bank;
+    }
+    const BANK = buildQuestionBank();
+
+    /* =====================================================================
+       11. 200 題題庫測驗
+       ===================================================================== */
+    function renderQuiz() {
+      const panel = document.getElementById('panel-quiz');
+      if (!state.quizActive) {
+        const units = [['u5', '5 角'], ['u6', '6 面積'], ['u7', '7 除法'], ['u8', '8 公升毫升'], ['u9', '9 分數']];
+        panel.innerHTML = `
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:900;margin-bottom:6px;">📝 200 題大題庫挑戰</h2>
+            <strong style="font-size:0.84rem;">單元：</strong>
+            <div class="filter-chips">${units.map(([id, n]) => `<button class="chip ${state.quizUnits.includes(id) ? 'active' : ''}" onclick="toggleQuizUnit('${id}')">${n}</button>`).join('')}</div>
+            <strong style="font-size:0.84rem;">難度：</strong>
+            <div class="filter-chips">${[['all', '全部'], ['basic', '基礎'], ['hard', '進階陷阱']].map(([id, n]) => `<button class="chip ${state.quizDiff === id ? 'active' : ''}" onclick="state.quizDiff='${id}'; renderQuiz();">${n}</button>`).join('')}</div>
+            <strong style="font-size:0.84rem;">題數：</strong>
+            <div class="filter-chips">${[5, 10, 20, 40].map(n => `<button class="chip ${state.quizCount === n ? 'active' : ''}" onclick="state.quizCount=${n}; renderQuiz();">${n}題</button>`).join('')}</div>
+            <button class="btn btn-blue" style="width:100%;" onclick="startQuiz()">🚀 開始作答</button>
+          </div>`;
+        return;
+      }
+      if (state.quizIdx >= state.quizList.length) {
+        panel.innerHTML = `
+          <div class="card" style="text-align:center;padding:18px;">
+            <h2 style="font-size:1.3rem;font-weight:900;">🎉 完成！答對 ${state.quizScore} / ${state.quizList.length} 題</h2>
+            <div class="btn-row" style="justify-content:center;margin-top:12px;">
+              <button class="btn btn-blue" onclick="state.quizActive=false; renderQuiz();">再選一組</button>
+              <button class="btn btn-soft" onclick="switchTab('wrong')">看錯題本</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const q = state.quizList[state.quizIdx];
+      const answered = state.quizPicked !== null;
+      const letters = ['A', 'B', 'C', 'D'];
+      panel.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="badge" style="background:var(--blue-soft);color:var(--blue);">第 ${state.quizIdx + 1} / ${state.quizList.length} 題</span>
+            <button class="btn btn-xs btn-soft" onclick="state.quizActive=false; renderQuiz();">返回設定</button>
+          </div>
+          <h3 style="font-size:0.98rem;font-weight:900;margin-bottom:8px;">${q.q}</h3>
+          ${q.svg ? `<div style="text-align:center;margin-bottom:8px;">${q.svg}</div>` : ''}
+          <div>
+            ${q.opts.map((o, i) => {
+              let cls = '';
+              if (answered) { if (i === q.ans) cls = 'correct'; else if (i === state.quizPicked) cls = 'wrong'; }
+              return `<button class="quiz-option ${cls}" ${answered ? 'disabled' : ''} onclick="pickQuizAns(${i})">
+                <span class="opt-key">${letters[i]}</span><span>${o}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="feedback ${state.quizPicked === q.ans ? 'fb-ok' : 'fb-err'}" style="margin-top:6px;">
+              ${state.quizPicked === q.ans ? '✅ 答對！' : '❌ 答錯，已收錄錯題本。'} ${q.exp}
+            </div>
+            <button class="btn btn-blue" style="width:100%;margin-top:8px;" onclick="state.quizIdx++; state.quizPicked=null; renderQuiz();">下一題 ▶</button>
+          ` : ''}
+        </div>`;
+    }
+    function toggleQuizUnit(u) {
+      if (state.quizUnits.includes(u)) {
+        if (state.quizUnits.length === 1) { toast('至少選 1 單元'); return; }
+        state.quizUnits = state.quizUnits.filter(x => x !== u);
+      } else state.quizUnits.push(u);
+      renderQuiz();
+    }
+    function startQuiz() {
+      const pool = BANK.filter(q => state.quizUnits.includes(q.unit) && (state.quizDiff === 'all' || q.diff === state.quizDiff));
+      state.quizList = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(state.quizCount, pool.length));
+      state.quizIdx = 0; state.quizPicked = null; state.quizScore = 0; state.quizActive = true;
+      renderQuiz();
+    }
+    function pickQuizAns(i) {
+      const q = state.quizList[state.quizIdx];
+      state.quizPicked = i;
+      if (i === q.ans) { state.quizScore++; addStar(); }
+      else if (!state.wrongIds.includes(q.id)) { state.wrongIds.push(q.id); savePersist(); }
+      renderQuiz();
+    }
+
+    /* =====================================================================
+       12. 錯題本與 A4 模擬考卷列印
+       ===================================================================== */
+    function renderWrong() {
+      const items = BANK.filter(q => state.wrongIds.includes(q.id));
+      document.getElementById('panel-wrong').innerHTML = `
+        <div class="card">
+          <div class="unit-header">
+            <h2 style="color:var(--rose);">📕 錯題本（${items.length} 題）</h2>
+            <div class="btn-row">
+              ${items.length ? `<button class="btn btn-xs btn-blue" onclick="retryWrong()">🔁 全部重做</button>` : ''}
+              ${items.length ? `<button class="btn btn-xs btn-soft" onclick="state.wrongIds=[]; savePersist(); renderWrong();">清空</button>` : ''}
+            </div>
+          </div>
+          ${items.length === 0 ? `<p style="color:var(--muted);font-size:0.9rem;">目前沒有錯題，繼續保持！</p>` :
+            items.map(q => `<div class="exam-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <p style="font-weight:800;font-size:0.9rem;">${q.q}</p>
+                <p style="font-size:0.82rem;color:#065f46;">正解：${q.opts[q.ans]}（${q.exp}）</p>
+              </div>
+              <button class="btn btn-xs btn-soft" onclick="removeWrong(${q.id})">移除</button>
+            </div>`).join('')}
+        </div>`;
+    }
+    function removeWrong(id) {
+      state.wrongIds = state.wrongIds.filter(x => x !== id);
+      savePersist();
+      renderWrong();
+      toast('已從錯題本移除');
+    }
+    function retryWrong() {
+      state.quizList = BANK.filter(q => state.wrongIds.includes(q.id));
+      state.quizIdx = 0; state.quizPicked = null; state.quizScore = 0; state.quizActive = true;
+      switchTab('quiz');
+    }
+
+    function generateExam() {
+      const picked = [];
+      ['u5', 'u6', 'u7', 'u8', 'u9'].forEach(u => picked.push(...BANK.filter(q => q.unit === u).sort(() => Math.random() - 0.5).slice(0, 5)));
+      state.examList = picked;
+    }
+    function renderExam() {
+      if (!state.examList.length) generateExam();
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('panel-exam').innerHTML = `
+        <div class="card no-print">
+          <div class="btn-row-equal">
+            <button class="btn btn-xs btn-soft" onclick="generateExam(); renderExam();">🎲 重組25題</button>
+            <button class="btn btn-xs ${state.examShowAns ? 'btn-rose' : 'btn-emerald'}" onclick="state.examShowAns=!state.examShowAns; renderExam();">${state.examShowAns ? '🙈 藏解答' : '👀 看解答'}</button>
+            <button class="btn btn-xs btn-blue" onclick="window.print()">🖨️ 列印A4</button>
+          </div>
+        </div>
+        <div class="exam-sheet">
+          <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:10px;">
+            <h2 style="font-size:1.1rem;font-weight:900;">國小三上數學期末模擬考卷（第 5～9 單元）</h2>
+            <p style="font-size:0.8rem;">班級：______　座號：____　姓名：__________　得分：______</p>
+          </div>
+          ${state.examList.map((q, idx) => `
+            <div class="exam-item">
+              <p style="font-weight:800;font-size:0.9rem;">${idx + 1}. （　）${q.q}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.85rem;margin-top:2px;">
+                ${q.opts.map((o, i) => `<span>(${letters[i]}) ${o}</span>`).join('')}
+              </div>
+              ${state.examShowAns ? `<p style="font-size:0.8rem;color:#047857;font-weight:700;margin-top:2px;">答：(${letters[q.ans]}) ${q.opts[q.ans]} — ${q.exp}</p>` : ''}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderCurrent() {
+      switch (state.tab) {
+        case 'overview': renderOverview(); break;
+        case 'u5': renderU5(); break;
+        case 'u6': renderU6(); break;
+        case 'u7': renderU7(); break;
+        case 'u8': renderU8(); break;
+        case 'u9': renderU9(); break;
+        case 'quiz': renderQuiz(); break;
+        case 'wrong': renderWrong(); break;
+        case 'exam': renderExam(); break;
+      }
+    }
+
+    // 初始化
+    u6GenerateShape();
+    savePersist();
+    renderOverview();
+  </script>
+</body>
+</html>
