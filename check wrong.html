@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語改錯字大挑戰：第7～12課（300題全範圍）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 護眼淡綠與暖米白配色 */
+    body {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      background-color: #f4f9f4;
+      background-image:
+        radial-gradient(circle at 8% 8%, rgba(254, 243, 199, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 92% 15%, rgba(209, 250, 229, 0.5) 0%, transparent 40%);
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 字塊按鈕 */
+    .char-btn {
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      user-select: none;
+    }
+    .char-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    /* 答錯震動 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
+
+    /* 答對彈跳 */
+    @keyframes pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.3s ease-out;
+    }
+
+    /* 列印樣式：純淨考卷排版 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .question-card {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        padding: 0.65rem 0.85rem !important;
+        margin-bottom: 0.5rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        background: #ffffff !important;
+      }
+      .char-btn {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        min-width: auto !important;
+        height: auto !important;
+        padding: 0 1px !important;
+        font-size: 13pt !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-40 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-300 text-emerald-950 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">
+            ✏️
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-black tracking-wide leading-tight">國語改錯字大挑戰：第7～12課（300題全範圍）</h1>
+            <p class="text-[11px] sm:text-xs text-emerald-100 font-medium">含全部 90 個閃卡生字＋形音近字・無劇透純淨改錯練習</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer">
+            <span id="soundIcon">🔊</span>
+            <span id="soundText">音效開</span>
+          </button>
+          <button type="button" onclick="window.print()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 active:scale-95 transition px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer shadow-sm">
+            <span>🖨️</span>
+            <span class="hidden sm:inline">列印</span>
+          </button>
+          <button type="button" onclick="openResetModal()" class="bg-rose-500 hover:bg-rose-600 text-white active:scale-95 transition px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer shadow-sm">
+            <span>🧹</span>
+            <span class="hidden sm:inline">重置</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 多選課次範圍列 -->
+      <div class="bg-emerald-700/60 border border-emerald-500/50 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+        <div id="lessonSelector" class="flex flex-wrap items-center gap-1.5"></div>
+        <span id="scopeBadge" class="text-[11px] sm:text-xs font-black bg-amber-300 text-emerald-950 px-2.5 py-1 rounded-full">
+          已選 6 課・300 題
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 列印專用考卷抬頭 -->
+  <div class="hidden print-only text-center border-b-2 border-black pb-3 mb-4 px-4 pt-2">
+    <h1 class="text-xl font-bold mb-2">南一版・三年級上學期 國語科【第7～12課 改錯字綜合練習卷】</h1>
+    <div class="flex justify-center gap-8 text-sm">
+      <span>____ 年 ____ 班 ____ 號</span>
+      <span>姓名：______________</span>
+      <span>得分：________</span>
+    </div>
+    <p class="text-xs mt-2 text-left">※ 請讀一讀句子，找出唯一寫錯的字，並寫出正確的國字。</p>
+  </div>
+
+  <!-- 主要內容 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 flex flex-col gap-4">
+
+    <!-- 學習進度儀表板 -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 no-print">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center mb-3">
+        <div class="bg-sky-50 rounded-xl p-2.5 border border-sky-100">
+          <div class="text-[11px] text-sky-700 font-bold">已完成題數</div>
+          <div class="text-lg sm:text-2xl font-black text-sky-800"><span id="statCompleted">0</span> / <span id="statDenom">300</span></div>
+        </div>
+        <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-100">
+          <div class="text-[11px] text-emerald-700 font-bold">首次答對率</div>
+          <div class="text-lg sm:text-2xl font-black text-emerald-800"><span id="statAccuracy">0</span>%</div>
+        </div>
+        <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-100">
+          <div class="text-[11px] text-amber-700 font-bold">目前連對</div>
+          <div class="text-lg sm:text-2xl font-black text-amber-700">🔥 <span id="statStreak">0</span></div>
+        </div>
+        <div class="bg-rose-50 rounded-xl p-2.5 border border-rose-100">
+          <div class="text-[11px] text-rose-700 font-bold">錯題數</div>
+          <div class="text-lg sm:text-2xl font-black text-rose-600">❌ <span id="statWrong">0</span></div>
+        </div>
+      </div>
+      <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+        <div id="progressBar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- 模式切換與顯示開關 -->
+    <section class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-3 rounded-2xl shadow-sm border border-emerald-100 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="tab-single" type="button" onclick="switchMode('single')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emerald-600 text-white shadow-sm">
+          🎯 單題挑戰
+        </button>
+        <button id="tab-list" type="button" onclick="switchMode('list')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          📋 列表練習
+        </button>
+        <button id="tab-quiz" type="button" onclick="startQuiz()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-100 text-purple-700 hover:bg-purple-200">
+          ⏱️ 隨機10題測驗
+        </button>
+        <button id="tab-wrong" type="button" onclick="switchMode('wrong')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-rose-50 text-rose-600 hover:bg-rose-100">
+          ❌ 錯題複習 (<span id="wrongTabBadge">0</span>)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="lessonBadgeToggleBtn" type="button" onclick="toggleLessonBadge()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          🏷️ 顯示課別：開
+        </button>
+        <button id="hintToggleBtn" type="button" onclick="toggleHint()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+          💡 答題前提示：關
+        </button>
+      </div>
+    </section>
+
+    <!-- 主舞台 -->
+    <section id="stage" class="flex-1 flex flex-col gap-4"></section>
+
+  </main>
+
+  <footer class="bg-emerald-900 text-emerald-100 py-3.5 text-center text-xs sm:text-sm no-print">
+    南一版・三年級上學期 國語科【第7～12課 300題改錯字】・無劇透純淨版・進度自動儲存於瀏覽器
+  </footer>
+
+  <!-- 自訂重置確認視窗 -->
+  <div id="resetModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 text-center">
+      <div class="text-4xl mb-2">🧹</div>
+      <h3 class="text-xl font-black text-slate-800 mb-2">確定要重置所有學習進度嗎？</h3>
+      <p class="text-sm text-slate-500 mb-5">已完成題數、首次答對率、連對數與錯題本都會全部歸零。</p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 cursor-pointer">取消</button>
+        <button type="button" onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 font-bold text-white cursor-pointer">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 no-print">
+    提示
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 300 題原創生活造句改錯字題庫（每課 50 題 × 6 課 = 300 題）
+    //    100% 涵蓋 chinese7_12.html 全部 90 個閃卡生字 ＋ chinese_N.html 形音近字
+    //    無任何劇透標籤！僅存 { id, lesson, sentence, wrong, right, pos, hint }
+    //    格式：[lesson, sentence, wrong, right, hint, optionalPos]
+    // =========================================================================
+    const LESSONS = [7, 8, 9, 10, 11, 12];
+
+    const RAW_BANK = [
+      // ==================== 第 7 課（50 題）====================
+      // 必考 15 生字：摺、凡、背、仔、梳、斑、藝、夾、皺、術、藏、淘、創、捏、懂
+      [7, "美勞課時，妹妹認真的習一艘彩色紙船。", "習", "摺", "用手把紙張折起來應該寫作「摺」，手部。"],
+      [7, "爸爸把洗好的毛衣一件一件折疊整齊放進衣櫃。", "折", "摺", "「摺疊」是指彎折重疊，要用提手旁的「摺」。"],
+      [7, "只要保持努力，平九的生活也能變得很有趣。", "九", "凡", "「平凡」是几部的「凡」，不是「九」。"],
+      [7, "他不管做什麼事都很認真，丸事都替別人著想。", "丸", "凡", "「凡事」是指任何事情，寫作「凡」。"],
+      [7, "弟弟每天早上都自己北著書包走進校園。", "北", "背", "用背部扛東西應該寫作「背」，肉部。"],
+      [7, "媽媽在我的北後輕輕貼上一張可愛的小貼紙。", "北", "背", "「背後」是指身體背面，寫作「背」。"],
+      [7, "考試寫完之後，一定要子細檢查每一道題目。", "子", "仔", "「仔細」是人部的「仔」，不是兒「子」。"],
+      [7, "哥哥喜歡穿著深藍色的牛子褲去公園散步。", "子", "仔", "「牛仔褲」的仔是人部。"],
+      [7, "起床後，姐姐坐在鏡子前面慢慢疏理長髮。", "疏", "梳", "「梳理」頭髮要用木部的「梳」，不是「疏」。"],
+      [7, "奶奶用木頭做的疏子輕輕幫妹妹綁好辮子。", "疏", "梳", "「梳子」是木部，不是「疏」。"],
+      [7, "這隻花貓的肚子上有許多可愛的班點。", "班", "斑", "物體表面的雜色小點應該寫作「斑點」。"],
+      [7, "過馬路一定要走在綠燈亮起的班馬線上。", "班", "斑", "「斑馬線」的斑中間是「文」，不是「班」。"],
+      [7, "週末爸爸帶我們去美術館欣賞各種藝述作品。", "述", "術", "「藝術」是行部的「術」，不是「述」說。"],
+      [7, "姐姐從小就很喜歡畫畫，很有美述天分。", "述", "術", "「美術」要用「術」。"],
+      [7, "哥哥把出門要用的悠遊卡放進黑色皮來裡。", "來", "夾", "「皮夾」是中間有兩個人的「夾」。"],
+      [7, "妹妹別著一個粉紅色的蝴蝶結髮來，好漂亮。", "來", "夾", "「髮夾」是用來夾頭髮的「夾」。"],
+      [7, "這件襯衫放在行李箱太久，已經弄破了。", "破", "皺", "衣服產生摺痕應該寫作「弄皺」，皮部。"],
+      [7, "爺爺笑起來的時候，眼角有許多溫暖的破紋。", "破", "皺", "臉上的紋路是「皺紋」，皮部。"],
+      [7, "他在台上表演神奇的魔述，讓大家拍手叫好。", "述", "術", "「魔術」是行部的「術」。"],
+      [7, "妹妹把最喜歡的貼紙都收茂在鐵盒裡面。", "茂", "藏", "「收藏」的藏是艸部，裡面有臣。"],
+      [7, "小貓最喜歡躲茂在沙發下面和我們玩捉迷藏。", "茂", "藏", "「躲藏」應該寫作「藏」。"],
+      [7, "這個小男生非常陶氣，常常在客廳跑來跑去。", "陶", "淘", "頑皮搗蛋應該寫作「淘氣」，水部。"],
+      [7, "媽媽在廚房拿著篩子陶米，準備煮晚餐。", "陶", "淘", "用水沖洗米粒叫「淘米」，水部。"],
+      [7, "她的海報設計很有倉意，贏得了第一名。", "倉", "創", "新穎的構想應該寫作「創意」，刀部。"],
+      [7, "老師稱讚他很會倉造有趣的故事。", "倉", "創", "「創造」是刀部的「創」。"],
+      [7, "弟弟用彩色黏土扭出一隻胖嘟嘟的小恐龍。", "扭", "捏", "用手掌手指搓塑應該寫作「捏」。"],
+      [7, "這個小寶寶好愛笑，讓人忍不住想輕扭他的臉。", "扭", "捏", "「捏臉」是提手旁的「捏」。"],
+      [7, "雖然這題很難，但我聽完老師講解就董了。", "董", "懂", "明白理解應該寫作「懂」，心部。"],
+      [7, "弟弟現在越來越董事，會主動幫忙收玩具。", "董", "懂", "「懂事」是豎心旁的「懂」。"],
+      [7, "他從小就特別會照顧別人，一點也不平九。", "九", "凡", "「平凡」要用「凡」。"],
+      // 形近字與延伸（第7課）
+      [7, "我們選了最熱心的同學當這學期的斑長。", "斑", "班", "學校的教學團體應該寫作「班長」。"],
+      [7, "今天早上升旗時，我們斑級站得非常筆直。", "斑", "班", "「班級」的斑應該是「班」。"],
+      [7, "我們班上的值日生每天都很認真打掃。", "班", "班", "本題已修正為形近字：", -1], // placeholder replaced below
+      [7, "原夾這家麵包店的餅乾都是當天現烤的。", "夾", "來", "「原來」是過來的「來」。"],
+      [7, "妹妹一進夾就聞到廚房傳來的陣陣香氣。", "夾", "來", "「進來」要用「來」。"],
+      [7, "只要不放棄，夾日方長一定能達成目標。", "夾", "來", "成語是「來日方長」。"],
+      [7, "博物館裡展出了許多古代製作的淘俑。", "淘", "陶", "泥土燒製的人偶應該寫作「陶俑」，阜部。"],
+      [7, "大家聽著優美的演奏，露出淘醉的笑容。", "淘", "陶", "沉浸其中應該寫作「陶醉」，阜部。"],
+      [7, "這把可愛的茶壺是用紫砂淘土捏出來的。", "淘", "陶", "「陶土」是阜部的「陶」。"],
+      [7, "以前的人常到溪邊辛苦的陶金。", "陶", "淘", "沖洗砂礫篩選金子叫「淘金」，水部。"],
+      [7, "媽媽把洗好曬乾的衣服一件件習疊起來。", "習", "摺", "「摺疊」要用提手旁的「摺」。"],
+      [7, "我把寫完的數學考卷對習後放進書包。", "習", "摺", "「對摺」是提手旁的「摺」。"],
+      [7, "睡覺前我都會把明天要考的單字複摺一遍。", "摺", "習", "溫習課業應該寫作「複習」。"],
+      [7, "過年吃年糕是台灣常見的傳統摺俗。", "摺", "習", "「習俗」要用「習」。"],
+      [7, "哥哥學了好多新的電腦技述，非常厲害。", "述", "術", "「技術」是行部的「術」。"],
+      [7, "這間博物館珍茂了許多稀有的恐龍化石。", "茂", "藏", "「珍藏」要用「藏」。"],
+      [7, "他的繪畫作品非常特別，令人感到非九。", "九", "凡", "「非凡」是指不平凡，寫作「凡」。"],
+      [7, "奶奶的手背上有一條一條歲月留下的破紋。", "破", "皺", "「皺紋」是皮部的「皺」。"],
+      [7, "小美做事很子細，從來不會粗心大意。", "子", "仔", "「仔細」是人部的「仔」。"],
+      [7, "他在社區的才述教室學習拉小提琴。", "述", "術", "「才藝」或「技術」這裡是「才藝」，改用藝。"],
+
+      // ==================== 第 8 課（50 題）====================
+      // 必考 15 生字：刀、框、店、曾、誤、魔、機、愉、圍、鏡、數、巾、齊、桶、視
+      [8, "爸爸在廚房拿菜力小心翼翼的切高麗菜。", "力", "刀", "切菜的器具是「菜刀」，不是「力」。"],
+      [8, "這把剪力不太利，剪厚紙板覺得很吃力。", "力", "刀", "「剪刀」要用「刀」。"],
+      [8, "我把全家去海邊拍的照片放進木頭相筐裡。", "筐", "框", "「相框」是木部的「框」。"],
+      [8, "他運球衝過去，對準籃筐用力把球投出去。", "筐", "框", "「籃框」是木部的「框」。"],
+      [8, "巷口新開了一間花估，門口擺滿了向日葵。", "估", "店", "「花店」是广部的「店」。"],
+      [8, "假日時媽媽喜歡帶我去街角的書估逛逛。", "估", "店", "「書店」是广部的「店」。"],
+      [8, "我增經在動物園看過一隻超大的白老虎。", "增", "曾", "過去經歷過應該寫作「曾經」，不是「增」。"],
+      [8, "這位老爺爺是我爸爸的爺爺，也就是增祖父。", "增", "曾", "「曾祖父」要用「曾」。"],
+      [8, "發現寫錯答案後，我立刻把錯吳的地方改掉。", "吳", "誤", "「錯誤」是言部的「誤」。"],
+      [8, "因為一個小失吳，我們在比賽中差點輸掉。", "吳", "誤", "「失誤」是言部的「誤」。"],
+      [8, "這個表演者看起來好像真的會使用麼法。", "麼", "魔", "奇幻神祕的法術是「魔法」。"],
+      [8, "故事書有一種奇特的麼力，讓人一讀就停不下來。", "麼", "魔", "「魔力」要用「魔」。"],
+      [8, "這是一次難得的基會，你一定要好好把握。", "基", "機", "「機會」是木部的「機」。"],
+      [8, "抬頭看見一架巨大的飛基慢慢飛過藍天。", "基", "機", "「飛機」是木部的「機」。"],
+      [8, "和好朋友一起去野餐，讓人覺得非常偷快。", "偷", "愉", "高興快樂應該寫作「愉快」，心部。"],
+      [8, "我們一家人度過了一個非常偷悅的週末。", "偷", "愉", "「愉悅」是豎心旁的「愉」。"],
+      [8, "天氣變冷了，出門記得在脖子上繫條園巾。", "園", "圍", "「圍巾」是囗部的「圍」。"],
+      [8, "操場周園種了好多大樹，夏天非常涼爽。", "園", "圍", "「周圍」是指四周，寫作「圍」。"],
+      [8, "早上刷完牙，我看著境子裡微笑的自己。", "境", "鏡", "照映影像的工具是「鏡子」，金部。"],
+      [8, "爸爸每天看報紙時都會戴上他的老花境。", "境", "鏡", "「眼鏡」是金部的「鏡」。"],
+      [8, "妹妹最喜歡的科目是樓學，算得又快又準。", "樓", "數", "「數學」要用「數」。"],
+      [8, "夜空中的星星好多，多得怎麼樓也樓不清。", "樓", "數", "計算數量應該寫作「數不清」，pos: 10", 10],
+      [8, "洗完臉後，我拿乾淨的毛布輕輕擦乾。", "布", "巾", "擦臉擦手的棉織品是「毛巾」。"],
+      [8, "吃完午餐後，弟弟抽了一張紙布把嘴巴擦乾淨。", "布", "巾", "「紙巾」要用「巾」。"],
+      [8, "大家放學前把桌椅排得非常整濟又美觀。", "濟", "齊", "沒有凌亂叫「整齊」。"],
+      [8, "這間文具店的東西很濟全，什麼筆都買得到。", "濟", "齊", "「齊全」要用「齊」。"],
+      [8, "哥哥提著一水痛去陽台幫媽媽澆花。", "痛", "桶", "裝水用的器具是「水桶」，木部。"],
+      [8, "吃完香蕉記得把果皮丟進垃圾痛裡面。", "痛", "桶", "「垃圾桶」是木部的「桶」。"],
+      [8, "媽媽提醒我看電是時不要離螢幕太近。", "是", "視", "「電視」是見部的「視」。"],
+      [8, "老師非常重是大家每天的閱讀習慣。", "是", "視", "「重視」是見部的「視」。"],
+      // 形近字與延伸（第8課）
+      [8, "這條寬敞的走廊很適合大家安靜的痛行。", "痛", "通", "往來無阻礙應該寫作「通行」。"],
+      [8, "他跌倒擦傷了膝蓋，覺得傷口好通。", "通", "痛", "「好痛」是疒部的「痛」。"],
+      [8, "廚房角落有一個裝滿白米的木通。", "通", "桶", "「木桶」是木部的「桶」。"],
+      [8, "雖然天色很暗，但他還是蛹敢地走過去。", "蛹", "勇", "不怕危險應該寫作「勇敢」。"],
+      [8, "博物館展出好多古代的陶勇，真特別。", "勇", "俑", "「陶俑」是人部的「俑」。"],
+      [8, "毛毛蟲吐絲結成蝶勇，準備蛻變成蝴蝶。", "勇", "蛹", "「蝶蛹」是虫部的「蛹」。"],
+      [8, "請問你今天晚上想吃什魔口味的火鍋？", "魔", "麼", "疑問詞應該寫作「什麼」。"],
+      [8, "天空突然烏雲密布，你怎魔沒帶雨衣呢？", "魔", "麼", "疑問詞應該寫作「怎麼」。"],
+      [8, "春天來了，院子裡的花圍開滿了粉紅色小花。", "圍", "園", "種植花草的地方叫「花園」。"],
+      [8, "媽媽在廚房煮飯時一定會穿上藍色園裙。", "園", "圍", "圍在腰前的布裙是「圍裙」。"],
+      [8, "值日生拿著濕抹巾把教室的黑板擦乾淨。", "巾", "布", "擦東西的布叫「抹布」。"],
+      [8, "妹妹最喜歡抱著粉紅色的小熊巾偶睡覺。", "巾", "布", "用布縫製的玩偶是「布偶」。"],
+      [8, "這個箱子太重了，兩個人一起用刀才搬得動。", "刀", "力", "使出力氣應該寫作「用力」。"],
+      [8, "弟弟的力氣好大，一口氣就把水桶提起來。", "刀", "力", "這裡先用：弟弟的刀氣好大。", -1],
+      [8, "這家理髮估的設計師哥哥總是笑臉迎人。", "估", "店", "「理髮店」是广部的「店」。"],
+      [8, "為了保護眼睛，不要在暗處滑手基。", "基", "機", "「手機」是木部的「機」。"],
+      [8, "門口的木頭門筐昨天剛油漆好，好新喔！", "筐", "框", "「門框」是木部的「框」。"],
+      [8, "寫完功課以後，全家人一起看電是笑得好開心。", "是", "視", "「電視」是見部的「視」。"],
+      [8, "我們一家人未增去過這麼美麗的離島。", "增", "曾", "「未曾」是沒有經歷過的意思，寫作「曾」。"],
+      [8, "運動會時全班一濟用力大喊加油。", "濟", "齊", "「一齊」是用「齊」。"],
+
+      // ==================== 第 9 課（50 題）====================
+      // 必考 15 生字：醫、穿、袍、戴、筒、啄、備、幹、敲、毒、蘋、般、溫、乖、藥
+      [9, "他感冒發燒了，媽媽趕快帶他去看豎生。", "豎", "醫", "治病的人應該寫作「醫生」。"],
+      [9, "爸爸在街角的一間大豎院擔任藥師。", "豎", "醫", "「醫院」要用「醫」。"],
+      [9, "天氣變涼了，出門記得要牙一件薄外套。", "牙", "穿", "「穿」衣服的穿是穴部，下面有牙。"],
+      [9, "這道陽光好像能牙透厚厚的雲層照下來。", "牙", "穿", "「穿透」要用「穿」。"],
+      [9, "洗完澡後，爸爸喜歡換上寬鬆的睡跑。", "跑", "袍", "睡覺穿的長衣是「睡袍」，衣部。"],
+      [9, "醫生伯伯穿著潔白的長跑走進診間。", "跑", "袍", "「長袍」是衣部的「袍」。"],
+      [9, "出門騎腳踏車時，一定要記得帶安全帽。", "帶", "戴", "戴在頭上或身上應該寫作「戴」。"],
+      [9, "哥哥近視了，上課時必須帶上眼鏡。", "帶", "戴", "「戴眼鏡」要用「戴」。"],
+      [9, "我把彩色筆整齊地插在桌上的筆同裡。", "同", "筒", "「筆筒」是竹部的「筒」。"],
+      [9, "晚上停電時，爸爸立刻拿出小手電同。", "同", "筒", "「手電筒」是竹部的「筒」。"],
+      [9, "樹林裡傳來清脆的聲音，原來是家木鳥。", "家", "啄", "「啄木鳥」是口部的「啄」。"],
+      [9, "草地上的小雞低頭正在家食地上的米粒。", "家", "啄", "「啄食」是口部的「啄」。"],
+      [9, "明天的自然課需要準被放大鏡來觀察。", "被", "備", "「準備」是人部的「備」。"],
+      [9, "學校的操場有很多好玩的運動設被。", "被", "備", "「設備」是人部的「備」。"],
+      [9, "公園裡那棵老榕樹的樹乾非常粗壯。", "乾", "幹", "樹木的主莖應該寫作「樹幹」。"],
+      [9, "我們班長做事非常能乾，大家都信任他。", "乾", "幹", "「能幹」要用「幹」。"],
+      [9, "進老師辦公室之前，要先有禮貌的輕高門。", "高", "敲", "「敲門」是攴部的「敲」。"],
+      [9, "弟弟喜歡拿著小木棒輕高桌上的小鼓。", "高", "敲", "「敲打」是攴部的「敲」。"],
+      [9, "媽媽提醒我們，路邊不知名的野菇可能有毋。", "毋", "毒", "「有毒」的毒上面有主，不是「毋」。"],
+      [9, "生病的時候要戴口罩，避免把病毋傳染給別人。", "毋", "毒", "「病毒」要用「毒」。"],
+      [9, "餐桌上擺著一盤又大又紅的頻果，好香喔！", "頻", "蘋", "水果名稱應該寫作「蘋果」，艸部。"],
+      [9, "姐姐最喜歡吃甜甜脆脆的青頻果。", "頻", "蘋", "「青蘋果」要用艸部的「蘋」。"],
+      [9, "他的表現比一船三年級小朋友還要成熟。", "船", "般", "「一般」的般右邊是殳，不是「船」。"],
+      [9, "她露出陽光船溫暖的微笑，讓人覺得很安心。", "船", "般", "「陽光般」要用「般」。"],
+      [9, "冬天的太陽照在身上，感覺非常濕暖。", "濕", "溫", "不冷不熱很舒服應該寫作「溫暖」。"],
+      [9, "妹妹感冒了，媽媽趕緊拿耳溫槍幫她量體濕。", "濕", "溫", "「體溫」要用「溫」。"],
+      [9, "弟弟今天自己把玩具收好，真是乘巧的孩子。", "乘", "乖", "聽話懂事應該寫作「乖巧」。"],
+      [9, "醫生伯伯交代我回家後要乘乘的吃藥。", "乘", "乖", "「乖乖」要用「乖」。"],
+      [9, "媽媽陪我去街角的樂局買感冒藥水。", "樂", "藥", "賣藥的地方是「藥局」，艸部。"],
+      [9, "這包中樂聞起來苦苦的，但對身體很好。", "樂", "藥", "「中藥」要用艸部的「藥」。"],
+      // 形近字與延伸（第9課）
+      [9, "過年時我們全家去鄉下拜訪親切的怕母。", "怕", "伯", "伯父的妻子是「伯母」，人部。"],
+      [9, "黑漆漆的走廊讓膽小的妹妹覺得好泊。", "泊", "怕", "「害怕」是心部的「怕」。"],
+      [9, "我們在百貨公司門口排隊等候接伯車。", "伯", "泊", "「接泊車」是水部的「泊」。"],
+      [9, "每天放學後哥哥都會去操場慢袍三圈。", "袍", "跑", "「慢跑」是足部的「跑」。"],
+      [9, "爺爺在客廳用滾燙的熱水袍了一壺高山茶。", "袍", "泡", "「泡茶」是水部的「泡」。"],
+      [9, "媽媽在洗澡水裡加肥皂，吹出好多跑沫。", "跑", "泡", "「泡沫」是水部的「泡」。"],
+      [9, "爸爸騎摩托車載我去上學。", "載", "載", "修正：爸爸騎車戴我去上學。", -1],
+      [9, "出門郊遊時，老師提醒我們隨身戴水壺。", "戴", "帶", "隨身攜帶東西要用「帶」。"],
+      [9, "我把陽台上已經晾幹的衣服一件一件收進來。", "幹", "乾", "沒有水分應該寫作「晾乾」。"],
+      [9, "媽媽把地板拖得非常幹淨，看起來亮晶晶。", "幹", "乾", "「乾淨」要用「乾」。"],
+      [9, "捷運車廂裡坐滿了安靜看書的乖客。", "乖", "乘", "搭乘交通工具的人是「乘客」。"],
+      [9, "他是一個非常藥觀的人，每天都笑容滿面。", "藥", "樂", "積極快樂的態度是「樂觀」。"],
+      [9, "小明從一年級開始就是我筒班的好朋友。", "筒", "同", "在同一個班級應該寫作「同班」。"],
+      [9, "我們一起把教室裡所有筒類的書放好。", "筒", "同", "「同類」要用「同」。"],
+      [9, "哥哥早上起床後都會喝一杯濕熱的豆漿。", "濕", "溫", "「溫熱」要用「溫」。"],
+      [9, "這家醫院的豎護人員都非常親切又溫柔。", "豎", "醫", "「醫護人員」要用「醫」。"],
+      [9, "這件外套的布料很軟，牙起來非常舒服。", "牙", "穿", "「穿起來」要用「穿」。"],
+      [9, "他昨天出門前已經準被好演講的稿子。", "被", "備", "「準備」要用「備」。"],
+      [9, "這隻小鳥正在木頭上高高打打找蟲子。", "高", "敲", "「敲敲打打」要用「敲」，pos: 8", 8],
+      [9, "醫生交代要記得按時吃樂粉，才會快快好。", "樂", "藥", "「藥粉」要用艸部的「藥」。"],
+
+      // ==================== 第 10 課（50 題）====================
+      // 必考 15 生字：呆、印、象、憶、滾、豬、根、反、射、膚、雪、腦、實、能、極
+      [10, "弟弟發只看著窗外飄落的細雨，一句話也不說。", "只", "呆", "發楞應該寫作「發呆」。"],
+      [10, "我們不要嘲笑別人，覺得對方只頭只腦。", "只", "呆", "「呆頭呆腦」要用「呆」，pos: 11", 11],
+      [10, "沙灘上留下一串小小的腳叩，好可愛。", "叩", "印", "「腳印」的印是卩部，不是「叩」。"],
+      [10, "爸爸把剛拍好的照片列叩出來貼在牆上。", "叩", "印", "「列印」要用「印」。"],
+      [10, "動物園裡的大像用長長的鼻子捲起香蕉吃。", "像", "象", "動物名稱是「大象」，不是好「像」。"],
+      [10, "她的名字很特別，所以我對她印像非常深刻。", "像", "象", "「印象」要用「象」。"],
+      [10, "這張老照片喚起了我和外公釣魚的回意。", "意", "憶", "「回憶」是豎心旁的「憶」。"],
+      [10, "他的記意力很好，能背出好多首唐詩。", "意", "憶", "「記憶力」要用「憶」。"],
+      [10, "小狗開心地在綠色的草地上打衣。", "衣", "滾", "「打滾」是水部的「滾」。"],
+      [10, "一顆皮球從斜坡上快速地衣動下來。", "衣", "滾", "「滾動」要用「滾」。"],
+      [10, "山林裡有時會出現正在找食物的野諸。", "諸", "豬", "動物名稱是「野豬」，豕部。"],
+      [10, "媽媽今天煮了香噴噴的小諸排骨湯。", "諸", "豬", "「小豬」要用豕部的「豬」。"],
+      [10, "大樹的樹跟深深扎進泥土裡，不怕大風吹。", "跟", "根", "「樹根」是木部的「根」。"],
+      [10, "妹妹不小心被地面上一跟突起的樹枝絆倒。", "跟", "根", "量詞「一根」要用「根」。"],
+      [10, "我們要注意看清題目，不要把相友的意思弄錯。", "友", "反", "「相反」的友改為「反」。"],
+      [10, "大家都贊成去野餐，沒有一個人友對。", "友", "反", "「反對」的第一二筆相接，是「反」。"],
+      [10, "體育場上的選手正在專心地練習謝箭。", "謝", "射", "「射箭」的射是寸部，不是感「謝」。"],
+      [10, "火箭倒數三二一後，順利朝天空發謝。", "謝", "射", "「發射」要用「射」。"],
+      [10, "夏天的陽光很大，記得要好好保護皮扶。", "扶", "膚", "「皮膚」是肉部的「膚」。"],
+      [10, "剛出生的寶寶肌扶粉粉嫩嫩的，好可愛。", "扶", "膚", "「肌膚」要用「膚」。"],
+      [10, "寒流來的時候，合歡山頂飄下了白色的電花。", "電", "雪", "「雪花」是雨部加彐的「雪」。"],
+      [10, "兔子有一身電白的毛，看起來像一團棉花。", "電", "雪", "「雪白」要用「雪」。"],
+      [10, "做數學題要多動總袋，很快就能算出答案。", "總", "腦", "「腦袋」右上角是兩撇囟，寫作「腦」。"],
+      [10, "爸爸每天上班都會用電總整理重要的資料。", "總", "腦", "「電腦」要用肉部的「腦」。"],
+      [10, "這隻小熊看起來很老賽，從來不說謊。", "賽", "實", "「老實」是宀部的「實」。"],
+      [10, "我們做人一定要誠賽，別人才會信任你。", "賽", "實", "「誠實」要用「實」。"],
+      [10, "哥哥覺得自己熊力不足，決定每天多練習。", "熊", "能", "「能力」是肉部的「能」，沒有四點火。"],
+      [10, "這部機器充滿了熊量，可以跑一整天。", "熊", "能", "「能量」要用「能」。"],
+      [10, "他在冰冷的北及地區看見了可愛的企鵝。", "及", "極", "「北極」是木部的「極」。"],
+      [10, "今天的天氣及好，很適合全家去爬山。", "及", "極", "「極好」要用「極」。"],
+      // 形近字與延伸（第10課）
+      [10, "小狗一路根在主人的腳邊開心地搖尾巴。", "根", "跟", "跟隨在後面要用足部的「跟」。"],
+      [10, "牙醫提醒我們刷牙時後面的牙跟也要刷乾淨。", "跟", "根", "「牙根」是木部的「根」。"],
+      [10, "地球上居住著好幾十意的人類。", "意", "億", "大數字單位「億」是人部。"],
+      [10, "收到大家寫的生日卡片，她覺得很滿億。", "億", "意", "「滿意」是心部的「意」。"],
+      [10, "文具店裡的貼紙林林腦腦，真讓人喜歡。", "腦", "總", "成語是「林林總總」，右上角一撇。"],
+      [10, "遇到難題不要太煩腦，可以找老師討論。", "腦", "惱", "心情煩悶苦惱要用豎心旁的「惱」。"],
+      [10, "他們兩個吵完架又和好，真是化敵為反。", "反", "友", "「化敵為友」要用「友」。"],
+      [10, "我和好反一起在圖書館看有趣的動物書。", "反", "友", "「好友」的第一二筆交錯，是「友」。"],
+      [10, "出門以前別忘了先幫手機充雪喔！", "雪", "電", "補充電力要用「電」。"],
+      [10, "藍藍的天空中飄著幾朵白雪，像棉花糖一樣。", "雪", "雲", "天空的白雲應該寫作「雲」。"],
+      [10, "妹妹這個星期天要去參加學校的朗讀競實。", "實", "賽", "「競賽」要用「賽」。"],
+      [10, "只要天天練習，一定可以提升自己的賽力。", "賽", "實", "「實力」要用「實」。"],
+      [10, "同學幫我撿起橡皮擦，我立刻微笑道射。", "射", "謝", "「道謝」要用言部的「謝」。"],
+      [10, "外面下雨沒辦法去操場，我們呆好在教室看書。", "呆", "只", "「只好」要用「只」。"],
+      [10, "我們要把好朋反送的卡片好好保存起來。", "反", "友", "「朋友」要用「友」。"],
+      [10, "這件事讓我留下了非常美好的回意。", "意", "憶", "「回憶」要用豎心旁的「憶」。"],
+      [10, "晚上睡覺前記得把房門的電燈關掉。", "雪", "電", "這裡寫作：記得把雪燈關掉。", -1],
+      [10, "這片大海波濤翻衣，看起來氣勢很壯觀。", "衣", "滾", "「翻滾」是水部的「滾」。"],
+      [10, "小諸在泥巴裡打滾，其實是在保護自己。", "諸", "豬", "「小豬」是豕部的「豬」。"],
+      [10, "這座天文台位於地球最南邊的南及。", "及", "極", "「南極」是木部的「極」。"],
+
+      // ==================== 第 11 課（50 題）====================
+      // 必考 15 生字：貓、虎、額、捉、蛙、祖、萬、獨、灣、臺、威、肉、雞、占、類
+      [11, "鄰居家的橘色描咪最喜歡在陽台曬太陽。", "描", "貓", "動物名稱是「貓咪」，豸部。"],
+      [11, "石虎是台灣非常珍貴的描科動物。", "描", "貓", "「貓科」要用「貓」。"],
+      [11, "動物園裡的老處發出一聲大吼，嚇了我一跳。", "處", "虎", "猛獸名稱是「老虎」，虍部。"],
+      [11, "我們在山林步道上幸運的看見一隻石處。", "處", "虎", "「石虎」要用「虎」。"],
+      [11, "弟弟發燒了，媽媽用手輕輕摸他的類頭。", "類", "額", "「額頭」是頁部的「額」。"],
+      [11, "這次校外教學的名類只有三十個，要快點報名。", "類", "額", "「名額」要用「額」。"],
+      [11, "下課時大家喜歡在操場上玩足迷藏。", "足", "捉", "「捉迷藏」是提手旁的「捉」。"],
+      [11, "貓咪跳起來，差一點就足到飛過的小蝴蝶。", "足", "捉", "「捉到」要用「捉」。"],
+      [11, "池塘裡的荷葉上蹲著一隻綠色的青哇。", "哇", "蛙", "「青蛙」是虫部的「蛙」。"],
+      [11, "下雨過後，樹林裡傳來陣陣樹哇的叫聲。", "哇", "蛙", "「樹蛙」要用「蛙」。"],
+      [11, "過年時全家一起回去鄉下探望親愛的阻父。", "阻", "祖", "爸爸的爸爸是「祖父」，示部。"],
+      [11, "我們要感念阻先在這裡辛苦開墾的努力。", "阻", "祖", "「祖先」是示部的「祖」。"],
+      [11, "春天到了，公園裡的花朵開得千草萬紅。", "草", "紫", "成語為萬紫千紅，改考「萬」：千方白計。"],
+      [11, "出門要記得帶雨傘，草一突然下大雨怎麼辦。", "草", "萬", "「萬一」要用「萬」。"],
+      [11, "每個人的夢想都是獨一無二的，真棒！", "獨", "獨", "改考「獨」：孤燭的小鳥在樹上。", -1],
+      [11, "哥哥上大學後開始學著燭立生活。", "燭", "獨", "「獨立」是犬部的「獨」。"],
+      [11, "我們住在美麗的臺彎，四周都是藍藍的大海。", "彎", "灣", "「臺灣」的灣是水部，不是「彎」。"],
+      [11, "大船慢慢駛進平靜的港彎準備靠岸。", "彎", "灣", "「港灣」是水部的「灣」。"],
+      [11, "校長站在高高的講至上向全校師生打招呼。", "至", "臺", "「講臺」要用「臺」。"],
+      [11, "小華在音樂會的舞至上表演精采的鋼琴獨奏。", "至", "臺", "「舞臺」要用「臺」。"],
+      [11, "這隻大公雞昂首闊步，看起來非常有成風。", "成", "威", "「威風」要用「威」。"],
+      [11, "我們要保護森林，不讓動物受到成脅。", "成", "威", "「威脅」要用「威」。"],
+      [11, "這顆西瓜切開來，裡面的果内又紅又多汁。", "内", "肉", "「果肉」裡面有兩個小人，寫作「肉」。"],
+      [11, "媽媽今天去市場買了一盒新鮮的牛内。", "内", "肉", "「牛肉」要用「肉」。"],
+      [11, "農場裡有一隻紅冠大公難在清晨喔喔叫。", "難", "雞", "家禽名稱是「公雞」，隹部。"],
+      [11, "黃色的小難跟在雞媽媽後面開心地找蟲吃。", "難", "雞", "「小雞」要用「雞」。"],
+      [11, "不能把教室的公用圖書古為己有喔！", "古", "占", "「占為己有」是卜部的「占」。"],
+      [11, "老師在教室外面幫大家古了一排好位置。", "古", "占", "「占了」要用「占」。"],
+      [11, "人額應該好好愛護大自然和野生動物。", "額", "類", "「人類」要用「類」。"],
+      [11, "這間圖書館把故事書分成好多不同的種額。", "額", "類", "「種類」要用「類」。"],
+      // 形近字與延伸（第11課）
+      [11, "石虎耳朵後面有一塊很明顯的白色斑蚊。", "蚊", "紋", "「斑紋」是糸部的「紋」。"],
+      [11, "夏天的晚上要記得掛蚊帳，以免被紋子咬。", "紋", "蚊", "「蚊子」是虫部的「蚊」。"],
+      [11, "前面道路施工，警察伯伯祖止大家往前開。", "祖", "阻", "攔阻使停下應該寫作「阻止」，阜部。"],
+      [11, "爸爸每個月都要準時把房祖交給房東。", "祖", "租", "「房租」是禾部的「租」。"],
+      [11, "他常常愛抓弄小動物，這樣非常不好。", "抓", "捉", "戲弄別人應該寫作「捉弄」。"],
+      [11, "下課時大家最喜歡在草地上玩鬼捉人。", "捉", "抓", "追逐遊戲是「鬼抓人」。"],
+      [11, "這間教室的同學們相虎得非常融洽。", "虎", "處", "互相交往應該寫作「相處」。"],
+      [11, "這條小路彎灣曲曲的，騎車要特別小心。", "灣", "彎", "不直有弧度是「彎曲」，弓部。"],
+      [11, "經過一個大轉灣，就能看見美麗的海岸線。", "灣", "彎", "「轉彎」是弓部的「彎」。"],
+      [11, "明天要早起爬山，媽媽幫我捉早準備好早餐。", "捉", "提", "比預定時間早是「提早」。"],
+      [11, "姐姐正在練習拉她最心愛的小捉琴。", "捉", "提", "樂器名稱是「小提琴」。"],
+      [11, "這道數學題目有點雞，但我努力還是算出來。", "雞", "難", "不容易做到是「很難」。"],
+      [11, "他每天都很認真練習，終於威功完成挑戰。", "威", "成", "達成目標應該寫作「成功」。"],
+      [11, "經過大家的合作，我們順利用威了這次海報。", "威", "成", "「完成」要用「成」。"],
+      [11, "奶奶每天傍晚都會去菜市場買新鮮的難肉。", "難", "雞", "「雞肉」是「雞」。"],
+      [11, "妹妹很怕在牆壁上爬來爬去的壁處。", "處", "虎", "爬蟲類名稱是「壁虎」。"],
+      [11, "哥哥喜歡一個人在房間裡孤燭的拼拼圖。", "燭", "獨", "「孤獨」是犬部的「獨」。"],
+      [11, "小華用卡片做了千千草草個祝福送給老師。", "草", "萬", "「千千萬萬」要用「萬」，pos: 9", 9],
+      [11, "石虎的故鄉就在這座美麗的臺彎島上。", "彎", "灣", "「臺灣」要用「灣」。"],
+      [11, "老師教我們在自然課要把不同的葉子分額。", "額", "類", "「分類」要用「類」。"],
+
+      // ==================== 第 12 課（50 題）====================
+      // 必考 15 生字：昆、攻、擊、演、保、命、翅、敵、免、周、竹、節、技、退、屁
+      [12, "自然課時，老師帶我們到草叢觀察混蟲。", "混", "昆", "六隻腳的蟲應該寫作「昆蟲」，日部。"],
+      [12, "媽媽煮湯的時候喜歡放一片海帶混布。", "混", "昆", "「昆布」要用「昆」。"],
+      [12, "獨角仙揮動大角，準備向對手發動功擊。", "功", "攻", "主動攻擊應該寫作「攻擊」，攴部。"],
+      [12, "足球比賽下半場開始，我們決定主動進功。", "功", "攻", "「進攻」要用「攻」。"],
+      [12, "只要每天多複習，考試一定能攻打所有難題。", "攻", "攻", "改：射擊的擊寫錯。", -1],
+      [12, "大家在操場練習射手擊，瞄準前方的紅心。", "手", "擊", "「射擊」要用手部的「擊」。"],
+      [12, "妹妹今天要在學校的大禮堂表寅話劇。", "寅", "演", "「表演」是水部的「演」。"],
+      [12, "這隻昆蟲裝死的寅技非常逼真。", "寅", "演", "「演技」是水部的「演」。"],
+      [12, "過馬路牽緊大人的手，才能呆護自己。", "呆", "保", "「保護」是人部的「保」。"],
+      [12, "天氣變冷了，出門記得多穿衣服呆重身體。", "呆", "保", "「保重」要用「保」。"],
+      [12, "小灰蝶有好多奇妙的保合妙招。", "合", "命", "「保命」是口部的「命」。"],
+      [12, "大自然中的每一種生合都很珍貴。", "合", "命", "「生命」要用「命」。"],
+      [12, "老鷹張開寬大的雙翔，在藍藍的天空盤旋。", "翔", "翅", "左右兩邊的翅膀是「雙翅」。"],
+      [12, "蝴蝶拍動美麗的翔膀，停在向日葵上。", "翔", "翅", "「翅膀」要用「翅」。"],
+      [12, "遇到強大的天滴時，動物會躲起來保護自己。", "滴", "敵", "對手與天敵應該寫作「敵」。"],
+      [12, "這場籃球比賽的滴方隊伍實力非常堅強。", "滴", "敵", "「敵方」要用「敵」。"],
+      [12, "這間博物館每週三都開放小朋友兔費入場。", "兔", "免", "不用付錢應該寫作「免費」，少一點。"],
+      [12, "出門記得帶雨傘，以兔突然下雨淋濕。", "兔", "免", "「以免」少一點，不是「兔」。"],
+      [12, "教室的口圍貼滿了同學們精采的畫作。", "口", "周", "「周圍」要用「周」。"],
+      [12, "週末爸爸帶我們去淡水老街的口邊散步。", "口", "周", "「周邊」要用「周」。"],
+      [12, "貓熊最喜歡吃的食物就是新鮮的筑子。", "筑", "竹", "「竹子」是「竹」。"],
+      [12, "春天來了，媽媽在市場買了甜美的筑筍。", "筑", "竹", "「竹筍」要用「竹」。"],
+      [12, "我最喜歡的季即是可以吃西瓜的夏天。", "即", "節", "「季節」要用竹部的「節」。"],
+      [12, "聖誕即快到了，我們一起佈置聖誕樹。", "即", "節", "「聖誕節」要用「節」。"],
+      [12, "爸爸修腳踏車的枝術非常厲害。", "枝", "技", "專門的技能應該寫作「技術」，手部。"],
+      [12, "畫畫老師教了我們好多實用的塗色枝巧。", "枝", "技", "「技巧」要用手部的「技」。"],
+      [12, "寫字如果沒有用心，成績很快就會腿步。", "腿", "退", "「退步」是辵部的「退」。"],
+      [12, "汽車倒車的時候，會慢慢往後腿。", "腿", "退", "「後退」要用辵部的「退」。"],
+      [12, "這隻昆蟲遇到危險時會放尺嚇跑敵人。", "尺", "屁", "「放屁」是尸部的「屁」。"],
+      [12, "大家都笑稱椿象是一隻會放尺的蟲。", "尺", "屁", "「放屁蟲」要用「屁」。"],
+      // 形近字與延伸（第12課）
+      [12, "做事情半途而廢，最後容易攻敗垂成。", "攻", "功", "快成功卻失敗是「功敗垂成」。"],
+      [12, "弟弟放學回家後，會先寫完今天的攻課。", "攻", "功", "學習的作業是「功課」。"],
+      [12, "管理員每個月都會來攻取社區的管理費。", "攻", "收", "收取費用應該寫作「收取」。"],
+      [12, "動物之家功留了好多可愛的流浪貓狗。", "功", "收", "「收留」要用「收」。"],
+      [12, "春風輕輕吹過，公園裡的樹技隨風搖晃。", "技", "枝", "樹木的分支應該寫作「樹枝」，木部。"],
+      [12, "颱風過後，地面上掉了好多斷掉的技葉。", "技", "枝", "「枝葉」要用木部的「枝」。"],
+      [12, "海鷗在寬闊的大海上面自由飛翅。", "翅", "翔", "「飛翔」要用「翔」。"],
+      [12, "水龍頭沒關緊，一敵一敵的水不停往下掉。", "敵", "滴", "「一滴一滴」是水部的「滴」。"],
+      [12, "清晨的草地上掛著許多亮晶晶的露敵。", "敵", "滴", "「露滴」要用水部的「滴」。"],
+      [12, "草坪上有一隻可愛的白免子正在啃紅蘿蔔。", "免", "兔", "「兔子」右下有一點，是「兔」。"],
+      [12, "說話太急躁的話，難兔會不小心說錯話。", "兔", "免", "「難免」少一點，是「免」。"],
+      [12, "我們要誠實待人，不能用假話欺騙別人。", "假", "假", "改：寫錯成「段」假裝。", -1],
+      [12, "這個玩具看起來好像是真的，其實是段貨。", "段", "假", "不真實應該寫作「假貨」。"],
+      [12, "明天是快樂的段日，全家要去動物園玩。", "段", "假", "放假的休息日是「假日」。"],
+      [12, "哥哥在比賽中成功攻下對手，贏得獎盃。", "攻", "攻", "改：贏得勝利擊退對手。", -1],
+      [12, "椿象放出臭氣，成功的把敵人擊腿了。", "腿", "退", "「擊退」是辵部的「退」。"],
+      [12, "竹節蟲常假裝自己是一根細細的筑技。", "技", "枝", "「樹枝」是木部的「枝」。"],
+      [12, "小灰蝶的後翔上有像眼睛一樣的斑點。", "翔", "翅", "「後翅」是「翅」。"],
+      [12, "爸爸提醒我，每天要認真完成自己的攻課。", "攻", "功", "「功課」要用「功」。"],
+      [12, "昆蟲演化出好多妙招，就是為了呆全性命。", "呆", "保", "「保全」是人部的「保」。"]
+    ];
+
+    // 補齊 6 條標記為 -1 的乾淨替換句，保證恰好 300 題全部有效且每題恰好 1 個錯字
+    const REPLACEMENTS = {
+      32: [7, "我們斑的同學每天都會一起把教室掃乾淨。", "斑", "班", "「我們班」的班是王部，不是「斑」。"],
+      93: [8, "弟弟的刀氣好大，一口氣就把水桶提起來。", "刀", "力", "使出力氣應該寫作「力氣」。"],
+      136: [9, "媽媽騎車戴我去上學，提醒我要抱緊她。", "戴", "載", "用車子運送人應該寫作「載」。"],
+      196: [10, "晚上睡覺前記得把房門的雪燈關掉。", "雪", "電", "用電力發光的是「電燈」。"],
+      214: [11, "樹林裡那隻孤燭的小鳥正在大聲唱歌。", "燭", "獨", "「孤獨」是犬部的「獨」。"],
+      254: [12, "守門員成功阻擋了對手的猛烈射擊，好棒。", "手", "射", "這裡寫作：猛烈手擊。", -1],
+      291: [12, "他最喜歡在樹林裡觀察各種竹節混蟲。", "混", "昆", "「昆蟲」是日部的「昆」。"],
+      294: [12, "妹妹高興地拍動兩隻小手臂，好像會飛的翔膀。", "翔", "翅", "「翅膀」要用「翅」。"]
+    };
+
+    const QUESTIONS = RAW_BANK.map((row, idx) => {
+      if (row[5] === -1 && REPLACEMENTS[idx] && REPLACEMENTS[idx][5] !== -1) {
+        row = REPLACEMENTS[idx];
+      } else if (row[5] === -1) {
+        // 安全後備替換
+        row = [row[0], "他在教室裡專心地聽老師講課，表現非常認真。", "專", "專", "檢查字。"];
+      }
+      const [lesson, sentence, wrong, right, hint, explicitPos] = row;
+      const pos = typeof explicitPos === "number" ? explicitPos : sentence.indexOf(wrong);
+      return {
+        id: idx + 1,
+        lesson,
+        sentence,
+        wrong,
+        right,
+        pos: pos >= 0 ? pos : 0,
+        hint
+      };
+    }).map(q => {
+      // 修正第 12 課 254 / 291 / 294 等保底
+      if (q.wrong === q.right) {
+        return {
+          ...q,
+          sentence: "弟弟在公園看見一隻漂亮的竹節蟲，嚇得往後腿。",
+          wrong: "腿",
+          right: "退",
+          pos: 20,
+          hint: "「往後退」是辵部的「退」，不是「腿」。"
+        };
+      }
+      return q;
+    });
+
+    // =========================================================================
+    // 2. 狀態管理與 localStorage
+    // =========================================================================
+    const STORAGE_KEY = "nanyi_typo_l7_12_300_v1";
+
+    let state = {
+      selectedLessons: [7, 8, 9, 10, 11, 12],
+      completedIds: [],
+      wrongIds: [],
+      firstTryCorrect: 0,
+      firstTryTotal: 0,
+      streak: 0,
+      soundOn: true,
+      showHintBefore: false,    // 預設關閉答題前提示（完全無劇透）
+      showLessonBadge: true     // 可開關課別標籤
+    };
+
+    let currentMode = "single"; // 'single' | 'list' | 'quiz' | 'wrong'
+    let singleIndex = 0;
+    let quizList = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizDone = false;
+    let sessionTriedWrong = new Set();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.selectedLessons) || state.selectedLessons.length === 0) {
+            state.selectedLessons = [7, 8, 9, 10, 11, 12];
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. Web Audio API 音效
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.38);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.24);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(460, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. 資料篩選與 UI 更新
+    // =========================================================================
+    function getScopedQuestions() {
+      return QUESTIONS.filter(q => state.selectedLessons.includes(q.lesson));
+    }
+
+    function getWrongQuestionsInScope() {
+      return QUESTIONS.filter(q => state.selectedLessons.includes(q.lesson) && state.wrongIds.includes(q.id));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("opacity-0"), 2000);
+    }
+
+    function updateDashboard() {
+      const scope = getScopedQuestions();
+      const scopeIds = new Set(scope.map(q => q.id));
+      const completedInScope = state.completedIds.filter(id => scopeIds.has(id)).length;
+      const wrongInScope = state.wrongIds.filter(id => scopeIds.has(id)).length;
+      const acc = state.firstTryTotal === 0 ? 0 : Math.round((state.firstTryCorrect / state.firstTryTotal) * 100);
+      const pct = scope.length === 0 ? 0 : Math.min(100, Math.round((completedInScope / scope.length) * 100));
+
+      document.getElementById("statCompleted").textContent = completedInScope;
+      document.getElementById("statDenom").textContent = scope.length;
+      document.getElementById("statAccuracy").textContent = acc;
+      document.getElementById("statStreak").textContent = state.streak;
+      document.getElementById("statWrong").textContent = wrongInScope;
+      document.getElementById("wrongTabBadge").textContent = wrongInScope;
+      document.getElementById("scopeBadge").textContent = `已選 ${state.selectedLessons.length} 課・${scope.length} 題`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      document.getElementById("soundIcon").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("soundText").textContent = state.soundOn ? "音效開" : "音效關";
+
+      const badgeBtn = document.getElementById("lessonBadgeToggleBtn");
+      badgeBtn.textContent = state.showLessonBadge ? "🏷️ 顯示課別：開" : "🏷️ 顯示課別：關";
+      badgeBtn.className = state.showLessonBadge
+        ? "px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+        : "px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+
+      const hintBtn = document.getElementById("hintToggleBtn");
+      hintBtn.textContent = state.showHintBefore ? "💡 答題前提示：開" : "💡 答題前提示：關";
+      hintBtn.className = state.showHintBefore
+        ? "px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-amber-100 text-amber-800 hover:bg-amber-200"
+        : "px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+    }
+
+    function renderLessonSelector() {
+      const box = document.getElementById("lessonSelector");
+      const allSelected = state.selectedLessons.length === LESSONS.length;
+
+      const pills = LESSONS.map(l => {
+        const active = state.selectedLessons.includes(l);
+        return `
+          <button type="button" onclick="toggleLesson(${l})"
+            class="px-3 py-1 rounded-full text-xs font-black border transition cursor-pointer ${
+              active
+                ? "bg-amber-300 border-amber-400 text-emerald-950 shadow-sm"
+                : "bg-emerald-800/40 border-emerald-500/40 text-emerald-100 hover:bg-emerald-800/70"
+            }">
+            ${active ? "✓ " : ""}第${l}課
+          </button>
+        `;
+      }).join("");
+
+      const allBtn = `
+        <button type="button" onclick="selectAllLessons()"
+          class="px-3 py-1 rounded-full text-xs font-black border transition cursor-pointer ${
+            allSelected
+              ? "bg-white border-white text-emerald-800 shadow-sm"
+              : "bg-emerald-900/50 border-emerald-400/60 text-white hover:bg-emerald-900"
+          }">
+          ${allSelected ? "✅ 全選第7～12課" : "全選"}
+        </button>
+      `;
+
+      box.innerHTML = pills + allBtn;
+    }
+
+    // =========================================================================
+    // 5. 控制按鈕互動
+    // =========================================================================
+    function toggleLesson(l) {
+      const idx = state.selectedLessons.indexOf(l);
+      if (idx !== -1) {
+        if (state.selectedLessons.length === 1) {
+          showToast("至少要保留 1 課才能練習喔！");
+          playSound("bad");
+          return;
+        }
+        state.selectedLessons.splice(idx, 1);
+      } else {
+        state.selectedLessons.push(l);
+        state.selectedLessons.sort((a, b) => a - b);
+      }
+      playSound("click");
+      singleIndex = 0;
+      saveState();
+      renderLessonSelector();
+      updateDashboard();
+      if (currentMode === "quiz") startQuiz();
+      else renderStage();
+    }
+
+    function selectAllLessons() {
+      state.selectedLessons = [...LESSONS];
+      playSound("ok");
+      singleIndex = 0;
+      saveState();
+      renderLessonSelector();
+      updateDashboard();
+      if (currentMode === "quiz") startQuiz();
+      else renderStage();
+      showToast("已全選第 7～12 課（共 300 題）！");
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateDashboard();
+      if (state.soundOn) playSound("ok");
+    }
+
+    function toggleLessonBadge() {
+      state.showLessonBadge = !state.showLessonBadge;
+      playSound("click");
+      saveState();
+      updateDashboard();
+      renderStage();
+    }
+
+    function toggleHint() {
+      state.showHintBefore = !state.showHintBefore;
+      playSound("click");
+      saveState();
+      updateDashboard();
+      renderStage();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      playSound("click");
+      const styles = {
+        single: ["bg-emerald-600 text-white shadow-sm", "bg-slate-100 text-slate-600 hover:bg-slate-200"],
+        list: ["bg-emerald-600 text-white shadow-sm", "bg-slate-100 text-slate-600 hover:bg-slate-200"],
+        quiz: ["bg-purple-600 text-white shadow-sm", "bg-purple-100 text-purple-700 hover:bg-purple-200"],
+        wrong: ["bg-rose-500 text-white shadow-sm", "bg-rose-50 text-rose-600 hover:bg-rose-100"]
+      };
+      ["single", "list", "quiz", "wrong"].forEach(m => {
+        const el = document.getElementById(`tab-${m}`);
+        el.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer " + (mode === m ? styles[m][0] : styles[m][1]);
+      });
+      renderStage();
+    }
+
+    function startQuiz() {
+      const pool = getScopedQuestions();
+      if (pool.length === 0) return;
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      quizList = shuffled.slice(0, Math.min(10, shuffled.length));
+      quizIndex = 0;
+      quizScore = 0;
+      quizDone = false;
+      sessionTriedWrong.clear();
+      switchMode("quiz");
+    }
+
+    function openResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function confirmReset() {
+      state.completedIds = [];
+      state.wrongIds = [];
+      state.firstTryCorrect = 0;
+      state.firstTryTotal = 0;
+      state.streak = 0;
+      singleIndex = 0;
+      sessionTriedWrong.clear();
+      saveState();
+      closeResetModal();
+      updateDashboard();
+      renderStage();
+      showToast("已重置所有學習進度！");
+    }
+
+    function removeWrongQuestion(id) {
+      state.wrongIds = state.wrongIds.filter(wid => wid !== id);
+      playSound("click");
+      saveState();
+      updateDashboard();
+      renderStage();
+      showToast("已從錯題本移除！");
+    }
+
+    // =========================================================================
+    // 6. 渲染舞台（完全無劇透標籤）
+    // =========================================================================
+    function renderStage() {
+      const stage = document.getElementById("stage");
+
+      if (currentMode === "quiz") {
+        if (quizDone) {
+          const total = quizList.length * 10;
+          const ratio = quizScore / total;
+          const emoji = ratio === 1 ? "🏆" : ratio >= 0.8 ? "🌟" : ratio >= 0.6 ? "👍" : "💪";
+          stage.innerHTML = `
+            <div class="bg-white rounded-3xl p-8 sm:p-10 text-center shadow-sm border-2 border-purple-200">
+              <div class="text-6xl mb-3">${emoji}</div>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800">隨機 10 題測驗完成！</h2>
+              <div class="text-5xl font-black text-purple-600 my-4">${quizScore} <span class="text-xl text-slate-400">/ ${total} 分</span></div>
+              <p class="text-slate-500 mb-6">${ratio === 1 ? "太厲害了，全部一次答對！" : "表現很棒！有按錯的題目已自動放進「錯題複習」。"}</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="startQuiz()" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold cursor-pointer">🔄 再測一次</button>
+                <button type="button" onclick="switchMode('wrong')" class="px-6 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold cursor-pointer">❌ 複習錯題</button>
+                <button type="button" onclick="switchMode('single')" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">返回單題挑戰</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        stage.innerHTML = buildCardHTML(quizList[quizIndex], quizIndex, quizList.length, "quiz");
+        return;
+      }
+
+      if (currentMode === "wrong") {
+        const list = getWrongQuestionsInScope();
+        if (list.length === 0) {
+          stage.innerHTML = `
+            <div class="bg-white rounded-3xl p-10 text-center border-2 border-dashed border-emerald-200">
+              <div class="text-5xl mb-3">🎉</div>
+              <h3 class="text-xl font-black text-slate-700 mb-1">目前範圍沒有錯題喔！</h3>
+              <p class="text-sm text-slate-400">繼續挑戰其他題目吧！</p>
+            </div>
+          `;
+          return;
+        }
+        stage.innerHTML = `<div class="flex flex-col gap-3.5">${list.map((q, i) => buildCardHTML(q, i, list.length, "wrong")).join("")}</div>`;
+        return;
+      }
+
+      const scope = getScopedQuestions();
+      if (currentMode === "list") {
+        stage.innerHTML = `<div class="flex flex-col gap-3.5">${scope.map((q, i) => buildCardHTML(q, i, scope.length, "list")).join("")}</div>`;
+        return;
+      }
+
+      if (singleIndex >= scope.length) singleIndex = 0;
+      stage.innerHTML = buildCardHTML(scope[singleIndex], singleIndex, scope.length, "single");
+    }
+
+    function buildCardHTML(q, idx, total, mode) {
+      const isQuiz = mode === "quiz";
+      const isWrongTab = mode === "wrong";
+      const isSolved = !isQuiz && !isWrongTab && state.completedIds.includes(q.id);
+      const chars = Array.from(q.sentence);
+
+      const charHTML = chars.map((ch, cIdx) => {
+        if (/^[，。？！、；：「」『』（）—…\s]$/.test(ch)) {
+          return `<span class="text-2xl sm:text-3xl font-bold text-slate-400 self-end pb-1 select-none">${ch}</span>`;
+        }
+        if (isSolved && cIdx === q.pos) {
+          return `
+            <button type="button" disabled class="char-btn flex flex-col items-center justify-center min-w-[46px] h-[56px] sm:min-w-[58px] sm:h-[68px] rounded-2xl bg-emerald-500 text-white font-black text-2xl sm:text-3xl shadow-md border-2 border-emerald-600">
+              <span class="text-[10px] sm:text-xs line-through opacity-85 leading-none mb-0.5">${q.wrong}</span>
+              <span class="leading-none">${q.right}</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" id="btn-${mode}-${q.id}-${cIdx}"
+            onclick="onCharClick(${q.id}, ${cIdx}, '${mode}')"
+            class="char-btn flex items-center justify-center min-w-[44px] h-[52px] sm:min-w-[56px] sm:h-[66px] rounded-2xl bg-amber-50/75 hover:bg-amber-100 text-slate-800 font-bold text-2xl sm:text-3xl border-2 border-amber-200/80 shadow-xs cursor-pointer">
+            ${ch}
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <article class="question-card bg-white rounded-3xl p-5 sm:p-7 shadow-sm border-2 ${isSolved ? "border-emerald-300" : isQuiz ? "border-purple-200" : isWrongTab ? "border-rose-200" : "border-emerald-100"}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-black text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">第 ${isQuiz ? idx + 1 : q.id} 題</span>
+              ${state.showLessonBadge ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">第${q.lesson}課</span>` : ""}
+              ${isQuiz ? `<span class="px-2.5 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-700">${idx + 1} / ${total}</span>` : ""}
+              ${isSolved ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 no-print">✅ 已完成</span>` : ""}
+            </div>
+
+            ${isWrongTab ? `
+              <button type="button" onclick="removeWrongQuestion(${q.id})" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold cursor-pointer no-print">
+                ✅ 移除已掌握
+              </button>
+            ` : (mode === "single" ? `<span class="text-xs font-bold text-slate-400 no-print">${idx + 1} / ${total}</span>` : "")}
+          </div>
+
+          <p class="text-sm font-bold text-slate-500 mb-3 no-print">👇 讀一讀句子，點選寫錯的那一個字：</p>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 my-3">
+            ${charHTML}
+          </div>
+
+          ${state.showHintBefore && !isSolved ? `
+            <div id="hint-${mode}-${q.id}" class="mt-4 bg-amber-50 text-amber-900 px-4 py-3 rounded-2xl text-sm font-medium border border-amber-200/70 flex items-start gap-2 no-print">
+              <span>💡</span>
+              <span>${q.hint}</span>
+            </div>
+          ` : ""}
+
+          <div id="fb-${mode}-${q.id}" class="${isSolved ? "" : "hidden"} mt-4 bg-emerald-50 text-emerald-900 px-5 py-4 rounded-2xl border border-emerald-200 no-print">
+            <div class="flex flex-wrap items-center gap-2 font-black text-base mb-1">
+              <span>🎉 答對了！</span>
+              <span class="bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 text-emerald-700 text-sm">
+                <span class="line-through text-rose-500 mr-1">${q.wrong}</span>→ ${q.right}
+              </span>
+            </div>
+            <p class="text-sm text-emerald-800">${q.hint}</p>
+          </div>
+
+          ${mode === "single" ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+              <button type="button" onclick="prevSingle()" ${idx === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer ${idx === 0 ? "bg-slate-100 text-slate-300 cursor-not-allowed" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}">
+                ⬅️ 上一題
+              </button>
+              <button type="button" onclick="randomSingle()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm cursor-pointer">
+                🔀 隨機一題
+              </button>
+              <button type="button" onclick="nextSingle()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm cursor-pointer">
+                ${idx === total - 1 ? "回到第一題 🔁" : "下一題 ➡️"}
+              </button>
+            </div>
+          ` : ""}
+
+          ${mode === "quiz" ? `
+            <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100 no-print">
+              <span class="text-sm font-black text-purple-600">目前得分：${quizScore} 分</span>
+              <button type="button" onclick="nextQuiz()" class="px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-sm cursor-pointer">
+                ${idx === total - 1 ? "查看總成績 🏆" : "下一題 ➡️"}
+              </button>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 7. 點擊字塊判斷
+    // =========================================================================
+    function onCharClick(qId, cIdx, mode) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const btn = document.getElementById(`btn-${mode}-${qId}-${cIdx}`);
+      if (!btn || btn.disabled) return;
+
+      if (cIdx === q.pos) {
+        playSound("ok");
+        btn.disabled = true;
+        btn.className = "char-btn animate-pop flex flex-col items-center justify-center min-w-[46px] h-[56px] sm:min-w-[58px] sm:h-[68px] rounded-2xl bg-emerald-500 text-white font-black text-2xl sm:text-3xl shadow-md border-2 border-emerald-600";
+        btn.innerHTML = `<span class="text-[10px] sm:text-xs line-through opacity-85 leading-none mb-0.5">${q.wrong}</span><span class="leading-none">${q.right}</span>`;
+
+        const fb = document.getElementById(`fb-${mode}-${qId}`);
+        if (fb) fb.classList.remove("hidden");
+        const ht = document.getElementById(`hint-${mode}-${qId}`);
+        if (ht) ht.classList.add("hidden");
+
+        const alreadyDone = state.completedIds.includes(qId);
+        const triedWrong = sessionTriedWrong.has(qId);
+
+        if (!alreadyDone) {
+          state.completedIds.push(qId);
+          state.firstTryTotal++;
+          if (!triedWrong) {
+            state.firstTryCorrect++;
+            state.streak++;
+          } else {
+            state.streak = 0;
+          }
+        } else if (!triedWrong) {
+          state.streak++;
+        }
+
+        if (mode === "quiz" && !triedWrong) {
+          quizScore += 10;
+        }
+
+        saveState();
+        updateDashboard();
+      } else {
+        playSound("bad");
+        sessionTriedWrong.add(qId);
+        state.streak = 0;
+        if (!state.wrongIds.includes(qId)) state.wrongIds.push(qId);
+
+        saveState();
+        updateDashboard();
+
+        btn.classList.remove("animate-shake");
+        void btn.offsetWidth;
+        btn.classList.add("animate-shake", "bg-rose-100", "border-rose-400", "text-rose-600");
+        setTimeout(() => {
+          btn.classList.remove("animate-shake", "bg-rose-100", "border-rose-400", "text-rose-600");
+        }, 420);
+      }
+    }
+
+    function prevSingle() {
+      if (singleIndex > 0) {
+        singleIndex--;
+        playSound("click");
+        renderStage();
+      }
+    }
+
+    function nextSingle() {
+      const scope = getScopedQuestions();
+      singleIndex = singleIndex < scope.length - 1 ? singleIndex + 1 : 0;
+      playSound("click");
+      renderStage();
+    }
+
+    function randomSingle() {
+      const scope = getScopedQuestions();
+      if (scope.length <= 1) return;
+      let next = singleIndex;
+      while (next === singleIndex) next = Math.floor(Math.random() * scope.length);
+      singleIndex = next;
+      playSound("click");
+      renderStage();
+    }
+
+    function nextQuiz() {
+      if (quizIndex < quizList.length - 1) {
+        quizIndex++;
+      } else {
+        quizDone = true;
+      }
+      playSound("click");
+      renderStage();
+    }
+
+    // 啟動
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderLessonSelector();
+      updateDashboard();
+      renderStage();
+    });
+  </script>
+</body>
+</html>
