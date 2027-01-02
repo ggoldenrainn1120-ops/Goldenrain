@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三上社會 3-4單元複習</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-light: #ccfbf1;
+      --warm: #d97706;
+      --warm-light: #fef3c7;
+      --danger: #e11d48;
+      --danger-light: #ffe4e6;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --border: #e2e8f0;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      word-break: break-word;
+    }
+
+    /* 頂部標題列（單行緊湊，高 48px） */
+    .topbar {
+      background: linear-gradient(90deg, #0d9488, #0f766e);
+      color: #fff;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-wrong-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .topbar-wrong-btn:hover { background: rgba(255, 255, 255, 0.34); }
+    .topbar-wrong-btn.active {
+      background: #fff;
+      color: var(--accent-dark);
+      border-color: #fff;
+    }
+    .badge-count {
+      background: #fde047;
+      color: #713f12;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* 四顆膠囊分頁導覽列 */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+      position: sticky;
+      top: 48px;
+      z-index: 39;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      gap: 6px;
+    }
+    .nav-btn {
+      flex: 1;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      padding: 0 4px;
+    }
+    .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    }
+
+    /* 主容器 */
+    .app {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 10px 28px;
+    }
+    .hidden { display: none !important; }
+
+    /* 卡片與按鈕通用 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      max-width: 100%;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-warm:hover { background: #b45309; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger-outline { background: #fff; border: 1px solid #fda4af; color: var(--danger); }
+    .btn-danger-outline:hover { background: var(--danger-light); }
+
+    /* 子分頁按鈕 */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .sub-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 重點筆記摺疊區 */
+    .accordion-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .accordion-item summary {
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      color: #0f172a;
+      gap: 8px;
+    }
+    .accordion-item summary::-webkit-details-marker { display: none; }
+    .accordion-item[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .accordion-body {
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #334155;
+      max-width: 100%;
+    }
+    .accordion-body ul {
+      padding-left: 20px;
+      margin-bottom: 6px;
+    }
+    .accordion-body li { margin-bottom: 4px; }
+    .note-subtitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 5px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 12px 0 6px;
+    }
+    .note-subtitle:first-child { margin-top: 2px; }
+    .note-subtopic {
+      font-weight: 700;
+      color: #0369a1;
+      margin: 6px 0 4px;
+      font-size: 13.5px;
+    }
+    .kw {
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .note-table {
+      width: 100%;
+      min-width: 320px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .note-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .note-table td:last-child { border-right: none; }
+    .note-table tr:last-child td { border-bottom: none; }
+    .note-table td:first-child {
+      font-weight: 800;
+      color: var(--primary);
+      background: #f8fafc;
+      white-space: nowrap;
+      width: 125px;
+    }
+
+    /* 情境挑戰 */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .lab-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .lab-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .lab-q {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .lab-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lab-opt-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .lab-opt-btn:hover:not(:disabled) { background: var(--warm-light); border-color: var(--warm); }
+    .lab-opt-btn.ok { background: var(--success); border-color: var(--success); color: #fff; }
+    .lab-opt-btn.no { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .lab-fb {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 6px;
+    }
+
+    /* 綜合測驗（免捲動緊湊版） */
+    .quiz-setup-card {
+      text-align: center;
+      padding: 18px 14px;
+    }
+    .quiz-setup-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .quiz-setup-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .quiz-mode-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .quiz-mode-btn { padding: 10px 16px; font-size: 13.5px; border-radius: 10px; min-width: 130px; }
+
+    .quiz-active-card { padding: 12px 14px; }
+    .quiz-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .quiz-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .unit-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .unit-tag.u4 { background: var(--accent-light); color: var(--accent-dark); }
+    .quiz-actions-mini { display: flex; align-items: center; gap: 6px; }
+    .mini-link-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-link-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .q-options { grid-template-columns: 1fr 1fr; gap: 9px; }
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.35;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct { background: var(--success-light); border-color: var(--success); color: #065f46; }
+    .opt-btn.correct .opt-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #9f1239; }
+    .opt-btn.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .feedback-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .feedback-bar.ok { background: var(--success-light); border-color: #6ee7b7; color: #065f46; }
+    .feedback-bar.no { background: var(--danger-light); border-color: #fda4af; color: #9f1239; }
+    .feedback-text { flex: 1; min-width: 190px; font-size: 13px; line-height: 1.35; }
+    .feedback-title { font-weight: 800; margin-right: 4px; }
+    .next-btn { padding: 8px 16px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+
+    .result-card { text-align: center; padding: 18px 14px; }
+    .result-stats { display: flex; justify-content: center; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 20px; min-width: 110px; }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 26px; font-weight: 900; color: var(--primary); }
+
+    /* 問答題分頁（小學生友善，無輸入框） */
+    .qa-progress-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .qa-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qa-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qa-card.mastered {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+    .qa-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qa-status-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .qa-status-pill.done {
+      background: var(--success);
+      color: #fff;
+    }
+    .qa-question {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .qa-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qa-actions-left, .qa-actions-right {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .qa-btn {
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .qa-answer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: #134e4a;
+      line-height: 1.55;
+    }
+    .qa-answer-label {
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    /* 錯題本 */
+    .wrong-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .wrong-card {
+      background: #fff;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .wrong-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .wrong-q { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .wrong-yours { color: var(--danger); font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+    .wrong-ans { color: var(--success); font-weight: 700; font-size: 13px; }
+    .wrong-exp { font-size: 12.5px; color: #475569; background: #f8fafc; padding: 6px 8px; border-radius: 6px; margin-top: 6px; }
+
+    /* 自訂確認視窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+    .modal-actions { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部標題列（48px 單行緊湊） -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>三上社會 3-4單元複習</span>
+      </div>
+      <button type="button" id="topbar-wrong-btn" class="topbar-wrong-btn">
+        錯題本 <span id="topbar-wrong-count" class="badge-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 四顆膠囊分頁導覽列 -->
+  <nav class="nav-bar" aria-label="主要導覽">
+    <div class="nav-inner">
+      <button type="button" data-tab="notes" class="nav-btn active">重點筆記</button>
+      <button type="button" data-tab="lab" class="nav-btn">情境挑戰</button>
+      <button type="button" data-tab="quiz" class="nav-btn">綜合測驗</button>
+      <button type="button" data-tab="qa" class="nav-btn">問答題</button>
+    </div>
+  </nav>
+
+  <main class="app">
+    <!-- 1. 重點筆記 -->
+    <section id="sec-notes">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-note-unit="3">第三單元｜我的校園和家庭生活</button>
+        <button type="button" class="sub-tab-btn" data-note-unit="4">第四單元｜健康成長的快樂童年</button>
+      </div>
+      <div id="notes-container"></div>
+    </section>
+
+    <!-- 2. 情境挑戰 -->
+    <section id="sec-lab" class="hidden">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-lab="service">校園服務小幫手（6種角色）</button>
+        <button type="button" class="sub-tab-btn" data-lab="bully">拒絕霸凌判斷（4種霸凌）</button>
+      </div>
+      <div id="lab-container" class="lab-grid"></div>
+    </section>
+
+    <!-- 3. 綜合測驗（免捲動緊湊版 100 題） -->
+    <section id="sec-quiz" class="hidden">
+      <div id="quiz-setup" class="card quiz-setup-card">
+        <div class="quiz-setup-title">綜合測驗題庫（共 100 題）</div>
+        <div class="quiz-setup-desc">第三單元 50 題 ＋ 第四單元 50 題，選擇範圍立即開始練習！</div>
+        <div class="quiz-mode-grid">
+          <button type="button" class="btn btn-primary quiz-mode-btn" data-quiz-mode="r10">隨機 10 題</button>
+          <button type="button" class="btn btn-primary quiz-mode-btn" data-quiz-mode="r20">隨機 20 題</button>
+          <button type="button" class="btn btn-accent quiz-mode-btn" data-quiz-mode="u3">第三單元 50 題</button>
+          <button type="button" class="btn btn-accent quiz-mode-btn" data-quiz-mode="u4">第四單元 50 題</button>
+          <button type="button" class="btn btn-warm quiz-mode-btn" data-quiz-mode="all">完整挑戰 100 題</button>
+        </div>
+      </div>
+
+      <div id="quiz-active" class="card quiz-active-card hidden">
+        <div class="quiz-top-row">
+          <div class="quiz-meta">
+            <span id="q-unit-tag" class="unit-tag">第三單元</span>
+            <span id="q-progress-text">第 1 / 10 題</span>
+            <span style="color:#059669;">答對：<span id="q-score">0</span></span>
+          </div>
+          <div class="quiz-actions-mini">
+            <button type="button" id="btn-finish-early" class="mini-link-btn">結束看成績</button>
+            <button type="button" id="btn-change-range" class="mini-link-btn">重選範圍</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="q-progress-fill" class="progress-fill"></div></div>
+        <div id="q-text" class="q-text"></div>
+        <div id="q-options" class="q-options"></div>
+        <div id="q-feedback" class="feedback-bar hidden">
+          <div class="feedback-text">
+            <span id="q-fb-title" class="feedback-title"></span>
+            <span id="q-fb-exp"></span>
+          </div>
+          <button type="button" id="btn-next-q" class="btn btn-primary next-btn">下一題 ➜</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="card result-card hidden">
+        <div style="font-size:20px;font-weight:900;">測驗完成！</div>
+        <div class="result-stats">
+          <div class="stat-box">
+            <div class="stat-label">得分</div>
+            <div id="res-score" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">答對題數</div>
+            <div id="res-detail" class="stat-val" style="color:#0d9488;">0 / 0</div>
+          </div>
+        </div>
+        <div id="res-comment" style="font-size:14px;color:#475569;margin-bottom:14px;"></div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-res-retry" class="btn btn-primary" style="padding:9px 18px;font-size:13.5px;">重選範圍再測</button>
+          <button type="button" id="btn-res-wrong" class="btn btn-outline" style="padding:9px 18px;font-size:13.5px;">查看錯題本</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 問答題（小學生友善，無輸入框） -->
+    <section id="sec-qa" class="hidden">
+      <div class="sub-tabs" style="align-items:center;">
+        <button type="button" class="sub-tab-btn active" data-qa-filter="all">全部 (16)</button>
+        <button type="button" class="sub-tab-btn" data-qa-filter="3">第三單元 (8)</button>
+        <button type="button" class="sub-tab-btn" data-qa-filter="4">第四單元 (8)</button>
+      </div>
+      <div class="qa-progress-card">
+        <div class="qa-progress-top">
+          <span>自我檢核進度：已掌握 <span id="qa-mastered-count" style="color:#059669;">0</span> / 16 題</span>
+          <button type="button" id="btn-reset-qa" class="mini-link-btn">重置問答進度</button>
+        </div>
+        <div class="progress-track" style="margin-bottom:0;">
+          <div id="qa-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="qa-container"></div>
+    </section>
+
+    <!-- 5. 錯題本 -->
+    <section id="sec-wrong" class="hidden">
+      <div class="wrong-header">
+        <div style="font-size:16px;font-weight:800;">我的錯題本</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-practice-wrong" class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;">重新練習錯題</button>
+          <button type="button" id="btn-clear-wrong" class="btn btn-danger-outline" style="padding:6px 12px;font-size:12.5px;">清空錯題本</button>
+        </div>
+      </div>
+      <div id="wrong-container"></div>
+    </section>
+  </main>
+
+  <!-- 自訂確認視窗 -->
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div id="modal-title" style="font-size:16px;font-weight:800;margin-bottom:6px;"></div>
+      <div id="modal-msg" style="font-size:13.5px;color:#475569;"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ==================== 1. 重點筆記 ====================
+      const notesData = {
+        3: [
+          {
+            title: '第1課 參與校園活動',
+            html:
+              '<div class="note-subtitle">一、校園裡的團體活動</div>' +
+              '<div class="note-subtopic">• 校園裡的學習活動</div>' +
+              '<ul>' +
+                '<li>除了課堂學習外，全班也會一起參加各種多元、精彩的學習活動。</li>' +
+                '<li>團體活動：<span class="kw">運動會</span>、<span class="kw">園遊會</span>，以及配合節日所舉辦的活動等。</li>' +
+              '</ul>' +
+              '<div class="note-subtopic">• 校園裡的社團和團隊活動</div>' +
+              '<ul>' +
+                '<li>可以提供我們更多學習的選擇（例如：各種音樂性社團或球隊等）。</li>' +
+                '<li>我們可以依照自己的興趣，或參考老師和父母的建議，選擇合適的社團或團隊參加。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">二、活動中的人際互動</div>' +
+              '<ul><li>在團體活動中，除了學習知識和技能，也要與身邊的老師和同學建立良好的關係。</li></ul>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>和老師相處</td><td>1. 要有禮貌，看到老師要主動打招呼。<br>2. 認真完成學習任務，用行動來表達對老師的尊重與感謝。</td></tr>' +
+                '<tr><td>和同學相處</td><td>1. 遵守活動規定，不影響別人。<br>2. 同學遇到困難時，也可以分享自己的經驗。<br>3. 活動結束後<span class="kw">一起整理場地</span>，共同維持學習環境。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">三、互助合作與良性競爭</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>互助合作</td><td>參加各種團體活動時，我們常常需要和同學合作完成任務。<br>• 例如：參加<span class="kw">海報比賽</span>時，要先一起討論主題，再分工完成海報。<br>• 我們可以積極參與，發揮自己的專長，和同學同心協力把事情做好。</td></tr>' +
+                '<tr><td>良性競爭</td><td>有些學習活動需要與同學互相競爭，有時也會帶來壓力。<br>• 例如：參加<span class="kw">作文比賽</span>時，同學各自努力爭取好成績。<br>• 如果成績不如預期，也不必難過，我們可以學習別人的優點，從競爭中和同學一起成長。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">四、感謝在校園服務的人</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>工友</td><td>整理環境、協助修繕物品、修剪花草樹木</td></tr>' +
+                '<tr><td>交通導護志工</td><td>維護交通安全</td></tr>' +
+                '<tr><td>圖書館志工</td><td>處理借還書、整理上架書籍、諮詢服務</td></tr>' +
+                '<tr><td>環保小尖兵</td><td>協助資源回收</td></tr>' +
+                '<tr><td>交通服務隊</td><td>維持校內放學秩序</td></tr>' +
+                '<tr><td>新生服務隊</td><td>協助剛入學的小一新生認識校園</td></tr>' +
+              '</table></div>' +
+              '<ul><li>當我們接受他人服務時，要<span class="kw">心存感謝</span>，因為有他們的服務，讓我們有更美好的校園生活。</li></ul>'
+          },
+          {
+            title: '第2課 我的家庭生活',
+            html:
+              '<div class="note-subtitle">一、家庭的功能與型態</div>' +
+              '<div class="note-subtopic">• 家庭的功能</div>' +
+              '<ul>' +
+                '<li>讓我們：1.<span class="kw">吃得飽</span> 2.<span class="kw">穿得暖</span> 3.<span class="kw">有安全的環境</span> 4.平安、快樂的長大。</li>' +
+                '<li>我們應該有的態度與行為：1.接受家人的保護、照顧和教導 2.感謝家人的付出。</li>' +
+              '</ul>' +
+              '<div class="note-subtopic">• 家庭的型態</div>' +
+              '<ul>' +
+                '<li>家庭是我們<span class="kw">最早接觸的團體</span>，每個家庭組成的成員可能不同。</li>' +
+                '<li>1.有些孩子和父母住在一起 2.有些由父親或母親獨自養育 3.也有些孩子由祖父母或其他親人照顧 → 這些從小陪伴我們生活的人，就是我們的家人。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">二、家中的角色與轉變</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>家中的角色</td><td>我們可能同時擔任多種角色（例如：爸爸媽媽的兒子、弟弟的哥哥、同時也是爺爺奶奶的孫子）。因為每個人的角色不同，會根據和親人的關係使用不同的稱呼。</td></tr>' +
+                '<tr><td>角色的轉變</td><td>會隨著家人的<span class="kw">出生、結婚</span>而改變。角色不一致可能對我們的生活帶來影響。<br>我們可以：1.學習照顧好自己 2.主動幫忙家人，成為可靠的好幫手 3.珍惜與家人相處的時光。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">三、家庭的活動與安排</div>' +
+              '<ul><li>例如：旅遊、學校親子活動、協助社區服務。</li></ul>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>進行活動前</td><td>1.全家人可以一起安排活動的時間、地點和內容。<br>2.討論活動時要遵守的約定。</td></tr>' +
+                '<tr><td>進行活動時</td><td>1.我們要珍惜與家人相聚的時光。<br>2.遵守和家人的約定。</td></tr>' +
+                '<tr><td>進行活動後</td><td>1.我們可以分享收穫與感想。<br>2.感謝家人的付出，讓彼此都感受到家庭的溫馨。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">四、主動分擔家庭工作</div>' +
+              '<ul>' +
+                '<li>家庭活動與相處，可以增進我們的生活能力。</li>' +
+                '<li>每個家庭的規定與重視的事情都不同，所以形成<span class="kw">獨特的生活方式和習慣</span>。</li>' +
+                '<li>家庭事務需要家人分工合作；家庭生活需求由父母或長輩工作賺錢維持，我們也應該<span class="kw">幫忙分擔家事</span>。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">五、家人的關懷與尊重</div>' +
+              '<ul>' +
+                '<li>和家人相處時：1.彼此關懷與尊重 2.不做出讓長輩擔心的事；與兄弟姐妹意見不同應耐心溝通，遇到困難時也要互相照顧。</li>' +
+                '<li>家庭事務需要家人分工合作，多關心與尊重家人，才能讓家人之間的相處更加融洽。</li>' +
+                '<li><strong>有人以暴力的方式來傷害我們或家人時：</strong>1.學會保護自己 2.主動告知親人、師長 3.撥打「<span class="kw">113保護專線</span>」，以獲得保護與協助。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">六、生活中的角色衝突</div>' +
+              '<ul>' +
+                '<li>在生活中扮演著不同的角色，有時會遇到衝突或難以解決的情形。</li>' +
+                '<li>我們可以：1.試著<span class="kw">調整時間的運用</span> 2.也可以和師長、家人或同學溝通 3.以樂觀和積極的態度找到解決的辦法。</li>' +
+              '</ul>'
+          }
+        ],
+        4: [
+          {
+            title: '第1課 守護健康和安全',
+            html:
+              '<div class="note-subtitle">一、兒童的生存與成長</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>兒童的生存</td><td>從出生以來就獲得來自家庭與社會的照顧：<br>1.充足的食物、乾淨的飲用水<br>2.安全的生活環境<br>3.基本的醫療照顧</td></tr>' +
+                '<tr><td>兒童的成長</td><td>讓我們的身心健康發展：<br>1.到學校與同學一起學習與一起成長<br>2.家人關心身體狀況，帶我們到戶外遊玩或運動，接觸陽光與大自然<br>→ 家人的愛與關懷，讓我們擁有健康快樂的童年。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">二、守護兒童的安全</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>家（居家安全）</td><td>1.使用<span class="kw">熱水瓶</span>要避免燙傷。<br>2.使用<span class="kw">瓦斯熱水器</span>要注意空氣是否流通。<br>3.窗戶加裝<span class="kw">防墜設備</span>，避免危險。<br>4.在濕滑的<span class="kw">浴室</span>裡要小心行走。</td></tr>' +
+                '<tr><td>外出時</td><td>1.事先告訴父母或長輩，並能準時回家。<br>2.走在馬路上要學習自我保護，除遵守交通規則，也要留意往來的車輛。<br>3.搭乘汽機車時，要繫好<span class="kw">安全帶</span>或戴好<span class="kw">安全帽</span>。<br>4.遇到危險的情況，可向附近認識的長輩、商店或警察局求助。</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">三、兒童的保健與醫療</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>學校</td><td>1.提供<span class="kw">營養午餐</span><br>2.乾淨飲用水</td></tr>' +
+                '<tr><td>學校健康中心<br>（護理師）</td><td>1.定期幫我測量身高、體重<br>2.連絡醫師來學校打預防針<br>3.健康檢查</td></tr>' +
+              '</table></div>'
+          },
+          {
+            title: '第2課 保護和尊重隱私',
+            html:
+              '<div class="note-subtitle">一、隱私是什麼</div>' +
+              '<ul>' +
+                '<li>常見狀況：1.同學隨便翻閱聯絡簿或私人物品 2.在廁所、更衣室發現有人偷看 3.發現陌生人知道家裡的電話號碼 → 會讓人覺得被打擾或不舒服。</li>' +
+                '<li><strong>隱私定義：</strong>日常生活中，不希望被人隨便看到或知道的事，就是「<span class="kw">隱私</span>」。</li>' +
+                '<li>例如：與自己有關的資訊，希望能保持祕密；在私密空間，也不希望被人隨便打擾。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">二、保護自己的隱私</div>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>個人隱私內容</td><td>1.<span class="kw">身體</span> 2.<span class="kw">電話號碼</span> 3.<span class="kw">住址</span> 4.<span class="kw">出生日期</span><br>→ 我們有權利決定不讓別人看到或知道。</td></tr>' +
+                '<tr><td>保護方式</td><td>當別人侵犯我們的隱私時：<br>1.可以<span class="kw">拒絕</span><br>2.向師長或家人求助</td></tr>' +
+              '</table></div>' +
+
+              '<div class="note-subtitle">三、尊重他人的隱私</div>' +
+              '<ul>' +
+                '<li>1.未經同學允許，不可以任意打開別人的書包或筆記。</li>' +
+                '<li>2.保守朋友的祕密，做一個值得信任的人。</li>' +
+              '</ul>'
+          },
+          {
+            title: '第3課 和同學和諧相處',
+            html:
+              '<div class="note-subtitle">一、要尊重，不要歧視</div>' +
+              '<ul>' +
+                '<li>每個人都有不同的地方：1.性別 2.膚色 3.身材 4.外貌 5.學習反應快或慢等 → 但都有<span class="kw">平等的權利</span>。</li>' +
+                '<li><strong>面對歧視的正確態度：</strong>1.遇到和我不一樣的人，應保持尊重與理解 2.避免讓對方感到不舒服或難過。</li>' +
+              '</ul>' +
+
+              '<div class="note-subtitle">二、以行動拒絕霸凌</div>' +
+              '<ul>' +
+                '<li><strong>校園霸凌定義：</strong>當有人在校內或校外，以語言、文字、圖畫或肢體動作等方式，欺負或騷擾他人，就可能是校園霸凌。</li>' +
+                '<li><strong>霸凌種類：</strong>1.<span class="kw">言語霸凌</span> 2.<span class="kw">關係霸凌</span> 3.<span class="kw">肢體霸凌</span> 4.<span class="kw">網路霸凌</span>。</li>' +
+                '<li><strong>沒有人喜歡：</strong>被亂取綽號、被同學取笑、排擠、毆打，甚至在網路上散播謠言 → 這會讓我們的身心受到傷害。</li>' +
+              '</ul>' +
+              '<div class="table-wrap"><table class="note-table">' +
+                '<tr><td>因應方式</td><td>如果發生校園霸凌事件，我們應該妥善處理，用行動幫助被霸凌的同學：<br>1.<strong>拒絕霸凌：</strong>用和緩堅定的告訴對方「<span class="kw">這樣不行</span>」或「<span class="kw">我不喜歡這樣</span>」，並離開現場。<br>2.<strong>告訴師長</strong>。<br>3.<strong><span class="kw">學生申訴信箱</span></strong>。</td></tr>' +
+              '</table></div>'
+          }
+        ]
+      };
+
+      // ==================== 2. 情境挑戰資料 ====================
+      const labData = {
+        service: [
+          { q: '整理環境、協助修繕物品、修剪花草樹木', opts: ['工友', '環保小尖兵', '圖書館志工'], ans: 0, exp: '工友負責整理環境、修繕與修剪花草。' },
+          { q: '上下學站在校門口或馬路邊，維護交通安全', opts: ['新生服務隊', '交通導護志工', '工友'], ans: 1, exp: '交通導護志工守護上下學交通安全。' },
+          { q: '處理借還書、整理上架書籍、諮詢服務', opts: ['交通服務隊', '圖書館志工', '環保小尖兵'], ans: 1, exp: '圖書館志工負責圖書借還與上架整理。' },
+          { q: '協助全校進行資源回收工作', opts: ['環保小尖兵', '新生服務隊', '圖書館志工'], ans: 0, exp: '環保小尖兵協助資源回收。' },
+          { q: '放學時維持校內放學秩序', opts: ['交通服務隊', '交通導護志工', '工友'], ans: 0, exp: '交通服務隊維持校內放學秩序。' },
+          { q: '協助剛入學的小一新生認識校園', opts: ['新生服務隊', '環保小尖兵', '交通服務隊'], ans: 0, exp: '新生服務隊協助小一新生熟悉校園。' }
+        ],
+        bully: [
+          { q: '亂幫同學取難聽的綽號，還大聲取笑他', opts: ['言語霸凌', '關係霸凌', '肢體霸凌', '網路霸凌'], ans: 0, exp: '亂取綽號、取笑屬於言語霸凌。' },
+          { q: '故意叫全班「都不要跟小美玩、排擠小美」', opts: ['言語霸凌', '關係霸凌', '肢體霸凌', '網路霸凌'], ans: 1, exp: '孤立、排擠屬於關係霸凌。' },
+          { q: '在走廊上故意推打、毆打低年級同學', opts: ['言語霸凌', '關係霸凌', '肢體霸凌', '網路霸凌'], ans: 2, exp: '推打、毆打屬於肢體霸凌。' },
+          { q: '在網路群組裡散播同學的假謠言', opts: ['言語霸凌', '關係霸凌', '肢體霸凌', '網路霸凌'], ans: 3, exp: '在網路上散播謠言屬於網路霸凌。' }
+        ]
+      };
+
+      // ==================== 3. 問答題題庫（16題：無輸入框） ====================
+      const qaBank = [
+        {
+          id: 1, unit: 3,
+          q: '校園裡有哪些常見的團體活動？選擇社團或團隊時可以依據什麼？',
+          ans: '常見團體活動有<span class="kw">運動會</span>、<span class="kw">園遊會</span>及配合節日舉辦的活動等。<br>選擇社團或團隊（如音樂性社團、球隊）時，可以依照自己的<span class="kw">興趣</span>，或參考<span class="kw">老師和父母的建議</span>。'
+        },
+        {
+          id: 2, unit: 3,
+          q: '請舉例說明「互助合作」與「良性競爭」有什麼不同？',
+          ans: '1. <span class="kw">互助合作</span>：大家一起討論並分工完成任務，例如參加<span class="kw">海報比賽</span>，發揮專長同心協力完成。<br>2. <span class="kw">良性競爭</span>：各自努力爭取好成績，例如參加<span class="kw">作文比賽</span>，成績不如預期時可以學習別人的優點，一起成長。'
+        },
+        {
+          id: 3, unit: 3,
+          q: '請列舉 3 種在校園裡服務的人，並寫出他們的工作內容。',
+          ans: '（任寫 3 種即可）<br>• <span class="kw">工友</span>：整理環境、協助修繕物品、修剪花草樹木。<br>• <span class="kw">交通導護志工</span>：維護交通安全。<br>• <span class="kw">圖書館志工</span>：處理借還書、整理上架書籍、諮詢服務。<br>• <span class="kw">環保小尖兵</span>：協助資源回收。<br>• <span class="kw">交通服務隊</span>：維持校內放學秩序。<br>• <span class="kw">新生服務隊</span>：協助小一新生認識校園。'
+        },
+        {
+          id: 4, unit: 3,
+          q: '請寫出家庭的 4 項主要功能，以及常見的 3 種家庭型態。',
+          ans: '• <strong>家庭功能</strong>：1. <span class="kw">吃得飽</span> 2. <span class="kw">穿得暖</span> 3. <span class="kw">有安全的環境</span> 4. <span class="kw">平安、快樂的長大</span>。<br>• <strong>家庭型態</strong>：1. 和父母住在一起 2. 由父親或母親獨自養育 3. 由祖父母或其他親人照顧。'
+        },
+        {
+          id: 5, unit: 3,
+          q: '我們在家中的角色和稱呼會隨著什麼事情改變？遇到角色轉變時可以怎麼做？',
+          ans: '會隨著家人的<span class="kw">出生、結婚</span>而改變。<br>我們可以：1. 學習<span class="kw">照顧好自己</span> 2. <span class="kw">主動幫忙家人</span>，成為可靠的好幫手 3. <span class="kw">珍惜與家人相處的時光</span>。'
+        },
+        {
+          id: 6, unit: 3,
+          q: '全家一起進行家庭活動時，在「活動前、活動時、活動後」分別可以做什麼？',
+          ans: '• <strong>進行前</strong>：一起安排<span class="kw">時間、地點、內容</span>，並討論要遵守的<span class="kw">約定</span>。<br>• <strong>進行時</strong>：珍惜相聚時光，並<span class="kw">遵守和家人的約定</span>。<br>• <strong>進行後</strong>：<span class="kw">分享收穫與感想</span>，<span class="kw">感謝家人的付出</span>。'
+        },
+        {
+          id: 7, unit: 3,
+          q: '當有人以「暴力的方式」傷害我們或家人時，我們應該怎麼做？',
+          ans: '1. 學會<span class="kw">保護自己</span>。<br>2. 主動告知<span class="kw">親人、師長</span>。<br>3. 撥打「<span class="kw">113保護專線</span>」，以獲得保護與協助。'
+        },
+        {
+          id: 8, unit: 3,
+          q: '在生活中遇到「角色衝突」（不同角色時間撞在一起）時，可以怎麼解決？',
+          ans: '1. 試著<span class="kw">調整時間的運用</span>。<br>2. 和<span class="kw">師長、家人或同學溝通</span>。<br>3. 以<span class="kw">樂觀和積極的態度</span>找到解決的辦法。'
+        },
+        {
+          id: 9, unit: 4,
+          q: '在「家中」要注意哪些居家安全事項？（請寫出 4 項）',
+          ans: '1. 使用<span class="kw">熱水瓶</span>要避免燙傷。<br>2. 使用<span class="kw">瓦斯熱水器</span>要注意空氣是否流通。<br>3. 窗戶加裝<span class="kw">防墜設備</span>，避免危險。<br>4. 在濕滑的<span class="kw">浴室</span>裡要小心行走。'
+        },
+        {
+          id: 10, unit: 4,
+          q: '「外出時」要注意哪些安全事項？（請寫出 4 項）',
+          ans: '1. 事先<span class="kw">告訴父母或長輩</span>，並能<span class="kw">準時回家</span>。<br>2. 走在馬路上<span class="kw">遵守交通規則</span>，留意往來的車輛。<br>3. 搭乘汽機車時，繫好<span class="kw">安全帶</span>或戴好<span class="kw">安全帽</span>。<br>4. 遇到危險時，向附近<span class="kw">認識的長輩、商店或警察局</span>求助。'
+        },
+        {
+          id: 11, unit: 4,
+          q: '學校和學校健康中心的「護理師」分別提供哪些保健與醫療照顧？',
+          ans: '• <strong>學校</strong>：提供<span class="kw">營養午餐</span>、<span class="kw">乾淨飲用水</span>。<br>• <strong>健康中心護理師</strong>：1. 定期<span class="kw">測量身高、體重</span> 2. 連絡醫師來學校<span class="kw">打預防針</span> 3. 安排<span class="kw">健康檢查</span>。'
+        },
+        {
+          id: 12, unit: 4,
+          q: '什麼是「隱私」？請列舉 3 項屬於個人隱私的內容。',
+          ans: '日常生活中，<span class="kw">不希望被人隨便看到或知道的事</span>，就是「隱私」。<br>個人隱私內容（任寫 3 項）：<span class="kw">身體</span>、<span class="kw">電話號碼</span>、<span class="kw">住址</span>、<span class="kw">出生日期</span>。'
+        },
+        {
+          id: 13, unit: 4,
+          q: '當別人侵犯我們的隱私時要怎麼保護自己？又要如何尊重他人的隱私？',
+          ans: '• <strong>保護自己</strong>：1. 可以<span class="kw">拒絕</span> 2. <span class="kw">向師長或家人求助</span>。<br>• <strong>尊重他人</strong>：1. 未經允許，不可以任意打開別人的<span class="kw">書包或筆記</span> 2. <span class="kw">保守朋友的祕密</span>，做一個值得信任的人。'
+        },
+        {
+          id: 14, unit: 4,
+          q: '面對和自己不同（如性別、膚色、身材、外貌、學習反應快慢）的人，應該抱持什麼態度？',
+          ans: '每個人都有<span class="kw">平等的權利</span>，我們應該：<br>1. 保持<span class="kw">尊重與理解</span>（不歧視）。<br>2. 避免讓對方感到<span class="kw">不舒服或難過</span>。'
+        },
+        {
+          id: 15, unit: 4,
+          q: '什麼是校園霸凌？請寫出霸凌的 4 種主要類型。',
+          ans: '當有人在校內或校外，以語言、文字、圖畫或肢體動作等方式，<span class="kw">欺負或騷擾他人</span>，就可能是校園霸凌。<br>4 種霸凌類型：1. <span class="kw">言語霸凌</span> 2. <span class="kw">關係霸凌</span> 3. <span class="kw">肢體霸凌</span> 4. <span class="kw">網路霸凌</span>。'
+        },
+        {
+          id: 16, unit: 4,
+          q: '如果發生校園霸凌事件，我們可以採取哪 3 種因應方式？',
+          ans: '1. <span class="kw">拒絕霸凌</span>：用和緩堅定的態度告訴對方「<span class="kw">這樣不行</span>」或「<span class="kw">我不喜歡這樣</span>」，並離開現場。<br>2. <span class="kw">告訴師長</span>。<br>3. 使用<span class="kw">學生申訴信箱</span>求助。'
+        }
+      ];
+
+      // ==================== 4. 完整 100 題選擇題題庫 ====================
+      const quizBank = [
+        { id: 1, unit: 3, q: '下列哪一項「不屬於」校園裡的團體活動？', options: ['運動會', '園遊會', '配合節日舉辦的活動', '自己在家裡睡午覺'], answer: 3, explanation: '運動會、園遊會和節日活動都是全班一起參與的校園團體活動。' },
+        { id: 2, unit: 3, q: '學校社團和團隊活動（如音樂性社團或球隊）有什麼好處？', options: ['提供更多學習的選擇', '讓功課不用寫', '每天可以不用上學', '可以隨便欺負同學'], answer: 0, explanation: '社團和團隊活動能提供更多學習的選擇，發展興趣。' },
+        { id: 3, unit: 3, q: '選擇學校社團或團隊時，我們應該怎麼做比較合適？', options: ['依興趣，或參考老師與父母建議', '只看哪個社團不用練習', '跟著不認識的陌生人去', '隨便亂猜一個'], answer: 0, explanation: '應依自己的興趣，並可參考老師和父母的建議。' },
+        { id: 4, unit: 3, q: '團體活動中和老師相處，下列哪一種行為有禮貌且正確？', options: ['看到老師假裝沒看見', '主動打招呼並認真完成任務', '老師說話時一直插嘴', '活動器材隨便亂丟'], answer: 1, explanation: '主動打招呼並認真完成任務，是尊重與感謝老師的表現。' },
+        { id: 5, unit: 3, q: '和同學一起參與校園活動時，下列哪種行為「不恰當」？', options: ['遵守規定不影響別人', '同學遇困難分享經驗', '活動後一起整理場地', '先跑回家把垃圾留給同學'], answer: 3, explanation: '活動結束後應一起整理場地，共同維持環境。' },
+        { id: 6, unit: 3, q: '參加「海報比賽」時，大家先討論主題再分工完成，展現了什麼精神？', options: ['互助合作', '良性競爭', '自私自利', '消極放棄'], answer: 0, explanation: '先討論再分工、同心協力完成任務，就是「互助合作」。' },
+        { id: 7, unit: 3, q: '參加「作文比賽」時，同學各自努力爭取好成績，這屬於哪一種學習方式？', options: ['良性競爭', '互相排擠', '分工合作', '角色衝突'], answer: 0, explanation: '個人努力爭取好成績的比賽屬於「良性競爭」。' },
+        { id: 8, unit: 3, q: '參加比賽競爭後，如果成績不如預期，我們應該怎麼想？', options: ['從此討厭那個比賽', '罵得獎的同學作弊', '學習別人優點一起成長', '躲在角落哭一整天'], answer: 2, explanation: '不必難過，可以學習他人的優點，一起成長。' },
+        { id: 9, unit: 3, q: '在校園裡，負責「整理環境、協助修繕物品、修剪花草樹木」的是誰？', options: ['工友', '圖書館志工', '環保小尖兵', '新生服務隊'], answer: 0, explanation: '工友負責環境整理、修繕物品與修剪花草樹木。' },
+        { id: 10, unit: 3, q: '上下學站在校門口或馬路邊「維護交通安全」的是誰？', options: ['環保小尖兵', '交通導護志工', '圖書館志工', '工友'], answer: 1, explanation: '交通導護志工守護大家上下學的交通安全。' },
+        { id: 11, unit: 3, q: '在圖書館「處理借還書、整理上架書籍、提供諮詢服務」的是誰？', options: ['新生服務隊', '交通服務隊', '圖書館志工', '環保小尖兵'], answer: 2, explanation: '圖書館志工負責借還書、上架整理與諮詢服務。' },
+        { id: 12, unit: 3, q: '在回收時間「協助全校進行資源回收」的是哪一支隊伍？', options: ['環保小尖兵', '交通服務隊', '新生服務隊', '圖書館志工'], answer: 0, explanation: '環保小尖兵協助學校的資源回收工作。' },
+        { id: 13, unit: 3, q: '放學時在學校裡面「維持校內放學秩序」的是誰？', options: ['交通服務隊', '圖書館志工', '工友', '環保小尖兵'], answer: 0, explanation: '交通服務隊負責維持校內的放學秩序。' },
+        { id: 14, unit: 3, q: '開學時「協助剛入學的小一新生認識校園」的是誰？', options: ['環保小尖兵', '交通導護志工', '新生服務隊', '工友'], answer: 2, explanation: '新生服務隊協助小一新生熟悉校園環境。' },
+        { id: 15, unit: 3, q: '接受校園志工和服務人員的幫助時，我們應該有什麼態度？', options: ['覺得他們本來就該做', '心存感謝並有禮貌', '故意把環境弄亂', '對他們大呼小叫'], answer: 1, explanation: '有他們的服務才有美好校園，我們要心存感謝。' },
+        { id: 16, unit: 3, q: '小華想參加直笛隊，他應該怎麼決定比較好？', options: ['依自己興趣並與父母老師討論', '不管上課時間自己跑去', '強迫好朋友一定要陪他去', '偷偷把直笛拿走不還'], answer: 0, explanation: '應依興趣並參考老師、父母的建議。' },
+        { id: 17, unit: 3, q: '團隊比賽練習時意見不同吵架了，怎麼做對團隊最好？', options: ['兩人互不說話', '退出比賽不參加了', '冷靜溝通討論出最好方法', '比賽當天故意不來'], answer: 2, explanation: '互助合作需要冷靜溝通、同心協力。' },
+        { id: 18, unit: 3, q: '運動會結束後，操場有同學掉的寶特瓶，我們應該？', options: ['裝作沒看到趕快走', '踢到別班的休息區', '主動撿起來做資源回收', '等工友明天來撿'], answer: 2, explanation: '活動後一起整理場地是負責任的表現。' },
+        { id: 19, unit: 3, q: '下列哪項活動最能培養同學間的「互助合作」能力？', options: ['自己一個人寫數學考卷', '全班分工製作園遊會海報', '自己在家裡看電視', '一個人背九九乘法'], answer: 1, explanation: '製作海報需要全班討論與分工合作。' },
+        { id: 20, unit: 3, q: '小明發現圖書館書架上有放錯位置的書，應該怎麼做？', options: ['故意把更多書弄亂', '禮貌請圖書館志工協助歸位', '藏進書包帶回家', '大聲嘲笑放錯的人'], answer: 1, explanation: '愛護圖書並禮貌請志工協助歸位最恰當。' },
+        { id: 21, unit: 3, q: '教室電風扇壞掉了，老師可以請誰來協助修繕？', options: ['工友', '新生服務隊', '交通導護志工', '圖書館志工'], answer: 0, explanation: '工友負責整理環境、協助修繕物品。' },
+        { id: 22, unit: 3, q: '參加校園社團時，哪一項「不是」遵守活動規定的行為？', options: ['準時集合不遲到', '愛惜社團公用器材', '練習時隨意打斷老師說話', '認真完成練習'], answer: 2, explanation: '活動中要專心聆聽、遵守規定不影響別人。' },
+        { id: 23, unit: 3, q: '在良性競爭中獲勝得到好成績時，應該怎麼做？', options: ['嘲笑輸掉的同學很笨', '保持謙虛，感謝同學一起努力', '覺得以後都不用練習', '到處炫耀自己最厲害'], answer: 1, explanation: '良性競爭中應保持謙虛、彼此尊重。' },
+        { id: 24, unit: 3, q: '上學經過校門口看到交通導護志工在指揮，應該？', options: ['低頭快跑不要理她', '遵守指示並主動說早安謝謝', '故意在馬路中間停下', '對她做鬼臉'], answer: 1, explanation: '接受服務要心存感謝並遵守交通指示。' },
+        { id: 25, unit: 3, q: '「交通服務隊」和「交通導護志工」的共同目標是什麼？', options: ['幫大家借書', '維護大家的交通安全與秩序', '修剪校園花草', '檢查資源回收'], answer: 1, explanation: '兩者都是守護大家交通安全與放學秩序。' },
+        { id: 26, unit: 3, q: '我們人生中「最早接觸的團體」是什麼？', options: ['學校班級', '家庭', '社區社團', '安親班'], answer: 1, explanation: '家庭是我們最早接觸的團體。' },
+        { id: 27, unit: 3, q: '下列哪一項「不是」家庭的主要功能？', options: ['吃得飽、穿得暖', '提供安全的環境', '讓我們平安快樂長大', '每天買最貴的玩具'], answer: 3, explanation: '家庭功能是照顧生活需求與安全，陪伴長大。' },
+        { id: 28, unit: 3, q: '關於「家庭型態」，下列哪一種說法正確？', options: ['每個家庭組成都一樣', '只有跟爸媽住才算家庭', '父母、單親或祖父母照顧都是家庭', '和阿公阿嬤住不算家人'], answer: 2, explanation: '從小陪伴照顧我們的人就是我們的家人。' },
+        { id: 29, unit: 3, q: '小明是爸媽的兒子、弟弟的哥哥、爺爺的孫子，說明什麼？', options: ['小明有很多名字', '我們在家中擔任多種角色', '小明很愛亂說話', '小明只有一種角色'], answer: 1, explanation: '我們在家中會同時擔任多種角色與稱呼。' },
+        { id: 30, unit: 3, q: '家中的角色會隨著下列哪一種情況而改變？', options: ['家人的出生或結婚', '昨天晚上吃什麼', '今天的氣象預報', '明天穿什麼衣服'], answer: 0, explanation: '家人出生或結婚會讓我們的角色與稱呼轉變。' },
+        { id: 31, unit: 3, q: '媽媽生下弟弟，小美從獨生女變成姊姊，她可以怎麼做？', options: ['學習照顧自己，主動幫忙家人', '每天生氣不跟弟弟玩', '弄壞弟弟的玩具', '覺得爸媽都不愛我'], answer: 0, explanation: '應學習照顧好自己，成為家人可靠的好幫手。' },
+        { id: 32, unit: 3, q: '下列哪一項屬於常見的家庭活動？', options: ['全家一起旅遊', '參加學校親子活動', '一起協助社區服務', '以上皆是'], answer: 3, explanation: '旅遊、親子活動與社區服務都是家庭活動。' },
+        { id: 33, unit: 3, q: '全家人計畫週末旅遊，在活動「進行前」應該先做什麼？', options: ['一起安排時間、地點與約定', '什麼都不準備就出門', '先分享活動後的感想', '先吵一架決定去哪'], answer: 0, explanation: '活動前應一起討論時間、地點、內容與約定。' },
+        { id: 34, unit: 3, q: '在家庭活動「進行中」，我們應該抱持什麼態度？', options: ['一直低頭滑手機', '珍惜相聚時光並遵守約定', '故意亂跑讓家人擔心', '一直抱怨不好玩'], answer: 1, explanation: '活動時要珍惜相聚時光，並遵守約定。' },
+        { id: 35, unit: 3, q: '家庭旅遊結束「回家後」，可以做什麼讓家庭更溫馨？', options: ['直接回房間鎖門', '分享收穫感想並感謝家人', '抱怨爸爸開車太慢', '把髒衣服丟客廳'], answer: 1, explanation: '活動後分享感想並感謝家人付出，感受溫馨。' },
+        { id: 36, unit: 3, q: '關於「家事分工」，下列哪一種想法最正確？', options: ['家事全是媽媽的事', '父母賺錢，我們也該分擔家事', '小朋友什麼都不用做', '只有週末才需要倒垃圾'], answer: 1, explanation: '家庭事務需要分工合作，應主動分擔家事。' },
+        { id: 37, unit: 3, q: '每個家庭有不同的規定與重視的事，會形成什麼？', options: ['完全相同的作息', '獨特的生活方式和習慣', '一樣的晚餐菜色', '一樣的興趣'], answer: 1, explanation: '因此每個家庭會形成獨特的生活方式和習慣。' },
+        { id: 38, unit: 3, q: '和兄弟姐妹意見不同發生爭執時，應該怎麼處理？', options: ['動手打對方', '大聲叫罵', '耐心溝通、互相照顧', '藏起對方東西'], answer: 2, explanation: '與兄弟姐妹應耐心溝通、彼此關懷尊重。' },
+        { id: 39, unit: 3, q: '當有人以「暴力方式」傷害我們或家人，應撥打哪支專線？', options: ['113保護專線', '104查號台', '168路況專線', '1957專線'], answer: 0, explanation: '遇暴力傷害應告知親人師長，並撥打113保護專線。' },
+        { id: 40, unit: 3, q: '小華同時想「在家陪阿嬤」又想「參加球隊練習」，這是什麼？', options: ['角色衝突', '良性競爭', '互助合作', '校園霸凌'], answer: 0, explanation: '不同角色的時間或需求撞在一起就是角色衝突。' },
+        { id: 41, unit: 3, q: '遇到「角色衝突」時，下列哪個解決方法正確？', options: ['調整時間運用並與家人師長溝通', '躲起來哭什麼都不做', '生氣摔東西', '放鴿子不告訴任何人'], answer: 0, explanation: '可調整時間運用、和他人溝通並積極解決。' },
+        { id: 42, unit: 3, q: '接受父母或長輩的照顧與教導，應該抱持什麼態度？', options: ['覺得理所當然', '感謝付出，不讓長輩擔心', '常對長輩發脾氣', '覺得長輩很囉嗦'], answer: 1, explanation: '要感謝家人付出，並懂得關懷與尊重。' },
+        { id: 43, unit: 3, q: '哪一項工作是三年級學生「有能力」主動分擔的家事？', options: ['收拾書桌與整理玩具', '修理高壓電線', '開汽車去上班', '搬動很重的冰箱'], answer: 0, explanation: '整理書桌、掃地、摺衣服都是適合分擔的家事。' },
+        { id: 44, unit: 3, q: '大明從小由阿姨照顧長大。對大明來說，阿姨是什麼人？', options: ['陌生人', '家人', '路人', '鄰居'], answer: 1, explanation: '從小陪伴生活照顧我們的人就是家人。' },
+        { id: 45, unit: 3, q: '爸爸的姊姊結婚了，我們會稱呼爸爸的姊姊為什麼？', options: ['姑姑', '阿姨', '叔叔', '舅舅'], answer: 0, explanation: '爸爸的姊妹稱為姑姑，媽媽的姊妹稱為阿姨。' },
+        { id: 46, unit: 3, q: '一起參加家庭活動、分擔家事，對我們有什麼幫助？', options: ['增進生活能力，感情更好', '浪費寫作業時間', '讓家裡變得更亂', '完全沒有好處'], answer: 0, explanation: '能增進生活能力，也讓家人相處更融洽。' },
+        { id: 47, unit: 3, q: '哥哥幫忙逗剛出生的妹妹笑，這個轉變讓他學到什麼？', options: ['學習照顧別人、成為好幫手', '學會搶妹妹奶瓶', '覺得妹妹很麻煩', '學會生氣'], answer: 0, explanation: '可學習主動幫忙家人、照顧弟妹。' },
+        { id: 48, unit: 3, q: '小玉放學忘記告訴媽媽要去同學家，下次應該怎麼做？', options: ['以後不要回家了', '先告訴父母去哪並準時回家', '把手機關機', '怪媽媽太緊張'], answer: 1, explanation: '事先告知父母去向並準時回家，不讓長輩擔心。' },
+        { id: 49, unit: 3, q: '爸媽上班很辛苦，回家後我們可以怎麼表達關懷？', options: ['主動倒水或整理客廳', '一直吵著要買玩具', '把書包丟門口不收', '抱怨飯菜不好吃'], answer: 0, explanation: '主動分擔家事與關心能表達愛與尊重。' },
+        { id: 50, unit: 3, q: '面對家庭暴力，下列哪一項做法「錯誤」？', options: ['學會保護自己', '主動告知親人或師長', '撥打113保護專線', '害怕得永遠藏在心裡'], answer: 3, explanation: '遇到暴力絕不能隱忍，應立刻求助。' },
+        { id: 51, unit: 4, q: '兒童獲得的生存照顧「不包含」下列哪一項？', options: ['充足的食物', '乾淨的飲用水', '基本醫療照顧', '無限量高級零食'], answer: 3, explanation: '生存照顧包含食物、飲水、安全環境與基本醫療。' },
+        { id: 52, unit: 4, q: '為了身心健康發展，家人可以帶我們做什麼活動？', options: ['整天關在房間打電動', '到戶外運動接觸陽光大自然', '每天熬夜看電視', '只吃炸雞不吃青菜'], answer: 1, explanation: '戶外運動與接觸陽光大自然有助身心發展。' },
+        { id: 53, unit: 4, q: '下列哪一項是居家防止「燙傷」的正確做法？', options: ['使用熱水瓶小心避免燙傷', '用手摸剛煮好的熱湯鍋', '端熱水在客廳奔跑', '拿熱水瓶玩水'], answer: 0, explanation: '使用熱水瓶要特別小心，避免燙傷。' },
+        { id: 54, unit: 4, q: '在家中使用「瓦斯熱水器」洗澡，最應注意什麼？', options: ['把門窗全部緊閉', '注意空氣流通（保持通風）', '洗澡順便點蠟燭', '把窗戶縫封死'], answer: 1, explanation: '保持通風可避免一氧化碳中毒。' },
+        { id: 55, unit: 4, q: '為了避免小孩從高樓窗戶跌落，應該加裝什麼？', options: ['彩色氣球', '防墜設備', '很長的窗簾', '窗邊放高椅子'], answer: 1, explanation: '窗戶加裝防墜設備能預防墜樓危險。' },
+        { id: 56, unit: 4, q: '洗完澡浴室地板濕滑，應該怎麼做最安全？', options: ['快速跑出來', '小心行走、放慢腳步', '倒肥皂水滑冰', '閉著眼睛走'], answer: 1, explanation: '在濕滑浴室裡要小心行走，避免滑倒。' },
+        { id: 57, unit: 4, q: '外出安全注意事項中，下列哪一項「錯誤」？', options: ['先告知父母並準時回家', '遵守交通規則留意車輛', '繫安全帶或戴安全帽', '趕時間直接闖紅燈'], answer: 3, explanation: '走在馬路上要遵守交通規則，不可闖紅燈。' },
+        { id: 58, unit: 4, q: '搭乘爸爸的汽車時，應該確實做到什麼？', options: ['在車上跳來跳去', '繫好安全帶', '頭手伸出窗外', '打開車門看風景'], answer: 1, explanation: '搭汽車應繫好安全帶以策安全。' },
+        { id: 59, unit: 4, q: '外出遇到危險或迷路時，可以向哪裡求助？', options: ['附近認識的長輩', '商店（如超商）', '警察局', '以上皆是'], answer: 3, explanation: '可向認識長輩、商店或警察局求助。' },
+        { id: 60, unit: 4, q: '學校為了照顧飲食健康，會提供什麼？', options: ['營養午餐與乾淨飲用水', '每天發珍珠奶茶', '無限量洋芋片', '生水給學生喝'], answer: 0, explanation: '學校提供營養午餐與乾淨飲用水。' },
+        { id: 61, unit: 4, q: '學校健康中心的「護理師」會提供哪些服務？', options: ['定期測量身高體重', '連絡醫師來校打預防針', '安排健康檢查', '以上皆是'], answer: 3, explanation: '護理師負責身高體重測量、打預防針與健檢。' },
+        { id: 62, unit: 4, q: '下列哪種行為最容易在「家中」發生危險？', options: ['整理自己的書包', '攀爬陽台欄杆往下看', '在書桌前看故事書', '睡前刷牙'], answer: 1, explanation: '攀爬陽台欄杆或窗戶極易發生墜落意外。' },
+        { id: 63, unit: 4, q: '在學校覺得頭暈不舒服，應該怎麼辦？', options: ['去福利社買糖果', '告訴老師並到健康中心', '趴在廁所地板睡覺', '忍耐到放學'], answer: 1, explanation: '應告知老師並至健康中心請護理師檢查。' },
+        { id: 64, unit: 4, q: '坐媽媽機車上學時，為了保護頭部一定要戴什麼？', options: ['棒球帽', '安全帽', '太陽眼鏡', '毛線帽'], answer: 1, explanation: '搭機車一定要戴好安全帽並扣緊扣環。' },
+        { id: 65, unit: 4, q: '開瓦斯熱水器前把陽台窗戶打開一條縫，是為了？', options: ['讓家裡變冷', '保持空氣流通預防中毒', '聽外面的車聲', '讓貓咪跳進來'], answer: 1, explanation: '保持通風才能安全使用瓦斯熱水器。' },
+        { id: 66, unit: 4, q: '學校安排醫師到校「打預防針」的主要目的是？', options: ['故意讓我們哭', '預防疾病保護健康', '浪費上課時間', '賺小朋友的錢'], answer: 1, explanation: '打預防針是為了預防疾病、守護健康。' },
+        { id: 67, unit: 4, q: '經過沒有紅綠燈的路口時，我們應該？', options: ['閉眼睛衝過去', '左看右看確認沒車再過', '邊看漫畫邊過', '追逐同學跑到馬路中'], answer: 1, explanation: '留意往來車輛、確認安全再通過馬路。' },
+        { id: 68, unit: 4, q: '日常生活中，不希望被人隨便看到或知道的事叫什麼？', options: ['秘密武器', '隱私', '功課', '八卦'], answer: 1, explanation: '不希望被人隨便看到或知道的事就是隱私。' },
+        { id: 69, unit: 4, q: '下列哪種情況會讓人覺得「隱私被打擾」？', options: ['同學隨便翻聯絡簿', '廁所更衣室有人偷看', '陌生人知道我家電話', '以上皆是'], answer: 3, explanation: '翻私人物品、偷看私密空間、洩漏電話都侵犯隱私。' },
+        { id: 70, unit: 4, q: '下列哪一項「屬於」個人隱私內容？', options: ['身體', '電話號碼與住址', '出生日期', '以上皆是'], answer: 3, explanation: '身體、電話、住址、出生日期皆屬個人隱私。' },
+        { id: 71, unit: 4, q: '在廁所、更衣室等「私密空間」裡，我們有什麼權利？', options: ['不被隨便打擾或偷看', '別人隨時可開門進來', '可以把門拆掉', '應該幫別人拍照'], answer: 0, explanation: '在私密空間裡有不被打擾或偷看的權利。' },
+        { id: 72, unit: 4, q: '當別人侵犯我們的隱私時，應該怎麼做？', options: ['拒絕並向師長家人求助', '默默忍耐什麼都不說', '給對方看更多資料', '用暴力打對方'], answer: 0, explanation: '可以勇敢拒絕，並向師長或家人求助。' },
+        { id: 73, unit: 4, q: '「尊重他人隱私」的正確行為是哪一項？', options: ['未經允許不開別人書包筆記', '偷看同學的日記', '把朋友祕密大聲喊出', '偷拍同學更衣'], answer: 0, explanation: '未經允許不可任意打開別人的書包或筆記。' },
+        { id: 74, unit: 4, q: '朋友告訴我一個小祕密希望我保密，我應該？', options: ['馬上告訴全班', '貼到網路上', '保守祕密做值得信任的人', '拿這件事威脅他'], answer: 2, explanation: '保守朋友的祕密，是尊重隱私的表現。' },
+        { id: 75, unit: 4, q: '陌生網友問：「你家住哪？電話幾號？」應該？', options: ['老實告訴他', '拒絕提供並告訴父母', '把生日也給他', '約出來見面'], answer: 1, explanation: '不可將住址、電話、生日隨便告訴陌生人。' },
+        { id: 76, unit: 4, q: '同學不在，想借他書包裡的橡皮擦，應該？', options: ['自己拉開書包拿走', '等同學回來同意後再借', '叫別人幫我打開', '拿隔壁同學的'], answer: 1, explanation: '未經允許不可隨意翻動他人書包。' },
+        { id: 77, unit: 4, q: '哪一項「不是」個人隱私，可以大方討論？', options: ['最喜歡的故事書', '家裡的住址', '家裡的電話號碼', '提款卡密碼'], answer: 0, explanation: '喜歡的故事書不是隱私，但住址電話是隱私。' },
+        { id: 78, unit: 4, q: '發現有人在廁所門縫偷看別人，應該怎麼做？', options: ['一起去偷看', '大聲嘲笑裡面的人', '馬上制止並報告老師', '拍影片傳上網'], answer: 2, explanation: '偷看嚴重侵犯隱私，應制止並報告師長。' },
+        { id: 79, unit: 4, q: '關於保護「身體隱私」，哪種說法正確？', options: ['不舒服的碰觸可拒絕', '好朋友就可隨便摸', '不喜歡也不能說', '給陌生人看要照做'], answer: 0, explanation: '身體屬於隱私，不舒服的碰觸都能拒絕並求助。' },
+        { id: 80, unit: 4, q: '撿到寫著同學「電話、生日」的紙條，怎麼處理最對？', options: ['貼在公布欄', '交給老師或本人不傳閱', '拿給全班傳看', '拍照發群組'], answer: 1, explanation: '不隨意傳閱個資，直接交還本人或老師。' },
+        { id: 81, unit: 4, q: '聯絡簿忘在公園（上面有電話住址），應該？', options: ['不管它沒關係', '趕快告訴父母一起找回', '被拿走覺得很酷', '明天再發一本就好'], answer: 1, explanation: '遺失含個資物品應盡快告知父母協助找回。' },
+        { id: 82, unit: 4, q: '「做個值得信任的人」與哪個尊重隱私的行為有關？', options: ['保守朋友的祕密', '偷翻別人書包', '偷看別人考試', '把同學電話給推銷員'], answer: 0, explanation: '保守朋友的祕密能讓人信任。' },
+        { id: 83, unit: 4, q: '每個人性別、膚色、外貌不同，但都擁有什麼？', options: ['不同的權利', '平等的權利', '誰強誰就贏', '欺負別人的權利'], answer: 1, explanation: '每個人的不同都應受尊重，大家都擁有平等權利。' },
+        { id: 84, unit: 4, q: '遇到「學習反應比較慢」的同學，應該抱持什麼態度？', options: ['歧視並排擠他', '保持尊重與理解', '取難聽的綽號', '永遠不跟他說話'], answer: 1, explanation: '應保持尊重與理解，避免讓對方難過。' },
+        { id: 85, unit: 4, q: '以語言、文字、圖畫或肢體欺負騷擾他人，可能是什麼？', options: ['互助合作', '校園霸凌', '良性競爭', '班級自治'], answer: 1, explanation: '以各種方式欺負騷擾他人就可能是校園霸凌。' },
+        { id: 86, unit: 4, q: '校園霸凌主要分為哪四大種類？', options: ['言語、關係、肢體、網路', '國語、數學、社會、自然', '跑步、跳遠、游泳、球類', '書本、鉛筆、橡皮、書包'], answer: 0, explanation: '分為言語、關係、肢體、網路四大霸凌。' },
+        { id: 87, unit: 4, q: '亂幫小胖取綽號並大聲取笑他，屬於哪種霸凌？', options: ['言語霸凌', '肢體霸凌', '網路霸凌', '關係霸凌'], answer: 0, explanation: '亂取綽號與取笑屬於言語霸凌。' },
+        { id: 88, unit: 4, q: '小華叫全班「不要跟小美玩、排擠小美」，屬於哪種霸凌？', options: ['肢體霸凌', '關係霸凌', '言語霸凌', '網路霸凌'], answer: 1, explanation: '故意孤立與排擠屬於關係霸凌。' },
+        { id: 89, unit: 4, q: '大雄在走廊故意「推打、毆打」學弟，屬於哪種霸凌？', options: ['網路霸凌', '肢體霸凌', '關係霸凌', '言語霸凌'], answer: 1, explanation: '推打與毆打屬於肢體霸凌。' },
+        { id: 90, unit: 4, q: '有人在網路群組「散播同學謠言」，屬於哪種霸凌？', options: ['網路霸凌', '肢體霸凌', '言語霸凌', '關係霸凌'], answer: 0, explanation: '在網路上散播謠言屬於網路霸凌。' },
+        { id: 91, unit: 4, q: '校園霸凌會對被欺負的同學造成什麼影響？', options: ['變得更健康', '身心都受到傷害', '成績會進步', '交到更多朋友'], answer: 1, explanation: '霸凌會讓人的身心受到嚴重傷害。' },
+        { id: 92, unit: 4, q: '遇到霸凌第一步「拒絕霸凌」，應怎麼說？', options: ['你這個大壞蛋！', '和緩堅定說這樣不行並離開', '打我啊我才不怕！', '什麼都不說就哭'], answer: 1, explanation: '和緩堅定說「這樣不行」或「我不喜歡這樣」並離開。' },
+        { id: 93, unit: 4, q: '除了當面拒絕，還能透過哪些管道求助？', options: ['告訴師長（老師父母）', '學生申訴信箱', '兩者都可以', '都不能說'], answer: 2, explanation: '可告訴師長或利用學校學生申訴信箱求助。' },
+        { id: 94, unit: 4, q: '看見別的同學正在被霸凌，哪種做法最正確？', options: ['在旁邊拍手起鬨', '拿手機拍下來傳上網', '用行動幫助並告訴師長', '加入一起欺負'], answer: 2, explanation: '應幫助被霸凌同學並立即通知師長。' },
+        { id: 95, unit: 4, q: '新同學的膚色與口音不太一樣，我們應該？', options: ['學口音嘲笑他', '不跟他一組', '熱情介紹校園並尊重差異', '叫他回自己國家'], answer: 2, explanation: '每個人都有平等權利，應尊重並理解不同。' },
+        { id: 96, unit: 4, q: '男生一定要喜歡藍色、女生一定喜歡粉紅色嗎？', options: ['對，不能改變', '不對，每個人可有自己喜好', '男生不能喜歡粉紅', '女生不能玩機器人'], answer: 1, explanation: '不應受性別刻板印象限制，尊重每個人喜好。' },
+        { id: 97, unit: 4, q: '學同學說話結巴引起大家大笑，這是什麼行為？', options: ['幽默感', '言語霸凌／歧視他人', '互助合作', '尊重他人'], answer: 1, explanation: '取笑他人讓對方難過，可能構成言語霸凌。' },
+        { id: 98, unit: 4, q: '學校的「學生申訴信箱」主要是用來解決什麼？', options: ['問營養午餐吃什麼', '遇霸凌或欺負時尋求協助', '寄情書給同學', '丟不想寫的功課'], answer: 1, explanation: '申訴信箱是校園反霸凌的重要求助管道。' },
+        { id: 99, unit: 4, q: '「開玩笑」和「霸凌」的差別，哪個觀念正確？', options: ['我覺得好笑就沒關係', '讓對方不舒服就該停止道歉', '大家都笑就不是霸凌', '打人才算霸凌'], answer: 1, explanation: '只要讓對方感到不舒服或難過就應立即停止。' },
+        { id: 100, unit: 4, q: '打造健康快樂、沒有霸凌的友善校園，需要靠誰？', options: ['只有校長一個人', '只有被霸凌的同學', '全校師生共同尊重關懷', '只有老師負責'], answer: 2, explanation: '需要全校師生一起尊重、關懷，拒絕霸凌！' }
+      ];
+
+      // ==================== 狀態與 localStorage ====================
+      const STORAGE_KEY_WRONG = 'social3_v4_wrong_records';
+      const STORAGE_KEY_QA = 'social3_v4_qa_mastered';
+
+      let wrongRecords = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_WRONG) || '[]');
+        if (Array.isArray(raw)) wrongRecords = raw;
+      } catch (e) { wrongRecords = []; }
+
+      let qaMastered = [];
+      try {
+        const rawQa = JSON.parse(localStorage.getItem(STORAGE_KEY_QA) || '[]');
+        if (Array.isArray(rawQa)) qaMastered = rawQa;
+      } catch (e) { qaMastered = []; }
+
+      let currentQaFilter = 'all';
+      let quizList = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = 0;
+      let qMode = '';
+
+      function saveWrong() {
+        try { localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify(wrongRecords)); } catch (e) {}
+        document.getElementById('topbar-wrong-count').textContent = String(wrongRecords.length);
+      }
+
+      function saveQaMastered() {
+        try { localStorage.setItem(STORAGE_KEY_QA, JSON.stringify(qaMastered)); } catch (e) {}
+        const count = qaMastered.length;
+        document.getElementById('qa-mastered-count').textContent = String(count);
+        document.getElementById('qa-progress-fill').style.width = ((count / qaBank.length) * 100) + '%';
+      }
+
+      // ==================== 分頁切換 ====================
+      function switchTab(tab) {
+        ['notes', 'lab', 'quiz', 'qa', 'wrong'].forEach(function (t) {
+          document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        document.getElementById('topbar-wrong-btn').classList.toggle('active', tab === 'wrong');
+        if (tab === 'wrong') renderWrong();
+        if (tab === 'qa') renderQa(currentQaFilter);
+      }
+
+      // ==================== 重點筆記渲染 ====================
+      function renderNotes(unit) {
+        document.querySelectorAll('[data-note-unit]').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-note-unit')) === unit);
+        });
+        const list = notesData[unit];
+        let html = '';
+        list.forEach(function (item, idx) {
+          html += '<details class="accordion-item"' + (idx === 0 ? ' open' : '') + '>' +
+            '<summary><span>' + item.title + '</span><span>▾</span></summary>' +
+            '<div class="accordion-body">' + item.html + '</div></details>';
+        });
+        document.getElementById('notes-container').innerHTML = html;
+      }
+
+      // ==================== 情境挑戰渲染 ====================
+      function renderLab(key) {
+        document.querySelectorAll('[data-lab]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lab') === key);
+        });
+        const items = labData[key];
+        let html = '';
+        items.forEach(function (it, i) {
+          html += '<div class="lab-item" data-li="' + i + '">' +
+            '<div class="lab-q">' + (i + 1) + '. ' + it.q + '</div>' +
+            '<div class="lab-opts">';
+          it.opts.forEach(function (opt, oi) {
+            html += '<button type="button" class="lab-opt-btn" data-lk="' + key + '" data-li="' + i + '" data-oi="' + oi + '">' + opt + '</button>';
+          });
+          html += '</div><div id="lab-fb-' + key + '-' + i + '" class="lab-fb hidden"></div></div>';
+        });
+        document.getElementById('lab-container').innerHTML = html;
+      }
+
+      // ==================== 問答題渲染（無輸入框，直覺顯示/隱藏答案） ====================
+      function renderQa(filter) {
+        currentQaFilter = filter;
+        document.querySelectorAll('[data-qa-filter]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-qa-filter') === filter);
+        });
+        saveQaMastered();
+
+        const list = filter === 'all'
+          ? qaBank
+          : qaBank.filter(function (item) { return String(item.unit) === filter; });
+
+        let html = '';
+        list.forEach(function (item) {
+          const isDone = qaMastered.indexOf(item.id) !== -1;
+          html += '<div class="qa-card' + (isDone ? ' mastered' : '') + '" data-qa-id="' + item.id + '">' +
+            '<div class="qa-card-top">' +
+              '<span class="unit-tag' + (item.unit === 4 ? ' u4' : '') + '">第' + (item.unit === 3 ? '三' : '四') + '單元｜問答 ' + item.id + '</span>' +
+              '<span class="qa-status-pill' + (isDone ? ' done' : '') + '">' + (isDone ? '已掌握 ✓' : '待複習') + '</span>' +
+            '</div>' +
+            '<div class="qa-question">' + item.q + '</div>' +
+            '<div class="qa-actions">' +
+              '<div class="qa-actions-left">' +
+                '<button type="button" class="btn btn-primary qa-btn" data-qa-toggle="' + item.id + '">顯示答案 ▾</button>' +
+              '</div>' +
+              '<div class="qa-actions-right">' +
+                '<button type="button" class="btn ' + (isDone ? 'btn-success' : 'btn-outline') + ' qa-btn" data-qa-master="' + item.id + '">已掌握 ✓</button>' +
+                '<button type="button" class="btn btn-outline qa-btn" data-qa-review="' + item.id + '">再複習 ↻</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="qa-ans-' + item.id + '" class="qa-answer-box hidden">' +
+              '<div class="qa-answer-label">參考答案（黃底為重點關鍵字）</div>' +
+              '<div>' + item.ans + '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        document.getElementById('qa-container').innerHTML = html;
+      }
+
+      // ==================== 綜合測驗核心 ====================
+      function startQuiz(mode, customList) {
+        qMode = mode;
+        if (customList) {
+          quizList = customList;
+        } else if (mode === 'r10') {
+          quizList = quizBank.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
+        } else if (mode === 'r20') {
+          quizList = quizBank.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 20);
+        } else if (mode === 'u3') {
+          quizList = quizBank.filter(function (q) { return q.unit === 3; });
+        } else if (mode === 'u4') {
+          quizList = quizBank.filter(function (q) { return q.unit === 4; });
+        } else {
+          quizList = quizBank.slice();
+        }
+        qIdx = 0;
+        qScore = 0;
+        qAnswered = 0;
+        document.getElementById('q-score').textContent = '0';
+        document.getElementById('quiz-setup').classList.add('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-active').classList.remove('hidden');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = quizList[qIdx];
+        const total = quizList.length;
+        document.getElementById('q-progress-text').textContent = '第 ' + (qIdx + 1) + ' / ' + total + ' 題';
+        const uTag = document.getElementById('q-unit-tag');
+        uTag.textContent = q.unit === 3 ? '第三單元' : '第四單元';
+        uTag.className = q.unit === 3 ? 'unit-tag' : 'unit-tag u4';
+        document.getElementById('q-progress-fill').style.width = ((qIdx + 1) / total * 100) + '%';
+        document.getElementById('q-text').textContent = q.q;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let html = '';
+        q.options.forEach(function (opt, i) {
+          html += '<button type="button" class="opt-btn" data-opt="' + i + '">' +
+            '<span class="opt-letter">' + letters[i] + '</span>' +
+            '<span>' + opt + '</span></button>';
+        });
+        document.getElementById('q-options').innerHTML = html;
+        document.getElementById('q-feedback').classList.add('hidden');
+      }
+
+      function answerQuestion(choice, btn) {
+        const q = quizList[qIdx];
+        const btns = document.querySelectorAll('#q-options .opt-btn');
+        btns.forEach(function (b) { b.disabled = true; });
+        qAnswered++;
+
+        const fb = document.getElementById('q-feedback');
+        const title = document.getElementById('q-fb-title');
+        const exp = document.getElementById('q-fb-exp');
+        const nextBtn = document.getElementById('btn-next-q');
+
+        fb.classList.remove('hidden');
+        if (choice === q.answer) {
+          qScore++;
+          document.getElementById('q-score').textContent = String(qScore);
+          btn.classList.add('correct');
+          fb.className = 'feedback-bar ok';
+          title.textContent = '答對了！';
+          if (qMode === 'wrong') {
+            wrongRecords = wrongRecords.filter(function (r) { return r.id !== q.id; });
+            saveWrong();
+          }
+        } else {
+          btn.classList.add('wrong');
+          if (btns[q.answer]) btns[q.answer].classList.add('correct');
+          fb.className = 'feedback-bar no';
+          title.textContent = '答錯（正解 ' + ['A', 'B', 'C', 'D'][q.answer] + '）';
+          const existIdx = wrongRecords.findIndex(function (r) { return r.id === q.id; });
+          const rec = { id: q.id, userChoice: choice };
+          if (existIdx === -1) wrongRecords.push(rec);
+          else wrongRecords[existIdx] = rec;
+          saveWrong();
+        }
+        exp.textContent = q.explanation;
+        nextBtn.textContent = (qIdx + 1 < quizList.length) ? '下一題 ➜' : '看成績';
+      }
+
+      function finishQuiz() {
+        document.getElementById('quiz-active').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+        const denom = qAnswered > 0 ? qAnswered : quizList.length;
+        const pct = denom > 0 ? Math.round((qScore / denom) * 100) : 0;
+        document.getElementById('res-score').textContent = String(pct);
+        document.getElementById('res-detail').textContent = qScore + ' / ' + denom;
+        let msg = '表現非常出色，已經完全掌握重點囉！';
+        if (pct < 60) msg = '建議回頭複習重點筆記與錯題本，再挑戰一次一定會進步！';
+        else if (pct < 90) msg = '很棒喔！答錯的題目已經自動加入錯題本了。';
+        document.getElementById('res-comment').textContent = msg;
+      }
+
+      function resetToSetup() {
+        document.getElementById('quiz-active').classList.add('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-setup').classList.remove('hidden');
+      }
+
+      // ==================== 錯題本渲染 ====================
+      function renderWrong() {
+        saveWrong();
+        const box = document.getElementById('wrong-container');
+        const btnP = document.getElementById('btn-practice-wrong');
+        const btnC = document.getElementById('btn-clear-wrong');
+        if (wrongRecords.length === 0) {
+          btnP.disabled = true;
+          btnC.disabled = true;
+          btnP.style.opacity = '0.45';
+          btnC.style.opacity = '0.45';
+          box.innerHTML = '<div class="card" style="text-align:center;color:#64748b;padding:24px;">目前沒有錯題紀錄，快去「綜合測驗」挑戰吧！</div>';
+          return;
+        }
+        btnP.disabled = false;
+        btnC.disabled = false;
+        btnP.style.opacity = '1';
+        btnC.style.opacity = '1';
+        let html = '';
+        wrongRecords.forEach(function (rec, idx) {
+          const q = quizBank.find(function (x) { return x.id === rec.id; });
+          if (!q) return;
+          const userOptText = (typeof rec.userChoice === 'number' && q.options[rec.userChoice])
+            ? q.options[rec.userChoice] : '（未作答紀錄）';
+          html += '<div class="wrong-card">' +
+            '<div class="wrong-card-top">' +
+            '<span class="unit-tag ' + (q.unit === 4 ? 'u4' : '') + '">第' + (q.unit === 3 ? '三' : '四') + '單元｜#' + q.id + '</span>' +
+            '<button type="button" class="mini-link-btn" data-rm-wrong="' + q.id + '">移除此題</button></div>' +
+            '<div class="wrong-q">' + (idx + 1) + '. ' + q.q + '</div>' +
+            '<div class="wrong-yours">你的選項：' + userOptText + '</div>' +
+            '<div class="wrong-ans">正確答案：' + q.options[q.answer] + '</div>' +
+            '<div class="wrong-exp">詳解：' + q.explanation + '</div></div>';
+        });
+        box.innerHTML = html;
+      }
+
+      // ==================== 自訂提示視窗 ====================
+      function openModal(title, msg, actions) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-msg').textContent = msg;
+        const div = document.getElementById('modal-actions');
+        div.innerHTML = '';
+        actions.forEach(function (a) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + a.cls;
+          b.style.padding = '7px 14px';
+          b.style.fontSize = '13px';
+          b.textContent = a.text;
+          b.addEventListener('click', a.fn);
+          div.appendChild(b);
+        });
+        document.getElementById('modal').classList.remove('hidden');
+      }
+      function closeModal() {
+        document.getElementById('modal').classList.add('hidden');
+      }
+
+      // ==================== 統一事件綁定 ====================
+      document.addEventListener('DOMContentLoaded', function () {
+        renderNotes(3);
+        renderLab('service');
+        saveWrong();
+        saveQaMastered();
+
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+        });
+        document.getElementById('topbar-wrong-btn').addEventListener('click', function () { switchTab('wrong'); });
+
+        document.querySelectorAll('[data-note-unit]').forEach(function (b) {
+          b.addEventListener('click', function () { renderNotes(Number(b.getAttribute('data-note-unit'))); });
+        });
+
+        document.querySelectorAll('[data-lab]').forEach(function (b) {
+          b.addEventListener('click', function () { renderLab(b.getAttribute('data-lab')); });
+        });
+
+        document.getElementById('lab-container').addEventListener('click', function (e) {
+          const btn = e.target.closest('.lab-opt-btn');
+          if (!btn || btn.disabled) return;
+          const k = btn.getAttribute('data-lk');
+          const li = Number(btn.getAttribute('data-li'));
+          const oi = Number(btn.getAttribute('data-oi'));
+          const item = labData[k][li];
+          const row = btn.closest('.lab-item');
+          row.querySelectorAll('.lab-opt-btn').forEach(function (b) { b.disabled = true; });
+          const fb = document.getElementById('lab-fb-' + k + '-' + li);
+          fb.classList.remove('hidden');
+          if (oi === item.ans) {
+            btn.classList.add('ok');
+            fb.style.background = '#d1fae5';
+            fb.style.color = '#065f46';
+            fb.textContent = '答對了！' + item.exp;
+          } else {
+            btn.classList.add('no');
+            fb.style.background = '#ffe4e6';
+            fb.style.color = '#9f1239';
+            fb.textContent = '正解是「' + item.opts[item.ans] + '」。' + item.exp;
+          }
+        });
+
+        // 問答題篩選與操作
+        document.querySelectorAll('[data-qa-filter]').forEach(function (b) {
+          b.addEventListener('click', function () { renderQa(b.getAttribute('data-qa-filter')); });
+        });
+
+        document.getElementById('qa-container').addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('[data-qa-toggle]');
+          if (toggleBtn) {
+            const id = toggleBtn.getAttribute('data-qa-toggle');
+            const box = document.getElementById('qa-ans-' + id);
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            toggleBtn.textContent = isHidden ? '隱藏答案 ▴' : '顯示答案 ▾';
+            return;
+          }
+
+          const masterBtn = e.target.closest('[data-qa-master]');
+          if (masterBtn) {
+            const id = Number(masterBtn.getAttribute('data-qa-master'));
+            if (qaMastered.indexOf(id) === -1) qaMastered.push(id);
+            saveQaMastered();
+            const card = masterBtn.closest('.qa-card');
+            card.classList.add('mastered');
+            const pill = card.querySelector('.qa-status-pill');
+            pill.textContent = '已掌握 ✓';
+            pill.classList.add('done');
+            masterBtn.classList.remove('btn-outline');
+            masterBtn.classList.add('btn-success');
+            return;
+          }
+
+          const reviewBtn = e.target.closest('[data-qa-review]');
+          if (reviewBtn) {
+            const id = Number(reviewBtn.getAttribute('data-qa-review'));
+            qaMastered = qaMastered.filter(function (x) { return x !== id; });
+            saveQaMastered();
+            const card = reviewBtn.closest('.qa-card');
+            card.classList.remove('mastered');
+            const pill = card.querySelector('.qa-status-pill');
+            pill.textContent = '待複習';
+            pill.classList.remove('done');
+            const mBtn = card.querySelector('[data-qa-master]');
+            mBtn.classList.remove('btn-success');
+            mBtn.classList.add('btn-outline');
+          }
+        });
+
+        document.getElementById('btn-reset-qa').addEventListener('click', function () {
+          if (qaMastered.length === 0) return;
+          openModal('重置問答進度', '確定要將所有問答題的「已掌握」紀錄重置嗎？', [
+            { text: '取消', cls: 'btn-outline', fn: closeModal },
+            { text: '確定重置', cls: 'btn-danger-outline', fn: function () { qaMastered = []; renderQa(currentQaFilter); closeModal(); } }
+          ]);
+        });
+
+        // 綜合測驗
+        document.querySelectorAll('[data-quiz-mode]').forEach(function (b) {
+          b.addEventListener('click', function () { startQuiz(b.getAttribute('data-quiz-mode')); });
+        });
+
+        document.getElementById('q-options').addEventListener('click', function (e) {
+          const btn = e.target.closest('.opt-btn');
+          if (!btn || btn.disabled) return;
+          answerQuestion(Number(btn.getAttribute('data-opt')), btn);
+        });
+
+        document.getElementById('btn-next-q').addEventListener('click', function () {
+          if (qIdx + 1 < quizList.length) {
+            qIdx++;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        });
+
+        document.getElementById('btn-finish-early').addEventListener('click', finishQuiz);
+        document.getElementById('btn-change-range').addEventListener('click', resetToSetup);
+        document.getElementById('btn-res-retry').addEventListener('click', resetToSetup);
+        document.getElementById('btn-res-wrong').addEventListener('click', function () { switchTab('wrong'); });
+
+        // 錯題本
+        document.getElementById('btn-practice-wrong').addEventListener('click', function () {
+          const ids = wrongRecords.map(function (r) { return r.id; });
+          const list = quizBank.filter(function (q) { return ids.indexOf(q.id) !== -1; });
+          if (list.length === 0) return;
+          switchTab('quiz');
+          startQuiz('wrong', list);
+        });
+
+        document.getElementById('btn-clear-wrong').addEventListener('click', function () {
+          if (wrongRecords.length === 0) return;
+          openModal('清空錯題本', '確定要清除所有錯題紀錄嗎？', [
+            { text: '取消', cls: 'btn-outline', fn: closeModal },
+            { text: '確定清空', cls: 'btn-danger-outline', fn: function () { wrongRecords = []; renderWrong(); closeModal(); } }
+          ]);
+        });
+
+        document.getElementById('wrong-container').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-rm-wrong]');
+          if (!btn) return;
+          const id = Number(btn.getAttribute('data-rm-wrong'));
+          wrongRecords = wrongRecords.filter(function (r) { return r.id !== id; });
+          renderWrong();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
