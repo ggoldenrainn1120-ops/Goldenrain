@@ -4,3 +4,4 @@
 * [英文閱讀練習](https://ggoldenrainn1120-ops.github.io/Goldenrain/english_reading_practice.html)
 * [英文三上期末複習](https://ggoldenrainn1120-ops.github.io/Goldenrain/eng_review.html)
 * [自然三上翰林 3-4 單元](https://ggoldenrainn1120-ops.github.io/Goldenrain/sience34.html)
+* [莒光國小大冒險](https://muse.ai/s/ju-guang-guo-xiao-da-mou-xian-nxt7uhxzxyxdxaxbxd/WOyv_PIQrvjcNaQdb5RxZfmAJ97kL4yz5KU8i0ahICA)
